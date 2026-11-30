@@ -1,0 +1,38 @@
+# Contributing
+
+## Layout
+
+```
+crates/<name>          platform, domain and edge crates (stapelwolk-<name>)
+drivers/<kind>/<name>  extension implementations
+spec/                  CloudStack contracts extracted from the reference release
+xtask/                 build tooling (spec extraction, dependency-rule checks)
+docs/                  design documents and ADRs
+```
+
+## Rules
+
+- Respect the dependency rules in [docs/MODULES.md](docs/MODULES.md). A domain crate never
+  depends on another domain's implementation, and a driver never depends on a domain crate.
+- A crate only queries the tables it owns. Read models for the API are owned by `api`.
+- No hypervisor, storage or network vendor checks in core code. Add a capability to the
+  `spi` trait instead.
+- A change that touches an external boundary (API, schema, agent protocol, settings) needs a
+  conformance test that compares Stapelwolk with the reference CloudStack.
+- Every source file carries the Apache License 2.0 header.
+- Keep issue and PR numbers out of code comments. They belong in commit messages and PRs.
+
+## Checks
+
+```sh
+cargo fmt --check
+cargo clippy --all-targets -- -D warnings
+cargo test
+cargo xtask check-deps
+```
+
+## Design decisions
+
+Larger decisions are recorded as ADRs in `docs/adr/NNNN-title.md`. Use the short form:
+context, decision, consequences. Open items are in
+[docs/OPEN-QUESTIONS.md](docs/OPEN-QUESTIONS.md).
