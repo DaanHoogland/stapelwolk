@@ -19,7 +19,13 @@ docs/                  design documents and ADRs
   `spi` trait instead.
 - A change that touches an external boundary (API, schema, agent protocol, settings) needs a
   conformance test that compares Stapelwolk with the reference CloudStack.
-- Every source file carries the Apache License 2.0 header.
+- Every crate declares its layer in `[package.metadata.stapelwolk]` (`foundation`, `platform`,
+  `spi`, `domain`, `driver`, `edge`, `app` or `test`). `cargo xtask check-deps` enforces the
+  dependency rules from those layers.
+- Every Rust file starts with `// SPDX-License-Identifier: Apache-2.0`
+  (`cargo xtask check-headers`).
+- Add a dependency on another workspace crate only once the code uses it. Cargo warns about
+  unused ones.
 - Keep issue and PR numbers out of code comments. They belong in commit messages and PRs.
 
 ## Checks
@@ -28,7 +34,7 @@ docs/                  design documents and ADRs
 cargo fmt --check
 cargo clippy --all-targets -- -D warnings
 cargo test
-cargo xtask check-deps
+cargo xtask check          # check-deps + check-headers
 ```
 
 ## Design decisions

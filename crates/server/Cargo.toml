@@ -1,0 +1,18 @@
+[package]
+name = "stapelwolk-server"
+description = "The Stapelwolk management server"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[package.metadata.stapelwolk]
+layer = "app"
+
+[lints]
+workspace = true
+
+[dependencies]
+stapelwolk-core.workspace = true

@@ -61,13 +61,17 @@ To reach L2 (simulator) and L3 (KVM):
 
 ## Dependency rules
 
-```
-server, usage, ctl ──► everything (composition only)
-api ──────────────────► domain service traits, platform
-domain crates ────────► other domains' *traits*, spi, platform
-drivers ──────────────► spi, platform (never domain crates)
-platform ─────────────► core
-```
+Each crate declares a layer in its `Cargo.toml`, and `cargo xtask check-deps` enforces:
+
+| Layer | Crates | May depend on |
+|---|---|---|
+| `foundation` | core | nothing |
+| `platform` | crypto, db, config, runtime, events, jobs | foundation, platform |
+| `spi` | spi | foundation, platform |
+| `driver` | drivers/* | foundation, platform, spi |
+| `domain` | identity, inventory, compute, ... | foundation, platform, spi, domain |
+| `edge` | api, agent-gateway | foundation, platform, spi, domain |
+| `app` / `test` | server, usage, ctl / conformance | everything |
 
 Each domain crate is split as `<name>` (public trait, commands, events, DTOs) and
 `<name>-impl` (repositories, logic) only once a second implementation or a cycle makes that

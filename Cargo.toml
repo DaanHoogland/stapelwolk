@@ -1,0 +1,34 @@
+[workspace]
+resolver = "3"
+members = ["crates/*", "xtask"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+license = "Apache-2.0"
+repository = "https://github.com/DaanHoogland/stapelwolk"
+publish = false
+
+[workspace.dependencies]
+stapelwolk-core = { path = "crates/core" }
+stapelwolk-crypto = { path = "crates/crypto" }
+stapelwolk-db = { path = "crates/db" }
+stapelwolk-config = { path = "crates/config" }
+stapelwolk-runtime = { path = "crates/runtime" }
+stapelwolk-spi = { path = "crates/spi" }
+stapelwolk-events = { path = "crates/events" }
+stapelwolk-jobs = { path = "crates/jobs" }
+stapelwolk-identity = { path = "crates/identity" }
+stapelwolk-api = { path = "crates/api" }
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+
+# The table above lists every internal crate, including ones nothing depends on yet.
+[workspace.lints.cargo]
+unused_workspace_dependencies = "allow"

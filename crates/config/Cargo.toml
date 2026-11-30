@@ -1,0 +1,17 @@
+[package]
+name = "stapelwolk-config"
+description = "Typed, scoped settings compatible with CloudStack ConfigKeys"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[package.metadata.stapelwolk]
+layer = "platform"
+
+[lints]
+workspace = true
+
+[dependencies]

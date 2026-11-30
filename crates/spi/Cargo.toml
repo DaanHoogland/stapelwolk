@@ -1,0 +1,17 @@
+[package]
+name = "stapelwolk-spi"
+description = "Extension point contracts"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[package.metadata.stapelwolk]
+layer = "spi"
+
+[lints]
+workspace = true
+
+[dependencies]

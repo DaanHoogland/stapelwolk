@@ -19,7 +19,8 @@ the emphasis on:
   stored in this repository as machine-readable specs. They are checked against a real
   CloudStack, so that being a drop-in replacement is something tests prove.
 
-> Status: design phase. There is no code yet. These documents set out the intent, the
+> Status: design phase. The Cargo workspace contains the starting crates as skeletons
+> (`cargo build`, `cargo test`, `cargo xtask check`). These documents set out the intent, the
 > boundaries and the first modules.
 
 ## What "drop-in" means
