@@ -12,5 +12,5 @@ pub use id::{DbId, EntityRef};
 pub use page::Page;
 
 /// The CloudStack release whose external contracts (API, schema, agent protocol) this build
-/// implements.
-pub const TARGET_CLOUDSTACK_VERSION: &str = "4.22.0";
+/// implements. Until 24.0.0 is released, the contracts come from CloudStack's `main` branch.
+pub const TARGET_CLOUDSTACK_VERSION: &str = "24.0.0";

@@ -2,8 +2,10 @@
 
 Decisions still to make. When one is settled, move it to an ADR under `docs/adr/`.
 
-1. **Target version.** Pin 4.22 (current LTS line) or follow `main`? Pinning gives a stable
-   spec. Following main avoids chasing a moving target later.
+1. **Target version.** *Decided:* compatibility starts at the upcoming 24.0 release; older
+   versions are not supported. Until 24.0.0 is tagged, the spec follows CloudStack's `main`
+   branch (`origin.snapshot` is `true`). Open: how often to refresh it before the release, and
+   how to follow later releases (one spec per release, or only the latest)?
 2. **Schema ownership after parity.** Stay on the CloudStack schema for good, or allow
    Stapelwolk-only tables once the switch-back guarantee is dropped?
 3. **DB access.** `sqlx` with hand-written SQL (current assumption), `sea-orm`, or `diesel`?

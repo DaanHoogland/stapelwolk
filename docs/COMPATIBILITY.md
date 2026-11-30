@@ -1,6 +1,8 @@
 # Compatibility contract
 
-Stapelwolk targets **one pinned CloudStack release at a time**, starting with 4.22. Each
+Stapelwolk targets **one pinned CloudStack release at a time**, starting with the upcoming
+24.0 release. Older releases are out of scope: an installation upgrades CloudStack to 24.0
+first, then switches to Stapelwolk. Each
 boundary below has to behave exactly like that release does. A list like this is only useful
 if it is tested, so every row names how it will be verified.
 

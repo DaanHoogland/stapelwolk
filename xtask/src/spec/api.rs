@@ -1,0 +1,102 @@
+// SPDX-License-Identifier: Apache-2.0
+
+//! API commands (`@APICommand` classes with their `@Parameter` fields, including inherited
+//! ones) and response objects (`@SerializedName` / `@Param` fields).
+
+use std::collections::BTreeMap;
+
+use serde_json::{Value, json};
+
+use super::index::Index;
+use super::java::Kind;
+
+const BASE_ASYNC_CMD: &str = "org.apache.cloudstack.api.BaseAsyncCmd";
+const BASE_RESPONSE: &str = "org.apache.cloudstack.api.BaseResponse";
+
+pub fn commands(ix: &Index) -> Vec<Value> {
+    let mut out: Vec<(String, String, Value)> = Vec::new();
+    for c in ix.classes() {
+        let Some(a) = c.annotations.iter().find(|a| a.name == "APICommand") else {
+            continue;
+        };
+        let mut annotation = ix.annotation(a, &c.binary_name);
+        let name = match annotation.remove("name") {
+            Some(Value::String(n)) => n,
+            other => {
+                eprintln!("warning: {}: unresolved @APICommand name {other:?}", c.binary_name);
+                continue;
+            }
+        };
+        let ancestors = ix.ancestors(&c.binary_name);
+
+        let mut params: BTreeMap<String, Value> = BTreeMap::new();
+        for owner in ancestors.iter().rev().chain(std::iter::once(&c.binary_name)) {
+            let Some(oc) = ix.class(owner) else { continue };
+            for f in &oc.fields {
+                let Some(pa) = f.annotation("Parameter") else { continue };
+                let mut p = ix.annotation(pa, owner);
+                let pname = match p.remove("name") {
+                    Some(Value::String(n)) => n,
+                    _ => f.name.clone(),
+                };
+                params.insert(
+                    pname.clone(),
+                    json!({ "name": pname, "field": f.name, "javaType": f.ty, "declaredIn": owner, "annotation": p }),
+                );
+            }
+        }
+
+        let value = json!({
+            "name": name,
+            "class": c.binary_name,
+            "async": ancestors.iter().any(|a| a == BASE_ASYNC_CMD),
+            "abstract": c.modifiers.iter().any(|m| m == "abstract"),
+            "annotation": annotation,
+            "params": params.into_values().collect::<Vec<_>>(),
+        });
+        out.push((name, c.binary_name.clone(), value));
+    }
+    out.sort_by(|a, b| (&a.0, &a.1).cmp(&(&b.0, &b.1)));
+    out.into_iter().map(|(_, _, v)| v).collect()
+}
+
+pub fn responses(ix: &Index) -> Vec<Value> {
+    let mut out: Vec<(String, Value)> = Vec::new();
+    for c in ix.classes() {
+        if c.kind == Kind::Annotation {
+            continue;
+        }
+        let ancestors = ix.ancestors(&c.binary_name);
+        let annotated = c
+            .fields
+            .iter()
+            .any(|f| f.annotation("SerializedName").is_some() && f.annotation("Param").is_some());
+        if !(c.binary_name == BASE_RESPONSE || ancestors.iter().any(|a| a == BASE_RESPONSE) || annotated) {
+            continue;
+        }
+        let fields: Vec<Value> = c
+            .fields
+            .iter()
+            .filter(|f| !f.has("static"))
+            .filter_map(|f| {
+                let sn = f.annotation("SerializedName")?;
+                let name = sn
+                    .args
+                    .iter()
+                    .find(|(k, _)| k == "value")
+                    .map(|(_, e)| ix.value(e, &c.binary_name))
+                    .unwrap_or(Value::Null);
+                let param = f
+                    .annotation("Param")
+                    .map(|p| Value::Object(ix.annotation(p, &c.binary_name)));
+                Some(json!({ "name": name, "field": f.name, "javaType": f.ty, "param": param }))
+            })
+            .collect();
+        out.push((
+            c.binary_name.clone(),
+            json!({ "class": c.binary_name, "extends": ancestors.first(), "fields": fields }),
+        ));
+    }
+    out.sort_by(|a, b| a.0.cmp(&b.0));
+    out.into_iter().map(|(_, v)| v).collect()
+}

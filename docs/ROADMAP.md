@@ -6,11 +6,15 @@ early, and earn trust before it writes anything.
 
 ## Phase 0: Contracts
 
-- `xtask spec-extract`: pull the API spec (`listApis` plus response field metadata), the
-  agent command catalogue, the schema snapshot and the setting catalogue from a CloudStack
-  4.22 checkout and a running simulator deployment.
-- Workspace skeleton, CI, dependency-rule check, licence headers.
-- Conformance harness on top of cloudstack-rs.
+- [x] Workspace skeleton, dependency-rule check, licence headers.
+- [x] `xtask spec-extract source`: API commands and responses, agent command catalogue and
+  Gson adapters, read from the Java sources at a git revision (24.0.0 from `main`).
+- [x] `xtask spec-extract db`: schema snapshot and setting catalogue from a deployed database.
+- [x] Schema spec from a database freshly deployed from `main`.
+- [ ] Settings spec from that database after one management server start.
+- [ ] Regenerate all specs from the 24.0.0 release tag once it exists.
+- [ ] CI.
+- [ ] Conformance harness on top of cloudstack-rs.
 
 ## Phase 1: Shadow (L0)
 

@@ -37,6 +37,11 @@ cargo test
 cargo xtask check          # check-deps + check-headers
 ```
 
+## Specs
+
+`spec/` is generated. To refresh it or add a version, run `cargo xtask spec-extract`; see
+[spec/README.md](spec/README.md).
+
 ## Design decisions
 
 Larger decisions are recorded as ADRs in `docs/adr/NNNN-title.md`. Use the short form:

@@ -1,0 +1,77 @@
+{
+  "adapters": [
+    {
+      "adapter": "dsAdaptor",
+      "array": false,
+      "class": "com.cloud.agent.api.to.DataStoreTO",
+      "target": "DataStoreTO.class"
+    },
+    {
+      "adapter": "dtAdaptor",
+      "array": false,
+      "class": "com.cloud.agent.api.to.DataTO",
+      "target": "DataTO.class"
+    },
+    {
+      "adapter": "cmdAdaptor",
+      "array": true,
+      "class": "com.cloud.agent.api.Command",
+      "target": "Command[].class"
+    },
+    {
+      "adapter": "ansAdaptor",
+      "array": true,
+      "class": "com.cloud.agent.api.Answer",
+      "target": "Answer[].class"
+    },
+    {
+      "adapter": "new PortConfigListTypeAdaptor()",
+      "array": false,
+      "class": null,
+      "target": "new TypeToken<List<PortConfig>>() { }.getType()"
+    },
+    {
+      "adapter": "new NwGroupsCommandTypeAdaptor()",
+      "array": false,
+      "class": null,
+      "target": "new TypeToken<Pair<Long, Long>>() { }.getType()"
+    },
+    {
+      "adapter": "new StoragePoolTypeAdaptor()",
+      "array": false,
+      "class": "com.cloud.storage.Storage$StoragePoolType",
+      "target": "Storage.StoragePoolType.class"
+    },
+    {
+      "adapter": "new HypervisorTypeAdaptor()",
+      "array": false,
+      "class": "com.cloud.hypervisor.Hypervisor$HypervisorType",
+      "target": "Hypervisor.HypervisorType.class"
+    },
+    {
+      "adapter": "diskAdaptor",
+      "array": false,
+      "class": "com.cloud.agent.api.to.DiskTO",
+      "target": "DiskTO.class"
+    },
+    {
+      "adapter": "vmAdaptor",
+      "array": false,
+      "class": "com.cloud.agent.api.to.VirtualMachineTO",
+      "target": "VirtualMachineTO.class"
+    },
+    {
+      "adapter": "migrateAdaptor",
+      "array": false,
+      "class": "com.cloud.agent.api.MigrateCommand",
+      "target": "MigrateCommand.class"
+    }
+  ],
+  "origin": {
+    "commit": "85ca17a4d700113ba9837b4a1a11ff805cd7d244",
+    "ref": "main",
+    "repository": "apache/cloudstack",
+    "snapshot": true,
+    "version": "24.0.0"
+  }
+}
