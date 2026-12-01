@@ -53,13 +53,30 @@ cargo xtask spec-extract db -- --defaults-extra-file=~/.cloudstack-ref.cnf
 
 | Version | api | agent | schema | settings |
 |---|---|---|---|---|
-| 24.0.0 (snapshot of `main` at `85ca17a`) | yes | yes | yes | not yet |
+| 24.0.0 (snapshot of `main` at `85ca17a`) | yes | yes | yes | yes |
 
-The schema comes from a database deployed with `deploydb` from that same commit. Settings
-need one more step: CloudStack writes most of its settings into `configuration` when a
-management server starts. A database fresh from `deploydb` holds only about 140 rows, some of
-them developer prefill. So the settings spec has to be taken after one management server start
-on that database: `spec-extract db --only settings`.
+The schema comes from a database deployed with `deploydb` from that same commit.
+
+Settings need more: CloudStack writes most of them into `configuration` only when a
+management server starts, so a database fresh from `deploydb` holds about 140 rows. The
+24.0.0 settings were produced like this:
+
+1. Full build with `-Dnoredist`, so VMware, Netris and the other noredist plugins register
+   their settings too.
+2. `deploydb`, then one start of the management server on that database. `jetty:run` failed on
+   this commit (a BouncyCastle `LinkageError` in the `root-ca` module, with and without
+   `-Dnoredist`), so the server ran the way packages run it: `java -cp
+   'client/target/lib/*:client/target/cloud-client-ui-<version>.jar:<conf>'
+   org.apache.cloudstack.ServerDaemon`, from the repository root, with Java 11 and the
+   generated `client/target/conf` (with `webapp.dir` set to
+   `client/target/classes/META-INF/webapp`).
+3. The developer prefill creates a few rows before the server does, and the server then leaves
+   their descriptions empty. Those rows were deleted and the server started once more, so
+   that CloudStack recreated the ones it declares. `developer` and `init` were not recreated:
+   they are not CloudStack settings.
+4. `spec-extract db --only settings`.
+
+Result: 1084 settings, all with a description.
 
 The 24.0.0 API spec was checked against a `listApis` dump from an older `main` build. For
 the 5296 parameters both contain, types and lengths match exactly, and no parameter in the

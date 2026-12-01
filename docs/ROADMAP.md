@@ -11,7 +11,7 @@ early, and earn trust before it writes anything.
   Gson adapters, read from the Java sources at a git revision (24.0.0 from `main`).
 - [x] `xtask spec-extract db`: schema snapshot and setting catalogue from a deployed database.
 - [x] Schema spec from a database freshly deployed from `main`.
-- [ ] Settings spec from that database after one management server start.
+- [x] Settings spec from that database after one management server start.
 - [ ] Regenerate all specs from the 24.0.0 release tag once it exists.
 - [ ] CI.
 - [ ] Conformance harness on top of cloudstack-rs.
