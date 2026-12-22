@@ -3,7 +3,7 @@
 ## Context
 
 Stapelwolk works on a schema it does not own: the CloudStack `cloud` and `cloud_usage`
-schemas, 386 tables and 126 views in 24.0.0. Writes must stay valid for Java CloudStack
+schemas, 386 tables and 42 views in 24.0.0. Writes must stay valid for Java CloudStack
 ([ADR 0002](0002-switch-back-guarantee.md)), and list APIs must return rows in the same order
 and pages as Java does, so the SQL has to be as explicit as CloudStack's own DAOs.
 
@@ -19,7 +19,7 @@ What the 24.0.0 schema depends on, from `spec/schema/24.0.0.sql`:
 | `tinyint(1)` booleans, `enum(...)`, `datetime` | 145 booleans, 3 enums | Mappable |
 | Case-insensitive collations (`utf8mb3_general_ci`, `utf8mb4_0900_ai_ci`) | Every table | **Semantic**: string comparisons and unique keys ignore case. Other engines need it made explicit (PostgreSQL: a nondeterministic ICU collation or `citext`) |
 | MySQL functions in views (`GROUP_CONCAT`, `FIND_IN_SET`, `IFNULL`) | A few views | Rewrite per engine |
-| Stored procedures | 27, all `IDEMPOTENT_*` upgrade helpers | Not needed at runtime |
+| Stored procedures | 27, all upgrade helpers such as `IDEMPOTENT_ADD_COLUMN` | Not needed at runtime |
 | `ON UPDATE CURRENT_TIMESTAMP` | 1 column | Set by the code instead |
 | Foreign keys | 561 | Portable |
 

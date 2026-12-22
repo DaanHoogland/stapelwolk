@@ -38,6 +38,21 @@ From a database deployed at the target version. Everything after `--` goes to `m
 cargo xtask spec-extract db -- --defaults-extra-file=~/.cloudstack-ref.cnf
 ```
 
+The schema dump is normalised: auto-increment counters, definers and mysqldump's session
+`SET` statements (character sets, `sql_mode`, binary log and GTID state) are removed. After
+changing the normalisation, apply it to the stored files without a database:
+
+```sh
+cargo xtask spec-extract renormalise
+```
+
+To load a schema into a server, turn foreign key checks off first, because tables refer to
+tables created later in the file:
+
+```sh
+{ echo 'SET FOREIGN_KEY_CHECKS=0;'; cat spec/schema/24.0.0.sql; } | mysql -uroot
+```
+
 ## Reading the API spec
 
 - Parameter names are as declared; CloudStack matches them case-insensitively.

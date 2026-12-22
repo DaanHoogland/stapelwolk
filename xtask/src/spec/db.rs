@@ -59,11 +59,24 @@ pub fn schema(conn: &[String]) -> Result<String, String> {
     Ok(normalise_dump(&dump))
 }
 
-fn normalise_dump(dump: &str) -> String {
+/// Removes what depends on the instance or the dump session: auto-increment counters, view
+/// definers, and the `SET` statements mysqldump writes around tables and routines (character
+/// sets, `sql_mode`, binary log and GTID state). `SET` statements inside routine bodies are
+/// kept. Applying it twice gives the same result.
+pub(super) fn normalise_dump(dump: &str) -> String {
     let mut out = String::new();
+    let mut in_routine = false;
+    let mut in_set = false;
     for line in dump.lines() {
-        let trimmed = line.trim_start();
-        if trimmed.starts_with("/*!") && trimmed.contains(" SET ") && trimmed.ends_with("*/;") {
+        let trimmed = line.trim();
+        match trimmed {
+            "DELIMITER ;;" => in_routine = true,
+            "DELIMITER ;" => in_routine = false,
+            _ => {}
+        }
+        if !in_routine && (in_set || is_session_set(trimmed)) {
+            // A statement can span lines, as a long GTID set does.
+            in_set = !trimmed.ends_with(';');
             continue;
         }
         let mut line = strip_between(line, " AUTO_INCREMENT=", ' ');
@@ -72,6 +85,16 @@ fn normalise_dump(dump: &str) -> String {
         out.push('\n');
     }
     out
+}
+
+/// `SET ...;` or a versioned comment `/*!50003 SET ... */ ;`.
+fn is_session_set(line: &str) -> bool {
+    if line.starts_with("SET ") {
+        return true;
+    }
+    line.strip_prefix("/*!")
+        .map(|rest| rest.trim_start_matches(|c: char| c.is_ascii_digit()))
+        .is_some_and(|rest| rest.trim_start().starts_with("SET "))
 }
 
 fn strip_between(line: &str, start: &str, end: char) -> String {
@@ -174,5 +197,26 @@ mod tests {
             ") ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;\n/*!50013 SQL SECURITY DEFINER */\n"
         );
         assert_eq!(unescape(r"a\tb\\c\n"), "a\tb\\c\n");
+    }
+
+    #[test]
+    fn drops_session_settings_outside_routines() {
+        let dump = "SET @MYSQLDUMP_TEMP_LOG_BIN = @@SESSION.SQL_LOG_BIN;\n\
+                    SET @@GLOBAL.GTID_PURGED=/*!80000 '+'*/ 'a:1-5',\n\
+                    'b:1-3';\n\
+                    CREATE TABLE `t` (\n\
+                    ) ENGINE=InnoDB;\n\
+                    SET character_set_client = @saved_cs_client;\n\
+                    /*!50003 SET sql_mode = 'STRICT_TRANS_TABLES' */ ;\n\
+                    DELIMITER ;;\n\
+                    CREATE PROCEDURE `p`()\n\
+                    SET @x = 1;\n\
+                    END ;;\n\
+                    DELIMITER ;\n\
+                    SET @@SESSION.SQL_LOG_BIN = @MYSQLDUMP_TEMP_LOG_BIN;\n";
+        let want = "CREATE TABLE `t` (\n) ENGINE=InnoDB;\nDELIMITER ;;\nCREATE PROCEDURE `p`()\n\
+                    SET @x = 1;\nEND ;;\nDELIMITER ;\n";
+        assert_eq!(normalise_dump(dump), want);
+        assert_eq!(normalise_dump(want), want);
     }
 }

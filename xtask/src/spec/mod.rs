@@ -5,6 +5,7 @@
 //! ```text
 //! spec-extract source --repo <cloudstack checkout> --ref <tag or commit> [--out <dir>]
 //! spec-extract db [--only schema|settings] [--out <dir>] -- <mysql client options>
+//! spec-extract renormalise [--out <dir>]
 //! ```
 //!
 //! `source` reads the Java sources at a git revision (no checkout, no build) and writes
@@ -12,6 +13,9 @@
 //! `db` reads a deployed database and writes `schema/<version>.sql` and
 //! `settings/<version>.json`. A database fresh from `deploydb` has the full schema, but most
 //! settings appear only after a management server has started on it.
+//!
+//! `renormalise` applies the current dump normalisation to the stored `schema/*.sql` files,
+//! for when it changes and no reference database is at hand.
 
 mod agent;
 mod api;
@@ -44,8 +48,10 @@ pub fn run(root: &Path, args: &[String]) -> Result<(), String> {
             source(&repo, &rev, &out)
         }
         Some("db") => database(passthrough, &out, get("--only").as_deref()),
+        Some("renormalise") => renormalise(&out),
         _ => Err("usage: spec-extract source --repo <path> --ref <rev> [--out <dir>] | \
-                  spec-extract db [--only schema|settings] [--out <dir>] -- <mysql options>"
+                  spec-extract db [--only schema|settings] [--out <dir>] -- <mysql options> | \
+                  spec-extract renormalise [--out <dir>]"
             .into()),
     }
 }
@@ -124,6 +130,20 @@ fn database(conn: &[String], out: &Path, only: Option<&str>) -> Result<(), Strin
             "settings",
             settings,
         )?;
+    }
+    Ok(())
+}
+
+fn renormalise(out: &Path) -> Result<(), String> {
+    let dir = out.join("schema");
+    let entries = fs::read_dir(&dir).map_err(|e| format!("{}: {e}", dir.display()))?;
+    for entry in entries {
+        let path = entry.map_err(|e| e.to_string())?.path();
+        if path.extension().is_some_and(|e| e == "sql") {
+            let dump = fs::read_to_string(&path).map_err(|e| format!("{}: {e}", path.display()))?;
+            fs::write(&path, db::normalise_dump(&dump)).map_err(|e| format!("{}: {e}", path.display()))?;
+            eprintln!("  wrote {}", path.display());
+        }
     }
     Ok(())
 }

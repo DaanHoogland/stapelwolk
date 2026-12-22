@@ -1,6 +1,3 @@
-SET @MYSQLDUMP_TEMP_LOG_BIN = @@SESSION.SQL_LOG_BIN;
-SET @@SESSION.SQL_LOG_BIN= 0;
-SET @@GLOBAL.GTID_PURGED=/*!80000 '+'*/ '078a781e-13af-11f0-86b4-0343489f457a:1-1769543';
 
 CREATE DATABASE /*!32312 IF NOT EXISTS*/ `cloud` /*!40100 DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci */ /*!80016 DEFAULT ENCRYPTION='N' */;
 
@@ -38,12 +35,10 @@ CREATE TABLE `account_details` (
   KEY `fk_account_details__account_id` (`account_id`),
   CONSTRAINT `fk_account_details__account_id` FOREIGN KEY (`account_id`) REFERENCES `account` (`id`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
-SET @saved_cs_client     = @@character_set_client;
 /*!50001 CREATE VIEW `account_netstats_view` AS SELECT 
  1 AS `account_id`,
  1 AS `bytesReceived`,
  1 AS `bytesSent`*/;
-SET character_set_client = @saved_cs_client;
 CREATE TABLE `account_network_ref` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT COMMENT 'id',
   `account_id` bigint unsigned NOT NULL COMMENT 'account id',
@@ -55,7 +50,6 @@ CREATE TABLE `account_network_ref` (
   CONSTRAINT `fk_account_network_ref__account_id` FOREIGN KEY (`account_id`) REFERENCES `account` (`id`) ON DELETE CASCADE,
   CONSTRAINT `fk_account_network_ref__networks_id` FOREIGN KEY (`network_id`) REFERENCES `networks` (`id`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
-SET @saved_cs_client     = @@character_set_client;
 /*!50001 CREATE VIEW `account_view` AS SELECT 
  1 AS `id`,
  1 AS `uuid`,
@@ -116,7 +110,6 @@ SET @saved_cs_client     = @@character_set_client;
  1 AS `job_uuid`,
  1 AS `job_status`,
  1 AS `job_account_id`*/;
-SET character_set_client = @saved_cs_client;
 CREATE TABLE `account_vlan_map` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT,
   `account_id` bigint unsigned NOT NULL COMMENT 'account id. foreign key to account table',
@@ -127,12 +120,10 @@ CREATE TABLE `account_vlan_map` (
   CONSTRAINT `fk_account_vlan_map__account_id` FOREIGN KEY (`account_id`) REFERENCES `account` (`id`) ON DELETE CASCADE,
   CONSTRAINT `fk_account_vlan_map__vlan_id` FOREIGN KEY (`vlan_db_id`) REFERENCES `vlan` (`id`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
-SET @saved_cs_client     = @@character_set_client;
 /*!50001 CREATE VIEW `account_vmstats_view` AS SELECT 
  1 AS `account_id`,
  1 AS `state`,
  1 AS `vmcount`*/;
-SET character_set_client = @saved_cs_client;
 CREATE TABLE `account_vnet_map` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT,
   `uuid` varchar(255) DEFAULT NULL,
@@ -174,7 +165,6 @@ CREATE TABLE `affinity_group_domain_map` (
   CONSTRAINT `fk_affinity_group_domain_map__affinity_group_id` FOREIGN KEY (`affinity_group_id`) REFERENCES `affinity_group` (`id`) ON DELETE CASCADE,
   CONSTRAINT `fk_affinity_group_domain_map__domain_id` FOREIGN KEY (`domain_id`) REFERENCES `domain` (`id`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
-SET @saved_cs_client     = @@character_set_client;
 /*!50001 CREATE VIEW `affinity_group_view` AS SELECT 
  1 AS `id`,
  1 AS `name`,
@@ -198,7 +188,6 @@ SET @saved_cs_client     = @@character_set_client;
  1 AS `vm_name`,
  1 AS `vm_state`,
  1 AS `vm_display_name`*/;
-SET character_set_client = @saved_cs_client;
 CREATE TABLE `affinity_group_vm_map` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT,
   `affinity_group_id` bigint unsigned NOT NULL,
@@ -392,7 +381,6 @@ CREATE TABLE `async_job_journal` (
   KEY `fk_async_job_journal__job_id` (`job_id`),
   CONSTRAINT `fk_async_job_journal__job_id` FOREIGN KEY (`job_id`) REFERENCES `async_job` (`id`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
-SET @saved_cs_client     = @@character_set_client;
 /*!50001 CREATE VIEW `async_job_view` AS SELECT 
  1 AS `account_id`,
  1 AS `account_uuid`,
@@ -417,7 +405,6 @@ SET @saved_cs_client     = @@character_set_client;
  1 AS `instance_id`,
  1 AS `job_executing_msid`,
  1 AS `instance_uuid`*/;
-SET character_set_client = @saved_cs_client;
 CREATE TABLE `autoscale_policies` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT,
   `uuid` varchar(40) DEFAULT NULL,
@@ -1063,7 +1050,6 @@ CREATE TABLE `data_center_details` (
   KEY `fk_dc_details__dc_id` (`dc_id`),
   CONSTRAINT `fk_dc_details__dc_id` FOREIGN KEY (`dc_id`) REFERENCES `data_center` (`id`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
-SET @saved_cs_client     = @@character_set_client;
 /*!50001 CREATE VIEW `data_center_view` AS SELECT 
  1 AS `id`,
  1 AS `uuid`,
@@ -1094,7 +1080,6 @@ SET @saved_cs_client     = @@character_set_client;
  1 AS `affinity_group_id`,
  1 AS `account_id`,
  1 AS `affinity_group_uuid`*/;
-SET character_set_client = @saved_cs_client;
 CREATE TABLE `dc_ip4_guest_subnets` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT COMMENT 'id',
   `uuid` varchar(40) DEFAULT NULL,
@@ -1248,7 +1233,6 @@ CREATE TABLE `disk_offering_details` (
   KEY `fk_offering_details__offering_id` (`offering_id`),
   CONSTRAINT `fk_offering_details__offering_id` FOREIGN KEY (`offering_id`) REFERENCES `disk_offering` (`id`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
-SET @saved_cs_client     = @@character_set_client;
 /*!50001 CREATE VIEW `disk_offering_view` AS SELECT 
  1 AS `id`,
  1 AS `uuid`,
@@ -1293,7 +1277,6 @@ SET @saved_cs_client     = @@character_set_client;
  1 AS `zone_id`,
  1 AS `zone_uuid`,
  1 AS `zone_name`*/;
-SET character_set_client = @saved_cs_client;
 CREATE TABLE `dns_server` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT COMMENT 'id of the dns server',
   `uuid` varchar(40) DEFAULT NULL COMMENT 'uuid of the dns server',
@@ -1326,7 +1309,6 @@ CREATE TABLE `dns_server_details` (
   KEY `fk_dns_server_details__dns_server_id` (`dns_server_id`),
   CONSTRAINT `fk_dns_server_details__dns_server_id` FOREIGN KEY (`dns_server_id`) REFERENCES `dns_server` (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
-SET @saved_cs_client     = @@character_set_client;
 /*!50001 CREATE VIEW `dns_server_view` AS SELECT 
  1 AS `id`,
  1 AS `uuid`,
@@ -1344,7 +1326,6 @@ SET @saved_cs_client     = @@character_set_client;
  1 AS `domain_name`,
  1 AS `domain_uuid`,
  1 AS `domain_path`*/;
-SET character_set_client = @saved_cs_client;
 CREATE TABLE `dns_zone` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT COMMENT 'id of the dns zone',
   `uuid` varchar(40) DEFAULT NULL COMMENT 'uuid of the dns zone',
@@ -1382,7 +1363,6 @@ CREATE TABLE `dns_zone_network_map` (
   CONSTRAINT `fk_dns_map__network_id` FOREIGN KEY (`network_id`) REFERENCES `networks` (`id`) ON DELETE CASCADE,
   CONSTRAINT `fk_dns_map__zone_id` FOREIGN KEY (`dns_zone_id`) REFERENCES `dns_zone` (`id`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
-SET @saved_cs_client     = @@character_set_client;
 /*!50001 CREATE VIEW `dns_zone_view` AS SELECT 
  1 AS `id`,
  1 AS `uuid`,
@@ -1397,7 +1377,6 @@ SET @saved_cs_client     = @@character_set_client;
  1 AS `domain_name`,
  1 AS `domain_uuid`,
  1 AS `domain_path`*/;
-SET character_set_client = @saved_cs_client;
 CREATE TABLE `domain` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT,
   `parent` bigint unsigned DEFAULT NULL,
@@ -1465,7 +1444,6 @@ CREATE TABLE `domain_router` (
   CONSTRAINT `fk_domain_router__id` FOREIGN KEY (`id`) REFERENCES `vm_instance` (`id`) ON DELETE CASCADE,
   CONSTRAINT `fk_domain_router__vpc_id` FOREIGN KEY (`vpc_id`) REFERENCES `vpc` (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COMMENT='information about the domR instance';
-SET @saved_cs_client     = @@character_set_client;
 /*!50001 CREATE VIEW `domain_router_view` AS SELECT 
  1 AS `id`,
  1 AS `name`,
@@ -1542,8 +1520,6 @@ SET @saved_cs_client     = @@character_set_client;
  1 AS `stop_pending`,
  1 AS `role`,
  1 AS `software_version`*/;
-SET character_set_client = @saved_cs_client;
-SET @saved_cs_client     = @@character_set_client;
 /*!50001 CREATE VIEW `domain_view` AS SELECT 
  1 AS `id`,
  1 AS `parent`,
@@ -1593,7 +1569,6 @@ SET @saved_cs_client     = @@character_set_client;
  1 AS `bucketTotal`,
  1 AS `objectStorageLimit`,
  1 AS `objectStorageTotal`*/;
-SET character_set_client = @saved_cs_client;
 CREATE TABLE `domain_vlan_map` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT,
   `domain_id` bigint unsigned NOT NULL COMMENT 'domain id. foreign key to domain table',
@@ -1648,7 +1623,6 @@ CREATE TABLE `event` (
   KEY `i_event__domain_id__archived__created` (`domain_id`,`archived`,`created`),
   KEY `i_event__resource_type__resource_id__archived__created` (`resource_type`,`resource_id`,`archived`,`created`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
-SET @saved_cs_client     = @@character_set_client;
 /*!50001 CREATE VIEW `event_view` AS SELECT 
  1 AS `id`,
  1 AS `uuid`,
@@ -1677,7 +1651,6 @@ SET @saved_cs_client     = @@character_set_client;
  1 AS `project_id`,
  1 AS `project_uuid`,
  1 AS `project_name`*/;
-SET character_set_client = @saved_cs_client;
 CREATE TABLE `extension` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT,
   `uuid` varchar(40) NOT NULL,
@@ -1986,10 +1959,8 @@ CREATE TABLE `firewall_rules_dcidrs` (
   KEY `fk_firewall_dcidrs_firewall_rules` (`firewall_rule_id`),
   CONSTRAINT `fk_firewall_dcidrs_firewall_rules` FOREIGN KEY (`firewall_rule_id`) REFERENCES `firewall_rules` (`id`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
-SET @saved_cs_client     = @@character_set_client;
 /*!50001 CREATE VIEW `free_ip_view` AS SELECT 
  1 AS `free_ip`*/;
-SET character_set_client = @saved_cs_client;
 CREATE TABLE `global_load_balancer_lb_rule_map` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT,
   `gslb_rule_id` bigint unsigned NOT NULL,
@@ -2137,7 +2108,6 @@ CREATE TABLE `gui_themes_details` (
   KEY `fk_gui_themes_details__gui_theme_id` (`gui_theme_id`),
   CONSTRAINT `fk_gui_themes_details__gui_theme_id` FOREIGN KEY (`gui_theme_id`) REFERENCES `gui_themes` (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
-SET @saved_cs_client     = @@character_set_client;
 /*!50001 CREATE VIEW `gui_themes_view` AS SELECT 
  1 AS `id`,
  1 AS `uuid`,
@@ -2153,7 +2123,6 @@ SET @saved_cs_client     = @@character_set_client;
  1 AS `is_public`,
  1 AS `created`,
  1 AS `removed`*/;
-SET character_set_client = @saved_cs_client;
 CREATE TABLE `ha_config` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT,
   `resource_id` bigint unsigned DEFAULT NULL COMMENT 'id of the resource',
@@ -2305,7 +2274,6 @@ CREATE TABLE `host_tags` (
   KEY `fk_host_tags__host_id` (`host_id`),
   CONSTRAINT `fk_host_tags__host_id` FOREIGN KEY (`host_id`) REFERENCES `host` (`id`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
-SET @saved_cs_client     = @@character_set_client;
 /*!50001 CREATE VIEW `host_view` AS SELECT 
  1 AS `id`,
  1 AS `uuid`,
@@ -2367,7 +2335,6 @@ SET @saved_cs_client     = @@character_set_client;
  1 AS `annotation`,
  1 AS `last_annotated`,
  1 AS `username`*/;
-SET character_set_client = @saved_cs_client;
 CREATE TABLE `hypervisor_capabilities` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT,
   `uuid` varchar(40) DEFAULT NULL,
@@ -2423,7 +2390,6 @@ CREATE TABLE `image_store_object_download` (
   KEY `i_image_store_object_download__created` (`created`),
   CONSTRAINT `fk_image_store_object_download__store_id` FOREIGN KEY (`store_id`) REFERENCES `image_store` (`id`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
-SET @saved_cs_client     = @@character_set_client;
 /*!50001 CREATE VIEW `image_store_view` AS SELECT 
  1 AS `id`,
  1 AS `uuid`,
@@ -2440,7 +2406,6 @@ SET @saved_cs_client     = @@character_set_client;
  1 AS `data_center_name`,
  1 AS `detail_name`,
  1 AS `detail_value`*/;
-SET character_set_client = @saved_cs_client;
 CREATE TABLE `image_transfer` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT COMMENT 'id',
   `uuid` varchar(40) NOT NULL COMMENT 'uuid',
@@ -2591,7 +2556,6 @@ CREATE TABLE `instance_boot_group_readiness_rule_details` (
   KEY `fk_instance_boot_group_readiness_rule_details__rule_id` (`rule_id`),
   CONSTRAINT `fk_instance_boot_group_readiness_rule_details__rule_id` FOREIGN KEY (`rule_id`) REFERENCES `instance_boot_group_readiness_rule` (`id`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
-SET @saved_cs_client     = @@character_set_client;
 /*!50001 CREATE VIEW `instance_boot_group_view` AS SELECT 
  1 AS `id`,
  1 AS `uuid`,
@@ -2610,7 +2574,6 @@ SET @saved_cs_client     = @@character_set_client;
  1 AS `project_id`,
  1 AS `project_uuid`,
  1 AS `project_name`*/;
-SET character_set_client = @saved_cs_client;
 CREATE TABLE `instance_group` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT,
   `account_id` bigint unsigned NOT NULL COMMENT 'owner.  foreign key to account table',
@@ -2625,7 +2588,6 @@ CREATE TABLE `instance_group` (
   KEY `i_name` (`name`),
   CONSTRAINT `fk_instance_group__account_id` FOREIGN KEY (`account_id`) REFERENCES `account` (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
-SET @saved_cs_client     = @@character_set_client;
 /*!50001 CREATE VIEW `instance_group_view` AS SELECT 
  1 AS `id`,
  1 AS `uuid`,
@@ -2643,7 +2605,6 @@ SET @saved_cs_client     = @@character_set_client;
  1 AS `project_id`,
  1 AS `project_uuid`,
  1 AS `project_name`*/;
-SET character_set_client = @saved_cs_client;
 CREATE TABLE `instance_group_vm_map` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT,
   `group_id` bigint unsigned NOT NULL,
@@ -2709,7 +2670,6 @@ CREATE TABLE `internal_backup_store_ref` (
   CONSTRAINT `fk_internal_backup_store_ref__backup_id` FOREIGN KEY (`backup_id`) REFERENCES `backups` (`id`),
   CONSTRAINT `fk_internal_backup_store_ref__volume_id` FOREIGN KEY (`volume_id`) REFERENCES `volumes` (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
-SET @saved_cs_client     = @@character_set_client;
 /*!50001 CREATE VIEW `internal_backup_view` AS SELECT 
  1 AS `id`,
  1 AS `uuid`,
@@ -2730,7 +2690,6 @@ SET @saved_cs_client     = @@character_set_client;
  1 AS `isolated`,
  1 AS `volume_id`,
  1 AS `image_store_path`*/;
-SET character_set_client = @saved_cs_client;
 CREATE TABLE `ip4_guest_subnet_network_map` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT COMMENT 'id',
   `uuid` varchar(40) DEFAULT NULL,
@@ -3027,7 +2986,6 @@ CREATE TABLE `kubernetes_supported_version` (
   CONSTRAINT `fk_kubernetes_supported_version__iso_id` FOREIGN KEY (`iso_id`) REFERENCES `vm_template` (`id`) ON DELETE CASCADE,
   CONSTRAINT `fk_kubernetes_supported_version__zone_id` FOREIGN KEY (`zone_id`) REFERENCES `data_center` (`id`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
-SET @saved_cs_client     = @@character_set_client;
 /*!50001 CREATE VIEW `last_annotation_view` AS SELECT 
  1 AS `uuid`,
  1 AS `annotation`,
@@ -3036,7 +2994,6 @@ SET @saved_cs_client     = @@character_set_client;
  1 AS `user_uuid`,
  1 AS `created`,
  1 AS `removed`*/;
-SET character_set_client = @saved_cs_client;
 CREATE TABLE `launch_permission` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT,
   `template_id` bigint unsigned NOT NULL,
@@ -3218,7 +3175,6 @@ CREATE TABLE `mshost_peer` (
   CONSTRAINT `fk_mshost_peer__owner_mshost` FOREIGN KEY (`owner_mshost`) REFERENCES `mshost` (`id`) ON DELETE CASCADE,
   CONSTRAINT `fk_mshost_peer__peer_mshost` FOREIGN KEY (`peer_mshost`) REFERENCES `mshost` (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
-SET @saved_cs_client     = @@character_set_client;
 /*!50001 CREATE VIEW `mshost_peer_view` AS SELECT 
  1 AS `id`,
  1 AS `peer_state`,
@@ -3239,7 +3195,6 @@ SET @saved_cs_client     = @@character_set_client;
  1 AS `peer_mshost_state`,
  1 AS `peer_mshost_service_ip`,
  1 AS `peer_mshost_service_port`*/;
-SET character_set_client = @saved_cs_client;
 CREATE TABLE `mshost_status` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT COMMENT 'id',
   `ms_id` varchar(40) DEFAULT NULL COMMENT 'the uuid of the management server record',
@@ -3256,7 +3211,6 @@ CREATE TABLE `mshost_status` (
   UNIQUE KEY `uc_ms_id` (`ms_id`),
   CONSTRAINT `mshost_status_FK` FOREIGN KEY (`ms_id`) REFERENCES `mshost` (`uuid`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
-SET @saved_cs_client     = @@character_set_client;
 /*!50001 CREATE VIEW `mshost_view` AS SELECT 
  1 AS `id`,
  1 AS `msid`,
@@ -3276,7 +3230,6 @@ SET @saved_cs_client     = @@character_set_client;
  1 AS `os_distribution`,
  1 AS `java_name`,
  1 AS `java_version`*/;
-SET character_set_client = @saved_cs_client;
 CREATE TABLE `netris_providers` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT COMMENT 'id',
   `uuid` varchar(40) DEFAULT NULL,
@@ -3431,7 +3384,6 @@ CREATE TABLE `network_offering_details` (
   KEY `i_network_offering_details__name` (`name`),
   CONSTRAINT `fk_network_offering_details__network_offering_id` FOREIGN KEY (`network_offering_id`) REFERENCES `network_offerings` (`id`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
-SET @saved_cs_client     = @@character_set_client;
 /*!50001 CREATE VIEW `network_offering_view` AS SELECT 
  1 AS `id`,
  1 AS `uuid`,
@@ -3483,7 +3435,6 @@ SET @saved_cs_client     = @@character_set_client;
  1 AS `zone_uuid`,
  1 AS `zone_name`,
  1 AS `internet_protocol`*/;
-SET character_set_client = @saved_cs_client;
 CREATE TABLE `network_offerings` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT COMMENT 'id',
   `name` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL COMMENT 'name of the network offering',
@@ -3620,7 +3571,6 @@ CREATE TABLE `nic_details` (
   KEY `fk_nic_details__nic_id` (`nic_id`),
   CONSTRAINT `fk_nic_details__nic_id` FOREIGN KEY (`nic_id`) REFERENCES `nics` (`id`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
-SET @saved_cs_client     = @@character_set_client;
 /*!50001 CREATE VIEW `nic_dns_view` AS SELECT 
  1 AS `id`,
  1 AS `uuid`,
@@ -3632,7 +3582,6 @@ SET @saved_cs_client     = @@character_set_client;
  1 AS `nic_dns_name`,
  1 AS `dns_zone_id`,
  1 AS `sub_domain`*/;
-SET character_set_client = @saved_cs_client;
 CREATE TABLE `nic_extra_dhcp_options` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT COMMENT 'id',
   `uuid` varchar(255) DEFAULT NULL,
@@ -4347,7 +4296,6 @@ CREATE TABLE `project_account` (
   CONSTRAINT `fk_project_account__project_role_id` FOREIGN KEY (`project_role_id`) REFERENCES `project_role` (`id`) ON DELETE SET NULL,
   CONSTRAINT `fk_project_account__user_id` FOREIGN KEY (`user_id`) REFERENCES `user` (`id`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
-SET @saved_cs_client     = @@character_set_client;
 /*!50001 CREATE VIEW `project_account_view` AS SELECT 
  1 AS `id`,
  1 AS `account_id`,
@@ -4367,8 +4315,6 @@ SET @saved_cs_client     = @@character_set_client;
  1 AS `domain_uuid`,
  1 AS `domain_name`,
  1 AS `domain_path`*/;
-SET character_set_client = @saved_cs_client;
-SET @saved_cs_client     = @@character_set_client;
 /*!50001 CREATE VIEW `project_invitation_view` AS SELECT 
  1 AS `id`,
  1 AS `uuid`,
@@ -4388,7 +4334,6 @@ SET @saved_cs_client     = @@character_set_client;
  1 AS `domain_uuid`,
  1 AS `domain_name`,
  1 AS `domain_path`*/;
-SET character_set_client = @saved_cs_client;
 CREATE TABLE `project_invitations` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT,
   `uuid` varchar(40) DEFAULT NULL,
@@ -4449,7 +4394,6 @@ CREATE TABLE `project_role_permissions` (
   CONSTRAINT `fk_project_role_permissions__project_id` FOREIGN KEY (`project_id`) REFERENCES `projects` (`id`) ON DELETE CASCADE,
   CONSTRAINT `fk_project_role_permissions__project_role_id` FOREIGN KEY (`project_role_id`) REFERENCES `project_role` (`id`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
-SET @saved_cs_client     = @@character_set_client;
 /*!50001 CREATE VIEW `project_view` AS SELECT 
  1 AS `id`,
  1 AS `uuid`,
@@ -4466,7 +4410,6 @@ SET @saved_cs_client     = @@character_set_client;
  1 AS `domain_uuid`,
  1 AS `domain_name`,
  1 AS `domain_path`*/;
-SET character_set_client = @saved_cs_client;
 CREATE TABLE `projects` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT,
   `name` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL COMMENT 'project name',
@@ -4667,7 +4610,6 @@ CREATE TABLE `resource_scheduled_job` (
   KEY `i_resource_scheduled_job__scheduled_timestamp` (`scheduled_timestamp`),
   CONSTRAINT `fk_resource_scheduled_job__schedule_id` FOREIGN KEY (`schedule_id`) REFERENCES `resource_schedule` (`id`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
-SET @saved_cs_client     = @@character_set_client;
 /*!50001 CREATE VIEW `resource_tag_view` AS SELECT 
  1 AS `id`,
  1 AS `uuid`,
@@ -4688,7 +4630,6 @@ SET @saved_cs_client     = @@character_set_client;
  1 AS `project_id`,
  1 AS `project_uuid`,
  1 AS `project_name`*/;
-SET character_set_client = @saved_cs_client;
 CREATE TABLE `resource_tags` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT COMMENT 'id',
   `uuid` varchar(40) DEFAULT NULL,
@@ -4920,7 +4861,6 @@ CREATE TABLE `security_group_rule` (
   CONSTRAINT `fk_security_group_rule___allowed_network_id` FOREIGN KEY (`allowed_network_id`) REFERENCES `security_group` (`id`) ON DELETE CASCADE,
   CONSTRAINT `fk_security_group_rule___security_group_id` FOREIGN KEY (`security_group_id`) REFERENCES `security_group` (`id`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
-SET @saved_cs_client     = @@character_set_client;
 /*!50001 CREATE VIEW `security_group_view` AS SELECT 
  1 AS `id`,
  1 AS `name`,
@@ -4960,7 +4900,6 @@ SET @saved_cs_client     = @@character_set_client;
  1 AS `job_uuid`,
  1 AS `job_status`,
  1 AS `job_account_id`*/;
-SET character_set_client = @saved_cs_client;
 CREATE TABLE `security_group_vm_map` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT,
   `security_group_id` bigint unsigned NOT NULL,
@@ -5027,7 +4966,6 @@ CREATE TABLE `service_offering_details` (
   KEY `fk_service_offering_details__service_offering_id` (`service_offering_id`),
   CONSTRAINT `fk_service_offering_details__service_offering_id` FOREIGN KEY (`service_offering_id`) REFERENCES `service_offering` (`id`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
-SET @saved_cs_client     = @@character_set_client;
 /*!50001 CREATE VIEW `service_offering_view` AS SELECT 
  1 AS `id`,
  1 AS `uuid`,
@@ -5105,7 +5043,6 @@ SET @saved_cs_client     = @@character_set_client;
  1 AS `max_cpu`,
  1 AS `min_memory`,
  1 AS `max_memory`*/;
-SET character_set_client = @saved_cs_client;
 CREATE TABLE `shared_filesystem` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT COMMENT 'ID',
   `uuid` varchar(40) DEFAULT NULL COMMENT 'UUID',
@@ -5130,7 +5067,6 @@ CREATE TABLE `shared_filesystem` (
   KEY `i_shared_filesystem__account_id` (`account_id`),
   KEY `i_shared_filesystem__domain_id` (`domain_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
-SET @saved_cs_client     = @@character_set_client;
 /*!50001 CREATE VIEW `shared_filesystem_view` AS SELECT 
  1 AS `id`,
  1 AS `uuid`,
@@ -5170,7 +5106,6 @@ SET @saved_cs_client     = @@character_set_client;
  1 AS `disk_offering_display_text`,
  1 AS `disk_offering_size`,
  1 AS `disk_offering_custom`*/;
-SET character_set_client = @saved_cs_client;
 CREATE TABLE `snapshot_details` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT,
   `snapshot_id` bigint unsigned NOT NULL,
@@ -5257,7 +5192,6 @@ CREATE TABLE `snapshot_store_ref` (
   KEY `i_snapshot_store_ref__install_path` (`install_path`),
   CONSTRAINT `fk_snapshot_store_ref__snapshot_id` FOREIGN KEY (`snapshot_id`) REFERENCES `snapshots` (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
-SET @saved_cs_client     = @@character_set_client;
 /*!50001 CREATE VIEW `snapshot_view` AS SELECT 
  1 AS `id`,
  1 AS `uuid`,
@@ -5315,7 +5249,6 @@ SET @saved_cs_client     = @@character_set_client;
  1 AS `tag_resource_type`,
  1 AS `tag_customer`,
  1 AS `snapshot_store_pair`*/;
-SET character_set_client = @saved_cs_client;
 CREATE TABLE `snapshot_zone_ref` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT,
   `zone_id` bigint unsigned NOT NULL,
@@ -5497,7 +5430,6 @@ CREATE TABLE `storage_pool_tags` (
   KEY `fk_storage_pool_tags__pool_id` (`pool_id`),
   CONSTRAINT `fk_storage_pool_tags__pool_id` FOREIGN KEY (`pool_id`) REFERENCES `storage_pool` (`id`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
-SET @saved_cs_client     = @@character_set_client;
 /*!50001 CREATE VIEW `storage_pool_view` AS SELECT 
  1 AS `id`,
  1 AS `uuid`,
@@ -5536,7 +5468,6 @@ SET @saved_cs_client     = @@character_set_client;
  1 AS `job_uuid`,
  1 AS `job_status`,
  1 AS `job_account_id`*/;
-SET character_set_client = @saved_cs_client;
 CREATE TABLE `storage_pool_work` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT COMMENT 'id',
   `pool_id` bigint unsigned NOT NULL COMMENT 'storage pool associated with the vm',
@@ -5642,7 +5573,6 @@ CREATE TABLE `template_store_ref` (
   KEY `i_template_store_ref__install_path` (`install_path`),
   CONSTRAINT `fk_template_store_ref__template_id` FOREIGN KEY (`template_id`) REFERENCES `vm_template` (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
-SET @saved_cs_client     = @@character_set_client;
 /*!50001 CREATE VIEW `template_view` AS SELECT 
  1 AS `id`,
  1 AS `uuid`,
@@ -5731,7 +5661,6 @@ SET @saved_cs_client     = @@character_set_client;
  1 AS `extension_id`,
  1 AS `extension_uuid`,
  1 AS `extension_name`*/;
-SET character_set_client = @saved_cs_client;
 CREATE TABLE `template_zone_ref` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT,
   `zone_id` bigint unsigned NOT NULL,
@@ -6040,7 +5969,6 @@ CREATE TABLE `user_statistics` (
   KEY `i_user_statistics__account_id_data_center_id` (`account_id`,`data_center_id`),
   CONSTRAINT `fk_user_statistics__account_id` FOREIGN KEY (`account_id`) REFERENCES `account` (`id`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
-SET @saved_cs_client     = @@character_set_client;
 /*!50001 CREATE VIEW `user_view` AS SELECT 
  1 AS `id`,
  1 AS `uuid`,
@@ -6073,7 +6001,6 @@ SET @saved_cs_client     = @@character_set_client;
  1 AS `job_status`,
  1 AS `job_account_id`,
  1 AS `is_user_2fa_enabled`*/;
-SET character_set_client = @saved_cs_client;
 CREATE TABLE `user_vm` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT,
   `iso_id` bigint unsigned DEFAULT NULL,
@@ -6103,7 +6030,6 @@ CREATE TABLE `user_vm_deploy_as_is_details` (
   KEY `fk_user_vm_deploy_as_is_details__vm_id` (`vm_id`),
   CONSTRAINT `fk_user_vm_deploy_as_is_details__vm_id` FOREIGN KEY (`vm_id`) REFERENCES `vm_instance` (`id`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
-SET @saved_cs_client     = @@character_set_client;
 /*!50001 CREATE VIEW `user_vm_view` AS SELECT 
  1 AS `id`,
  1 AS `name`,
@@ -6263,7 +6189,6 @@ SET @saved_cs_client     = @@character_set_client;
  1 AS `lease_expiry_date`,
  1 AS `lease_expiry_action`,
  1 AS `lease_action_execution`*/;
-SET character_set_client = @saved_cs_client;
 CREATE TABLE `version` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT COMMENT 'id',
   `version` char(40) NOT NULL COMMENT 'version',
@@ -6845,7 +6770,6 @@ CREATE TABLE `volume_store_ref` (
   CONSTRAINT `fk_volume_store_ref__store_id` FOREIGN KEY (`store_id`) REFERENCES `image_store` (`id`) ON DELETE CASCADE,
   CONSTRAINT `fk_volume_store_ref__volume_id` FOREIGN KEY (`volume_id`) REFERENCES `volumes` (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
-SET @saved_cs_client     = @@character_set_client;
 /*!50001 CREATE VIEW `volume_view` AS SELECT 
  1 AS `id`,
  1 AS `uuid`,
@@ -6946,7 +6870,6 @@ SET @saved_cs_client     = @@character_set_client;
  1 AS `tag_account_name`,
  1 AS `tag_domain_uuid`,
  1 AS `tag_domain_name`*/;
-SET character_set_client = @saved_cs_client;
 CREATE TABLE `volumes` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT COMMENT 'Primary Key',
   `account_id` bigint unsigned NOT NULL COMMENT 'owner.  foreign key to account table',
@@ -7123,7 +7046,6 @@ CREATE TABLE `vpc_offering_service_map` (
   UNIQUE KEY `vpc_offering_id` (`vpc_offering_id`,`service`,`provider`),
   CONSTRAINT `fk_vpc_offering_service_map__vpc_offering_id` FOREIGN KEY (`vpc_offering_id`) REFERENCES `vpc_offerings` (`id`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
-SET @saved_cs_client     = @@character_set_client;
 /*!50001 CREATE VIEW `vpc_offering_view` AS SELECT 
  1 AS `id`,
  1 AS `uuid`,
@@ -7151,7 +7073,6 @@ SET @saved_cs_client     = @@character_set_client;
  1 AS `zone_uuid`,
  1 AS `zone_name`,
  1 AS `internet_protocol`*/;
-SET character_set_client = @saved_cs_client;
 CREATE TABLE `vpc_offerings` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT COMMENT 'id',
   `uuid` varchar(40) NOT NULL,
@@ -7254,7 +7175,6 @@ CREATE TABLE `webhook_delivery` (
   CONSTRAINT `fk_webhook__event_id` FOREIGN KEY (`event_id`) REFERENCES `event` (`id`) ON DELETE CASCADE,
   CONSTRAINT `fk_webhook__webhook_id` FOREIGN KEY (`webhook_id`) REFERENCES `webhook` (`id`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
-SET @saved_cs_client     = @@character_set_client;
 /*!50001 CREATE VIEW `webhook_delivery_view` AS SELECT 
  1 AS `id`,
  1 AS `uuid`,
@@ -7274,7 +7194,6 @@ SET @saved_cs_client     = @@character_set_client;
  1 AS `mshost_uuid`,
  1 AS `mshost_msid`,
  1 AS `mshost_name`*/;
-SET character_set_client = @saved_cs_client;
 CREATE TABLE `webhook_filter` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT COMMENT 'id of the webhook filter',
   `uuid` varchar(255) DEFAULT NULL COMMENT 'uuid of the webhook filter',
@@ -7288,7 +7207,6 @@ CREATE TABLE `webhook_filter` (
   KEY `i_webhook_filter__webhook_id` (`webhook_id`),
   CONSTRAINT `fk_webhook_filter__webhook_id` FOREIGN KEY (`webhook_id`) REFERENCES `webhook` (`id`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
-SET @saved_cs_client     = @@character_set_client;
 /*!50001 CREATE VIEW `webhook_view` AS SELECT 
  1 AS `id`,
  1 AS `uuid`,
@@ -7312,359 +7230,94 @@ SET @saved_cs_client     = @@character_set_client;
  1 AS `project_id`,
  1 AS `project_uuid`,
  1 AS `project_name`*/;
-SET character_set_client = @saved_cs_client;
-/*!50003 SET @saved_cs_client      = @@character_set_client */ ;
-/*!50003 SET @saved_cs_results     = @@character_set_results */ ;
-/*!50003 SET @saved_col_connection = @@collation_connection */ ;
-/*!50003 SET character_set_client  = utf8mb4 */ ;
-/*!50003 SET character_set_results = utf8mb4 */ ;
-/*!50003 SET collation_connection  = utf8mb4_0900_ai_ci */ ;
-/*!50003 SET @saved_sql_mode       = @@sql_mode */ ;
-/*!50003 SET sql_mode              = 'STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION' */ ;
 DELIMITER ;;
 CREATE PROCEDURE `ADD_GUEST_OS_AND_HYPERVISOR_MAPPING`(     IN guest_os_category_id bigint(20) unsigned,     IN guest_os_display_name VARCHAR(255),     IN guest_os_hypervisor_hypervisor_type VARCHAR(32),     IN guest_os_hypervisor_hypervisor_version VARCHAR(32),     IN guest_os_hypervisor_guest_os_name VARCHAR(255)         )
 BEGIN INSERT  INTO cloud.guest_os (uuid, category_id, display_name, created) SELECT 	UUID(), guest_os_category_id, guest_os_display_name, now() FROM    DUAL WHERE 	not exists( SELECT  1                      FROM    cloud.guest_os                      WHERE   cloud.guest_os.category_id = guest_os_category_id                        AND     cloud.guest_os.display_name = guest_os_display_name) ;	INSERT  INTO cloud.guest_os_hypervisor (uuid, hypervisor_type, hypervisor_version, guest_os_name, guest_os_id, created)      SELECT 	UUID(), guest_os_hypervisor_hypervisor_type, guest_os_hypervisor_hypervisor_version, guest_os_hypervisor_guest_os_name, guest_os.id, now()      FROM 	cloud.guest_os      WHERE 	guest_os.category_id = guest_os_category_id        AND 	guest_os.display_name = guest_os_display_name        AND	NOT EXISTS (SELECT  1                           FROM    cloud.guest_os_hypervisor as hypervisor                           WHERE   hypervisor_type = guest_os_hypervisor_hypervisor_type                             AND     hypervisor_version = guest_os_hypervisor_hypervisor_version                             AND     hypervisor.guest_os_id = guest_os.id                             AND     hypervisor.guest_os_name = guest_os_hypervisor_guest_os_name) ;END ;;
 DELIMITER ;
-/*!50003 SET sql_mode              = @saved_sql_mode */ ;
-/*!50003 SET character_set_client  = @saved_cs_client */ ;
-/*!50003 SET character_set_results = @saved_cs_results */ ;
-/*!50003 SET collation_connection  = @saved_col_connection */ ;
-/*!50003 SET @saved_cs_client      = @@character_set_client */ ;
-/*!50003 SET @saved_cs_results     = @@character_set_results */ ;
-/*!50003 SET @saved_col_connection = @@collation_connection */ ;
-/*!50003 SET character_set_client  = utf8mb4 */ ;
-/*!50003 SET character_set_results = utf8mb4 */ ;
-/*!50003 SET collation_connection  = utf8mb4_0900_ai_ci */ ;
-/*!50003 SET @saved_sql_mode       = @@sql_mode */ ;
-/*!50003 SET sql_mode              = 'STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION' */ ;
 DELIMITER ;;
 CREATE PROCEDURE `IDEMPOTENT_ADD_COLUMN`(         IN in_table_name VARCHAR(200), 		IN in_column_name VARCHAR(200), 		IN in_column_definition VARCHAR(1000) )
 BEGIN     DECLARE CONTINUE HANDLER FOR 1060 BEGIN END; SET @ddl = CONCAT('ALTER TABLE ', in_table_name); SET @ddl = CONCAT(@ddl, ' ', 'ADD COLUMN') ; SET @ddl = CONCAT(@ddl, ' ', in_column_name); SET @ddl = CONCAT(@ddl, ' ', in_column_definition); PREPARE stmt FROM @ddl; EXECUTE stmt; DEALLOCATE PREPARE stmt; END ;;
 DELIMITER ;
-/*!50003 SET sql_mode              = @saved_sql_mode */ ;
-/*!50003 SET character_set_client  = @saved_cs_client */ ;
-/*!50003 SET character_set_results = @saved_cs_results */ ;
-/*!50003 SET collation_connection  = @saved_col_connection */ ;
-/*!50003 SET @saved_cs_client      = @@character_set_client */ ;
-/*!50003 SET @saved_cs_results     = @@character_set_results */ ;
-/*!50003 SET @saved_col_connection = @@collation_connection */ ;
-/*!50003 SET character_set_client  = utf8mb4 */ ;
-/*!50003 SET character_set_results = utf8mb4 */ ;
-/*!50003 SET collation_connection  = utf8mb4_0900_ai_ci */ ;
-/*!50003 SET @saved_sql_mode       = @@sql_mode */ ;
-/*!50003 SET sql_mode              = 'STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION' */ ;
 DELIMITER ;;
 CREATE PROCEDURE `IDEMPOTENT_ADD_FOREIGN_KEY`( 	IN in_table_name VARCHAR(200)     , IN in_key_name VARCHAR(200)     , IN in_foreign_key VARCHAR(200)     , IN in_references VARCHAR(1000) )
 BEGIN     DECLARE CONTINUE HANDLER FOR 1061 BEGIN END; SET @ddl = CONCAT_WS(' ', 'ALTER TABLE ', in_table_name, ' ADD CONSTRAINT ', in_key_name, ' FOREIGN KEY ', in_foreign_key, ' REFERENCES ', in_references, ' ON DELETE CASCADE'); PREPARE stmt FROM @ddl; EXECUTE stmt; DEALLOCATE PREPARE stmt; END ;;
 DELIMITER ;
-/*!50003 SET sql_mode              = @saved_sql_mode */ ;
-/*!50003 SET character_set_client  = @saved_cs_client */ ;
-/*!50003 SET character_set_results = @saved_cs_results */ ;
-/*!50003 SET collation_connection  = @saved_col_connection */ ;
-/*!50003 SET @saved_cs_client      = @@character_set_client */ ;
-/*!50003 SET @saved_cs_results     = @@character_set_results */ ;
-/*!50003 SET @saved_col_connection = @@collation_connection */ ;
-/*!50003 SET character_set_client  = utf8mb4 */ ;
-/*!50003 SET character_set_results = utf8mb4 */ ;
-/*!50003 SET collation_connection  = utf8mb4_0900_ai_ci */ ;
-/*!50003 SET @saved_sql_mode       = @@sql_mode */ ;
-/*!50003 SET sql_mode              = 'STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION' */ ;
 DELIMITER ;;
 CREATE PROCEDURE `IDEMPOTENT_ADD_KEY`( 		IN in_index_name VARCHAR(200)     , IN in_table_name VARCHAR(200)     , IN in_key_definition VARCHAR(1000) )
 BEGIN     DECLARE CONTINUE HANDLER FOR 1061 BEGIN END; SET @ddl = CONCAT('ALTER TABLE ', in_table_name); SET @ddl = CONCAT(@ddl, ' ', ' ADD KEY ') ; SET @ddl = CONCAT(@ddl, ' ', in_index_name); SET @ddl = CONCAT(@ddl, ' ', in_key_definition); PREPARE stmt FROM @ddl; EXECUTE stmt; DEALLOCATE PREPARE stmt; END ;;
 DELIMITER ;
-/*!50003 SET sql_mode              = @saved_sql_mode */ ;
-/*!50003 SET character_set_client  = @saved_cs_client */ ;
-/*!50003 SET character_set_results = @saved_cs_results */ ;
-/*!50003 SET collation_connection  = @saved_col_connection */ ;
-/*!50003 SET @saved_cs_client      = @@character_set_client */ ;
-/*!50003 SET @saved_cs_results     = @@character_set_results */ ;
-/*!50003 SET @saved_col_connection = @@collation_connection */ ;
-/*!50003 SET character_set_client  = utf8mb4 */ ;
-/*!50003 SET character_set_results = utf8mb4 */ ;
-/*!50003 SET collation_connection  = utf8mb4_0900_ai_ci */ ;
-/*!50003 SET @saved_sql_mode       = @@sql_mode */ ;
-/*!50003 SET sql_mode              = 'STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION' */ ;
 DELIMITER ;;
 CREATE PROCEDURE `IDEMPOTENT_ADD_UNIQUE_INDEX`(     IN in_table_name VARCHAR(200),     IN in_index_name VARCHAR(200),     IN in_index_definition VARCHAR(1000) )
 BEGIN     DECLARE CONTINUE HANDLER FOR 1061 BEGIN END; SET @ddl = CONCAT('ALTER TABLE ', in_table_name, ' ', 'ADD UNIQUE INDEX ', in_index_name, ' ', in_index_definition); PREPARE stmt FROM @ddl; EXECUTE stmt; DEALLOCATE PREPARE stmt; END ;;
 DELIMITER ;
-/*!50003 SET sql_mode              = @saved_sql_mode */ ;
-/*!50003 SET character_set_client  = @saved_cs_client */ ;
-/*!50003 SET character_set_results = @saved_cs_results */ ;
-/*!50003 SET collation_connection  = @saved_col_connection */ ;
-/*!50003 SET @saved_cs_client      = @@character_set_client */ ;
-/*!50003 SET @saved_cs_results     = @@character_set_results */ ;
-/*!50003 SET @saved_col_connection = @@collation_connection */ ;
-/*!50003 SET character_set_client  = utf8mb4 */ ;
-/*!50003 SET character_set_results = utf8mb4 */ ;
-/*!50003 SET collation_connection  = utf8mb4_0900_ai_ci */ ;
-/*!50003 SET @saved_sql_mode       = @@sql_mode */ ;
-/*!50003 SET sql_mode              = 'STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION' */ ;
 DELIMITER ;;
 CREATE PROCEDURE `IDEMPOTENT_ADD_UNIQUE_KEY`(     IN in_table_name VARCHAR(200) , IN in_key_name VARCHAR(200) , IN in_key_definition VARCHAR(1000) )
 BEGIN     DECLARE CONTINUE HANDLER FOR 1061 BEGIN END; SET @ddl = CONCAT('ALTER TABLE ', in_table_name); SET @ddl = CONCAT(@ddl, ' ', 'ADD UNIQUE KEY ', in_key_name); SET @ddl = CONCAT(@ddl, ' ', in_key_definition); PREPARE stmt FROM @ddl; EXECUTE stmt; DEALLOCATE PREPARE stmt; END ;;
 DELIMITER ;
-/*!50003 SET sql_mode              = @saved_sql_mode */ ;
-/*!50003 SET character_set_client  = @saved_cs_client */ ;
-/*!50003 SET character_set_results = @saved_cs_results */ ;
-/*!50003 SET collation_connection  = @saved_col_connection */ ;
-/*!50003 SET @saved_cs_client      = @@character_set_client */ ;
-/*!50003 SET @saved_cs_results     = @@character_set_results */ ;
-/*!50003 SET @saved_col_connection = @@collation_connection */ ;
-/*!50003 SET character_set_client  = utf8mb4 */ ;
-/*!50003 SET character_set_results = utf8mb4 */ ;
-/*!50003 SET collation_connection  = utf8mb4_0900_ai_ci */ ;
-/*!50003 SET @saved_sql_mode       = @@sql_mode */ ;
-/*!50003 SET sql_mode              = 'STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION' */ ;
 DELIMITER ;;
 CREATE PROCEDURE `IDEMPOTENT_CHANGE_COLUMN`(     IN in_table_name VARCHAR(200)     , IN in_column_name VARCHAR(200)     , IN in_column_new_name VARCHAR(200)     , IN in_column_new_definition VARCHAR(1000) )
 BEGIN     DECLARE CONTINUE HANDLER FOR 1054 BEGIN END; SET @ddl = CONCAT('ALTER TABLE ', in_table_name); SET @ddl = CONCAT(@ddl, ' ', 'CHANGE COLUMN') ; SET @ddl = CONCAT(@ddl, ' ', in_column_name); SET @ddl = CONCAT(@ddl, ' ', in_column_new_name); SET @ddl = CONCAT(@ddl, ' ', in_column_new_definition); PREPARE stmt FROM @ddl; EXECUTE stmt; DEALLOCATE PREPARE stmt; END ;;
 DELIMITER ;
-/*!50003 SET sql_mode              = @saved_sql_mode */ ;
-/*!50003 SET character_set_client  = @saved_cs_client */ ;
-/*!50003 SET character_set_results = @saved_cs_results */ ;
-/*!50003 SET collation_connection  = @saved_col_connection */ ;
-/*!50003 SET @saved_cs_client      = @@character_set_client */ ;
-/*!50003 SET @saved_cs_results     = @@character_set_results */ ;
-/*!50003 SET @saved_col_connection = @@collation_connection */ ;
-/*!50003 SET character_set_client  = utf8mb4 */ ;
-/*!50003 SET character_set_results = utf8mb4 */ ;
-/*!50003 SET collation_connection  = utf8mb4_0900_ai_ci */ ;
-/*!50003 SET @saved_sql_mode       = @@sql_mode */ ;
-/*!50003 SET sql_mode              = 'STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION' */ ;
 DELIMITER ;;
 CREATE PROCEDURE `IDEMPOTENT_CREATE_UNIQUE_INDEX`( 		IN in_index_name VARCHAR(200)     , IN in_table_name VARCHAR(200)     , IN in_index_definition VARCHAR(1000) )
 BEGIN     DECLARE CONTINUE HANDLER FOR 1061 BEGIN END; SET @ddl = CONCAT('CREATE UNIQUE INDEX ', in_index_name); SET @ddl = CONCAT(@ddl, ' ', ' ON ') ; SET @ddl = CONCAT(@ddl, ' ', in_table_name); SET @ddl = CONCAT(@ddl, ' ', in_index_definition); PREPARE stmt FROM @ddl; EXECUTE stmt; DEALLOCATE PREPARE stmt; END ;;
 DELIMITER ;
-/*!50003 SET sql_mode              = @saved_sql_mode */ ;
-/*!50003 SET character_set_client  = @saved_cs_client */ ;
-/*!50003 SET character_set_results = @saved_cs_results */ ;
-/*!50003 SET collation_connection  = @saved_col_connection */ ;
-/*!50003 SET @saved_cs_client      = @@character_set_client */ ;
-/*!50003 SET @saved_cs_results     = @@character_set_results */ ;
-/*!50003 SET @saved_col_connection = @@collation_connection */ ;
-/*!50003 SET character_set_client  = utf8mb4 */ ;
-/*!50003 SET character_set_results = utf8mb4 */ ;
-/*!50003 SET collation_connection  = utf8mb4_0900_ai_ci */ ;
-/*!50003 SET @saved_sql_mode       = @@sql_mode */ ;
-/*!50003 SET sql_mode              = 'STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION' */ ;
 DELIMITER ;;
 CREATE PROCEDURE `IDEMPOTENT_DROP_COLUMN`(     IN in_table_name VARCHAR(200),     IN in_column_name VARCHAR(200) )
 BEGIN     DECLARE CONTINUE HANDLER FOR 1091 BEGIN END; SET @ddl = CONCAT('ALTER TABLE ', in_table_name, ' DROP COLUMN ', in_column_name); PREPARE stmt FROM @ddl; EXECUTE stmt; DEALLOCATE PREPARE stmt; END ;;
 DELIMITER ;
-/*!50003 SET sql_mode              = @saved_sql_mode */ ;
-/*!50003 SET character_set_client  = @saved_cs_client */ ;
-/*!50003 SET character_set_results = @saved_cs_results */ ;
-/*!50003 SET collation_connection  = @saved_col_connection */ ;
-/*!50003 SET @saved_cs_client      = @@character_set_client */ ;
-/*!50003 SET @saved_cs_results     = @@character_set_results */ ;
-/*!50003 SET @saved_col_connection = @@collation_connection */ ;
-/*!50003 SET character_set_client  = utf8mb4 */ ;
-/*!50003 SET character_set_results = utf8mb4 */ ;
-/*!50003 SET collation_connection  = utf8mb4_0900_ai_ci */ ;
-/*!50003 SET @saved_sql_mode       = @@sql_mode */ ;
-/*!50003 SET sql_mode              = 'STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION' */ ;
 DELIMITER ;;
 CREATE PROCEDURE `IDEMPOTENT_DROP_FOREIGN_KEY`( 		IN in_table_name VARCHAR(200),         IN in_foreign_key_name VARCHAR(200) )
 BEGIN     DECLARE CONTINUE HANDLER FOR 1091, 1025 BEGIN END; SET @ddl = CONCAT('ALTER TABLE ', in_table_name); SET @ddl = CONCAT(@ddl, ' ', ' DROP FOREIGN KEY '); SET @ddl = CONCAT(@ddl, ' ', in_foreign_key_name); PREPARE stmt FROM @ddl; EXECUTE stmt; DEALLOCATE PREPARE stmt; END ;;
 DELIMITER ;
-/*!50003 SET sql_mode              = @saved_sql_mode */ ;
-/*!50003 SET character_set_client  = @saved_cs_client */ ;
-/*!50003 SET character_set_results = @saved_cs_results */ ;
-/*!50003 SET collation_connection  = @saved_col_connection */ ;
-/*!50003 SET @saved_cs_client      = @@character_set_client */ ;
-/*!50003 SET @saved_cs_results     = @@character_set_results */ ;
-/*!50003 SET @saved_col_connection = @@collation_connection */ ;
-/*!50003 SET character_set_client  = utf8mb4 */ ;
-/*!50003 SET character_set_results = utf8mb4 */ ;
-/*!50003 SET collation_connection  = utf8mb4_0900_ai_ci */ ;
-/*!50003 SET @saved_sql_mode       = @@sql_mode */ ;
-/*!50003 SET sql_mode              = 'STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION' */ ;
 DELIMITER ;;
 CREATE PROCEDURE `IDEMPOTENT_DROP_INDEX`( 		IN in_index_name VARCHAR(200)     , IN in_table_name VARCHAR(200) )
 BEGIN     DECLARE CONTINUE HANDLER FOR 1091 BEGIN END; SET @ddl = CONCAT('DROP INDEX ', in_index_name); SET @ddl = CONCAT(@ddl, ' ', ' ON ') ; SET @ddl = CONCAT(@ddl, ' ', in_table_name); PREPARE stmt FROM @ddl; EXECUTE stmt; DEALLOCATE PREPARE stmt; END ;;
 DELIMITER ;
-/*!50003 SET sql_mode              = @saved_sql_mode */ ;
-/*!50003 SET character_set_client  = @saved_cs_client */ ;
-/*!50003 SET character_set_results = @saved_cs_results */ ;
-/*!50003 SET collation_connection  = @saved_col_connection */ ;
-/*!50003 SET @saved_cs_client      = @@character_set_client */ ;
-/*!50003 SET @saved_cs_results     = @@character_set_results */ ;
-/*!50003 SET @saved_col_connection = @@collation_connection */ ;
-/*!50003 SET character_set_client  = utf8mb4 */ ;
-/*!50003 SET character_set_results = utf8mb4 */ ;
-/*!50003 SET collation_connection  = utf8mb4_0900_ai_ci */ ;
-/*!50003 SET @saved_sql_mode       = @@sql_mode */ ;
-/*!50003 SET sql_mode              = 'STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION' */ ;
 DELIMITER ;;
 CREATE PROCEDURE `IDEMPOTENT_DROP_UNIQUE_KEY`(     IN in_table_name VARCHAR(200),     IN in_index_name VARCHAR(200) )
 BEGIN     DECLARE CONTINUE HANDLER FOR 1091, 1025 BEGIN END; SET @ddl = CONCAT('ALTER TABLE ', in_table_name, ' DROP KEY ', in_index_name); PREPARE stmt FROM @ddl; EXECUTE stmt; DEALLOCATE PREPARE stmt; END ;;
 DELIMITER ;
-/*!50003 SET sql_mode              = @saved_sql_mode */ ;
-/*!50003 SET character_set_client  = @saved_cs_client */ ;
-/*!50003 SET character_set_results = @saved_cs_results */ ;
-/*!50003 SET collation_connection  = @saved_col_connection */ ;
-/*!50003 SET @saved_cs_client      = @@character_set_client */ ;
-/*!50003 SET @saved_cs_results     = @@character_set_results */ ;
-/*!50003 SET @saved_col_connection = @@collation_connection */ ;
-/*!50003 SET character_set_client  = utf8mb4 */ ;
-/*!50003 SET character_set_results = utf8mb4 */ ;
-/*!50003 SET collation_connection  = utf8mb4_0900_ai_ci */ ;
-/*!50003 SET @saved_sql_mode       = @@sql_mode */ ;
-/*!50003 SET sql_mode              = 'STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION' */ ;
 DELIMITER ;;
 CREATE PROCEDURE `IDEMPOTENT_INSERT_GUESTOS_HYPERVISOR_MAPPING`(                             IN in_hypervisor_type VARCHAR(32),                             IN in_hypervisor_version VARCHAR(32),                             IN in_guest_os_name VARCHAR(255),                             IN in_guest_os_id BIGINT(20) UNSIGNED,                             IN is_user_defined int(1) UNSIGNED)
 BEGIN         IF NOT EXISTS ((SELECT * FROM `cloud`.`guest_os_hypervisor` WHERE             hypervisor_type=in_hypervisor_type AND             hypervisor_version=in_hypervisor_version AND             guest_os_id = in_guest_os_id))         THEN                 INSERT INTO `cloud`.`guest_os_hypervisor` (                         uuid,                         hypervisor_type,                         hypervisor_version,                         guest_os_name,                         guest_os_id,                         created,                         is_user_defined)                         VALUES (                             UUID(),                             in_hypervisor_type,                             in_hypervisor_version,                             in_guest_os_name,                             in_guest_os_id,                             utc_timestamp(),                             is_user_defined                         ); END IF; END ;;
 DELIMITER ;
-/*!50003 SET sql_mode              = @saved_sql_mode */ ;
-/*!50003 SET character_set_client  = @saved_cs_client */ ;
-/*!50003 SET character_set_results = @saved_cs_results */ ;
-/*!50003 SET collation_connection  = @saved_col_connection */ ;
-/*!50003 SET @saved_cs_client      = @@character_set_client */ ;
-/*!50003 SET @saved_cs_results     = @@character_set_results */ ;
-/*!50003 SET @saved_col_connection = @@collation_connection */ ;
-/*!50003 SET character_set_client  = utf8mb4 */ ;
-/*!50003 SET character_set_results = utf8mb4 */ ;
-/*!50003 SET collation_connection  = utf8mb4_0900_ai_ci */ ;
-/*!50003 SET @saved_sql_mode       = @@sql_mode */ ;
-/*!50003 SET sql_mode              = 'STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION' */ ;
 DELIMITER ;;
 CREATE PROCEDURE `IDEMPOTENT_MODIFY_COLUMN_CHAR_SET`(   IN in_table_name VARCHAR(200) , IN in_column_name VARCHAR(200) , IN in_column_type VARCHAR(200) , IN in_column_definition VARCHAR(1000) )
 BEGIN     DECLARE CONTINUE HANDLER FOR 1060 BEGIN END; SET @ddl = CONCAT('ALTER TABLE ', in_table_name); SET @ddl = CONCAT(@ddl, ' ', ' MODIFY COLUMN') ; SET @ddl = CONCAT(@ddl, ' ', in_column_name); SET @ddl = CONCAT(@ddl, ' ', in_column_type); SET @ddl = CONCAT(@ddl, ' ', ' CHARACTER SET utf8mb4'); SET @ddl = CONCAT(@ddl, ' ', in_column_definition); PREPARE stmt FROM @ddl; EXECUTE stmt; DEALLOCATE PREPARE stmt; END ;;
 DELIMITER ;
-/*!50003 SET sql_mode              = @saved_sql_mode */ ;
-/*!50003 SET character_set_client  = @saved_cs_client */ ;
-/*!50003 SET character_set_results = @saved_cs_results */ ;
-/*!50003 SET collation_connection  = @saved_col_connection */ ;
-/*!50003 SET @saved_cs_client      = @@character_set_client */ ;
-/*!50003 SET @saved_cs_results     = @@character_set_results */ ;
-/*!50003 SET @saved_col_connection = @@collation_connection */ ;
-/*!50003 SET character_set_client  = utf8mb4 */ ;
-/*!50003 SET character_set_results = utf8mb4 */ ;
-/*!50003 SET collation_connection  = utf8mb4_0900_ai_ci */ ;
-/*!50003 SET @saved_sql_mode       = @@sql_mode */ ;
-/*!50003 SET sql_mode              = 'STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION' */ ;
 DELIMITER ;;
 CREATE PROCEDURE `IDEMPOTENT_UPDATE_API_PERMISSION`(     IN role VARCHAR(255),     IN rule VARCHAR(255),     IN permission VARCHAR(255) )
 BEGIN      DECLARE role_id BIGINT(20) UNSIGNED ;    DECLARE max_sort_order BIGINT(20) UNSIGNED ;   SELECT `r`.`id` INTO role_id     FROM `cloud`.`roles` `r`     WHERE `r`.`name` = role         AND `r`.`is_default` = 1 ;   SELECT MAX(`rp`.`sort_order`) INTO max_sort_order     FROM `cloud`.`role_permissions` `rp`     WHERE `rp`.`role_id` = role_id ;   IF NOT EXISTS (         SELECT * FROM `cloud`.`role_permissions` `rp`         WHERE `rp`.`role_id` = role_id             AND `rp`.`rule` = rule     ) THEN         UPDATE `cloud`.`role_permissions` `rp`         SET `rp`.`sort_order` = max_sort_order + 1         WHERE `rp`.`sort_order` = max_sort_order             AND `rp`.`role_id` = role_id ;       INSERT INTO `cloud`.`role_permissions`             (uuid, role_id, rule, permission, sort_order)         VALUES (uuid(), role_id, rule, permission, max_sort_order) ;   END IF ;END ;;
 DELIMITER ;
-/*!50003 SET sql_mode              = @saved_sql_mode */ ;
-/*!50003 SET character_set_client  = @saved_cs_client */ ;
-/*!50003 SET character_set_results = @saved_cs_results */ ;
-/*!50003 SET collation_connection  = @saved_col_connection */ ;
-/*!50003 SET @saved_cs_client      = @@character_set_client */ ;
-/*!50003 SET @saved_cs_results     = @@character_set_results */ ;
-/*!50003 SET @saved_col_connection = @@collation_connection */ ;
-/*!50003 SET character_set_client  = utf8mb4 */ ;
-/*!50003 SET character_set_results = utf8mb4 */ ;
-/*!50003 SET collation_connection  = utf8mb4_0900_ai_ci */ ;
-/*!50003 SET @saved_sql_mode       = @@sql_mode */ ;
-/*!50003 SET sql_mode              = 'STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION' */ ;
 DELIMITER ;;
 CREATE PROCEDURE `INSERT_CATEGORY_IF_NOT_EXIST`(IN os_name VARCHAR(255))
 BEGIN     IF NOT EXISTS ((SELECT 1 FROM `cloud`.`guest_os_category` WHERE name = os_name))     THEN         INSERT INTO `cloud`.`guest_os_category` (name, uuid)             VALUES (os_name, UUID()) ;   END IF ; END ;;
 DELIMITER ;
-/*!50003 SET sql_mode              = @saved_sql_mode */ ;
-/*!50003 SET character_set_client  = @saved_cs_client */ ;
-/*!50003 SET character_set_results = @saved_cs_results */ ;
-/*!50003 SET collation_connection  = @saved_col_connection */ ;
-/*!50003 SET @saved_cs_client      = @@character_set_client */ ;
-/*!50003 SET @saved_cs_results     = @@character_set_results */ ;
-/*!50003 SET @saved_col_connection = @@collation_connection */ ;
-/*!50003 SET character_set_client  = utf8mb4 */ ;
-/*!50003 SET character_set_results = utf8mb4 */ ;
-/*!50003 SET collation_connection  = utf8mb4_0900_ai_ci */ ;
-/*!50003 SET @saved_sql_mode       = @@sql_mode */ ;
-/*!50003 SET sql_mode              = 'STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION' */ ;
 DELIMITER ;;
 CREATE PROCEDURE `INSERT_EXTENSION_CUSTOM_ACTION_DETAILS_IF_NOT_EXISTS`(     IN ext_name VARCHAR(255),     IN action_name VARCHAR(255),     IN param_json TEXT )
 BEGIN     DECLARE action_id BIGINT UNSIGNED ;   SELECT `eca`.`id` INTO action_id FROM `cloud`.`extension_custom_action` `eca`     JOIN `cloud`.`extension` `e` ON `e`.`id` = `eca`.`extension_id`     WHERE `eca`.`name` = action_name AND `e`.`name` = ext_name LIMIT 1 ;   IF NOT EXISTS (         SELECT 1 FROM `cloud`.`extension_custom_action_details`         WHERE `extension_custom_action_id` = action_id           AND `name` = 'parameters'     ) THEN         INSERT INTO `cloud`.`extension_custom_action_details` (             `extension_custom_action_id`,             `name`,             `value`,             `display`         ) VALUES (             action_id,             'parameters',             param_json,             0         ) ;   END IF ;END ;;
 DELIMITER ;
-/*!50003 SET sql_mode              = @saved_sql_mode */ ;
-/*!50003 SET character_set_client  = @saved_cs_client */ ;
-/*!50003 SET character_set_results = @saved_cs_results */ ;
-/*!50003 SET collation_connection  = @saved_col_connection */ ;
-/*!50003 SET @saved_cs_client      = @@character_set_client */ ;
-/*!50003 SET @saved_cs_results     = @@character_set_results */ ;
-/*!50003 SET @saved_col_connection = @@collation_connection */ ;
-/*!50003 SET character_set_client  = utf8mb4 */ ;
-/*!50003 SET character_set_results = utf8mb4 */ ;
-/*!50003 SET collation_connection  = utf8mb4_0900_ai_ci */ ;
-/*!50003 SET @saved_sql_mode       = @@sql_mode */ ;
-/*!50003 SET sql_mode              = 'STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION' */ ;
 DELIMITER ;;
 CREATE PROCEDURE `INSERT_EXTENSION_CUSTOM_ACTION_IF_NOT_EXISTS`(     IN ext_name VARCHAR(255),     IN action_name VARCHAR(255),     IN action_desc VARCHAR(4096),     IN resource_type VARCHAR(255),     IN allowed_roles INT UNSIGNED,     IN success_msg VARCHAR(4096),     IN error_msg VARCHAR(4096),     IN timeout_seconds INT UNSIGNED )
 BEGIN     DECLARE ext_id BIGINT ;   SELECT `id` INTO ext_id FROM `cloud`.`extension` WHERE `name` = ext_name LIMIT 1 ;   IF NOT EXISTS (         SELECT 1 FROM `cloud`.`extension_custom_action` WHERE `name` = action_name AND `extension_id` = ext_id     ) THEN         INSERT INTO `cloud`.`extension_custom_action` (             `uuid`, `name`, `description`, `extension_id`, `resource_type`,             `allowed_role_types`, `success_message`, `error_message`,             `enabled`, `timeout`, `created`, `removed`         )         VALUES (             UUID(), action_name, action_desc, ext_id, resource_type,             allowed_roles, success_msg, error_msg,             1, timeout_seconds, NOW(), NULL         ) ;   END IF ;END ;;
 DELIMITER ;
-/*!50003 SET sql_mode              = @saved_sql_mode */ ;
-/*!50003 SET character_set_client  = @saved_cs_client */ ;
-/*!50003 SET character_set_results = @saved_cs_results */ ;
-/*!50003 SET collation_connection  = @saved_col_connection */ ;
-/*!50003 SET @saved_cs_client      = @@character_set_client */ ;
-/*!50003 SET @saved_cs_results     = @@character_set_results */ ;
-/*!50003 SET @saved_col_connection = @@collation_connection */ ;
-/*!50003 SET character_set_client  = utf8mb4 */ ;
-/*!50003 SET character_set_results = utf8mb4 */ ;
-/*!50003 SET collation_connection  = utf8mb4_0900_ai_ci */ ;
-/*!50003 SET @saved_sql_mode       = @@sql_mode */ ;
-/*!50003 SET sql_mode              = 'STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION' */ ;
 DELIMITER ;;
 CREATE PROCEDURE `INSERT_EXTENSION_DETAIL_IF_NOT_EXISTS`(     IN ext_name VARCHAR(255),     IN detail_key VARCHAR(255),     IN detail_value TEXT,     IN display TINYINT(1) )
 BEGIN     DECLARE ext_id BIGINT ;   SELECT `id` INTO ext_id FROM `cloud`.`extension` WHERE `name` = ext_name LIMIT 1 ;   IF NOT EXISTS (         SELECT 1 FROM `cloud`.`extension_details`         WHERE `extension_id` = ext_id AND `name` = detail_key     ) THEN         INSERT INTO `cloud`.`extension_details` (             `extension_id`, `name`, `value`, `display`         )         VALUES (             ext_id, detail_key, detail_value, display         ) ;   END IF ;END ;;
 DELIMITER ;
-/*!50003 SET sql_mode              = @saved_sql_mode */ ;
-/*!50003 SET character_set_client  = @saved_cs_client */ ;
-/*!50003 SET character_set_results = @saved_cs_results */ ;
-/*!50003 SET collation_connection  = @saved_col_connection */ ;
-/*!50003 SET @saved_cs_client      = @@character_set_client */ ;
-/*!50003 SET @saved_cs_results     = @@character_set_results */ ;
-/*!50003 SET @saved_col_connection = @@collation_connection */ ;
-/*!50003 SET character_set_client  = utf8mb4 */ ;
-/*!50003 SET character_set_results = utf8mb4 */ ;
-/*!50003 SET collation_connection  = utf8mb4_0900_ai_ci */ ;
-/*!50003 SET @saved_sql_mode       = @@sql_mode */ ;
-/*!50003 SET sql_mode              = 'STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION' */ ;
 DELIMITER ;;
 CREATE PROCEDURE `INSERT_EXTENSION_IF_NOT_EXISTS`(     IN ext_name VARCHAR(255),     IN ext_desc VARCHAR(255),     IN ext_path VARCHAR(255) )
 BEGIN     IF NOT EXISTS (         SELECT 1 FROM `cloud`.`extension` WHERE `name` = ext_name     ) THEN         INSERT INTO `cloud`.`extension` (             `uuid`, `name`, `description`, `type`,             `relative_path`, `path_ready`,             `is_user_defined`, `state`, `created`, `removed`         )         VALUES (             UUID(), ext_name, ext_desc, 'Orchestrator',             ext_path, 1, 0, 'Enabled', NOW(), NULL         ) ;   END IF ;END ;;
 DELIMITER ;
-/*!50003 SET sql_mode              = @saved_sql_mode */ ;
-/*!50003 SET character_set_client  = @saved_cs_client */ ;
-/*!50003 SET character_set_results = @saved_cs_results */ ;
-/*!50003 SET collation_connection  = @saved_col_connection */ ;
-/*!50003 SET @saved_cs_client      = @@character_set_client */ ;
-/*!50003 SET @saved_cs_results     = @@character_set_results */ ;
-/*!50003 SET @saved_col_connection = @@collation_connection */ ;
-/*!50003 SET character_set_client  = utf8mb4 */ ;
-/*!50003 SET character_set_results = utf8mb4 */ ;
-/*!50003 SET collation_connection  = utf8mb4_0900_ai_ci */ ;
-/*!50003 SET @saved_sql_mode       = @@sql_mode */ ;
-/*!50003 SET sql_mode              = 'STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION' */ ;
 DELIMITER ;;
 CREATE PROCEDURE `UPDATE_CATEGORY_FOR_GUEST_OSES`(IN category_name VARCHAR(255), IN os_name VARCHAR(255))
 BEGIN     DECLARE category_id BIGINT ;   SELECT `id` INTO category_id     FROM `cloud`.`guest_os_category`     WHERE `name` = category_name     LIMIT 1 ;   IF category_id IS NULL THEN         SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Category not found' ;   END IF ;   UPDATE `cloud`.`guest_os`     SET `category_id` = category_id     WHERE `display_name` LIKE CONCAT('%', os_name, '%') ; END ;;
 DELIMITER ;
-/*!50003 SET sql_mode              = @saved_sql_mode */ ;
-/*!50003 SET character_set_client  = @saved_cs_client */ ;
-/*!50003 SET character_set_results = @saved_cs_results */ ;
-/*!50003 SET collation_connection  = @saved_col_connection */ ;
-/*!50003 SET @saved_cs_client      = @@character_set_client */ ;
-/*!50003 SET @saved_cs_results     = @@character_set_results */ ;
-/*!50003 SET @saved_col_connection = @@collation_connection */ ;
-/*!50003 SET character_set_client  = utf8mb4 */ ;
-/*!50003 SET character_set_results = utf8mb4 */ ;
-/*!50003 SET collation_connection  = utf8mb4_0900_ai_ci */ ;
-/*!50003 SET @saved_sql_mode       = @@sql_mode */ ;
-/*!50003 SET sql_mode              = 'STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION' */ ;
 DELIMITER ;;
 CREATE PROCEDURE `UPDATE_NEW_AND_DELETE_OLD_CATEGORY_FOR_GUEST_OS`(IN to_category_name VARCHAR(255), IN from_category_name VARCHAR(255))
 BEGIN     DECLARE done INT DEFAULT 0 ;   DECLARE to_category_id BIGINT ;   SELECT id INTO to_category_id     FROM `cloud`.`guest_os_category`     WHERE `name` = to_category_name     LIMIT 1 ;   IF to_category_id IS NULL THEN         SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'ToCategory not found' ;   END IF ;   UPDATE `cloud`.`guest_os`     SET `category_id` = to_category_id     WHERE `category_id` = (SELECT `id` FROM `cloud`.`guest_os_category` WHERE `name` = from_category_name) ;   UPDATE `cloud`.`guest_os_category` SET `removed`=now() WHERE `name` = from_category_name ; END ;;
 DELIMITER ;
-/*!50003 SET sql_mode              = @saved_sql_mode */ ;
-/*!50003 SET character_set_client  = @saved_cs_client */ ;
-/*!50003 SET character_set_results = @saved_cs_results */ ;
-/*!50003 SET collation_connection  = @saved_col_connection */ ;
 
 CREATE DATABASE /*!32312 IF NOT EXISTS*/ `cloud_usage` /*!40100 DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci */ /*!80016 DEFAULT ENCRYPTION='N' */;
 
@@ -7774,7 +7427,6 @@ CREATE TABLE `quota_email_templates` (
   PRIMARY KEY (`id`),
   UNIQUE KEY `template_name` (`template_name`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
-SET @saved_cs_client     = @@character_set_client;
 /*!50001 CREATE VIEW `quota_summary_view` AS SELECT 
  1 AS `account_id`,
  1 AS `quota_balance`,
@@ -7796,7 +7448,6 @@ SET @saved_cs_client     = @@character_set_client;
  1 AS `project_uuid`,
  1 AS `project_name`,
  1 AS `project_removed`*/;
-SET character_set_client = @saved_cs_client;
 CREATE TABLE `quota_tariff` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT,
   `usage_type` int unsigned DEFAULT NULL,
@@ -7839,7 +7490,6 @@ CREATE TABLE `quota_usage` (
   `end_date` datetime NOT NULL COMMENT 'end time for this usage item',
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
-SET @saved_cs_client     = @@character_set_client;
 /*!50001 CREATE VIEW `quota_usage_view` AS SELECT 
  1 AS `id`,
  1 AS `usage_item_id`,
@@ -7853,7 +7503,6 @@ SET @saved_cs_client     = @@character_set_client;
  1 AS `resource_id`,
  1 AS `network_id`,
  1 AS `offering_id`*/;
-SET character_set_client = @saved_cs_client;
 CREATE TABLE `usage_backup` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT,
   `zone_id` bigint unsigned NOT NULL,
@@ -8180,86 +7829,26 @@ CREATE TABLE `vm_disk_statistics` (
   UNIQUE KEY `id` (`id`),
   UNIQUE KEY `account_id` (`account_id`,`data_center_id`,`vm_id`,`volume_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
-/*!50003 SET @saved_cs_client      = @@character_set_client */ ;
-/*!50003 SET @saved_cs_results     = @@character_set_results */ ;
-/*!50003 SET @saved_col_connection = @@collation_connection */ ;
-/*!50003 SET character_set_client  = utf8mb4 */ ;
-/*!50003 SET character_set_results = utf8mb4 */ ;
-/*!50003 SET collation_connection  = utf8mb4_0900_ai_ci */ ;
-/*!50003 SET @saved_sql_mode       = @@sql_mode */ ;
-/*!50003 SET sql_mode              = 'STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION' */ ;
 DELIMITER ;;
 CREATE PROCEDURE `IDEMPOTENT_ADD_COLUMN`(     IN in_table_name VARCHAR(200) , IN in_column_name VARCHAR(200) , IN in_column_definition VARCHAR(1000) )
 BEGIN     DECLARE CONTINUE HANDLER FOR 1060 BEGIN END; SET @ddl = CONCAT('ALTER TABLE ', in_table_name); SET @ddl = CONCAT(@ddl, ' ', 'ADD COLUMN') ; SET @ddl = CONCAT(@ddl, ' ', in_column_name); SET @ddl = CONCAT(@ddl, ' ', in_column_definition); PREPARE stmt FROM @ddl; EXECUTE stmt; DEALLOCATE PREPARE stmt; END ;;
 DELIMITER ;
-/*!50003 SET sql_mode              = @saved_sql_mode */ ;
-/*!50003 SET character_set_client  = @saved_cs_client */ ;
-/*!50003 SET character_set_results = @saved_cs_results */ ;
-/*!50003 SET collation_connection  = @saved_col_connection */ ;
-/*!50003 SET @saved_cs_client      = @@character_set_client */ ;
-/*!50003 SET @saved_cs_results     = @@character_set_results */ ;
-/*!50003 SET @saved_col_connection = @@collation_connection */ ;
-/*!50003 SET character_set_client  = utf8mb4 */ ;
-/*!50003 SET character_set_results = utf8mb4 */ ;
-/*!50003 SET collation_connection  = utf8mb4_0900_ai_ci */ ;
-/*!50003 SET @saved_sql_mode       = @@sql_mode */ ;
-/*!50003 SET sql_mode              = 'STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION' */ ;
 DELIMITER ;;
 CREATE PROCEDURE `IDEMPOTENT_ADD_UNIQUE_INDEX`(     IN in_table_name VARCHAR(200) , IN in_index_name VARCHAR(200) , IN in_index_definition VARCHAR(1000) )
 BEGIN     DECLARE CONTINUE HANDLER FOR 1061 BEGIN END; SET @ddl = CONCAT('ALTER TABLE ', in_table_name); SET @ddl = CONCAT(@ddl, ' ', 'ADD UNIQUE INDEX ', in_index_name); SET @ddl = CONCAT(@ddl, ' ', in_index_definition); PREPARE stmt FROM @ddl; EXECUTE stmt; DEALLOCATE PREPARE stmt; END ;;
 DELIMITER ;
-/*!50003 SET sql_mode              = @saved_sql_mode */ ;
-/*!50003 SET character_set_client  = @saved_cs_client */ ;
-/*!50003 SET character_set_results = @saved_cs_results */ ;
-/*!50003 SET collation_connection  = @saved_col_connection */ ;
-/*!50003 SET @saved_cs_client      = @@character_set_client */ ;
-/*!50003 SET @saved_cs_results     = @@character_set_results */ ;
-/*!50003 SET @saved_col_connection = @@collation_connection */ ;
-/*!50003 SET character_set_client  = utf8mb4 */ ;
-/*!50003 SET character_set_results = utf8mb4 */ ;
-/*!50003 SET collation_connection  = utf8mb4_0900_ai_ci */ ;
-/*!50003 SET @saved_sql_mode       = @@sql_mode */ ;
-/*!50003 SET sql_mode              = 'STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION' */ ;
 DELIMITER ;;
 CREATE PROCEDURE `IDEMPOTENT_CHANGE_COLUMN`(     IN in_table_name VARCHAR(200)     , IN in_old_column_name VARCHAR(200)     , IN in_new_column_name VARCHAR(200)     , IN in_column_definition VARCHAR(1000) )
 BEGIN     DECLARE CONTINUE HANDLER FOR 1060 BEGIN END; SET @ddl = CONCAT('ALTER TABLE ', in_table_name); SET @ddl = CONCAT(@ddl, ' ', ' CHANGE COLUMN') ; SET @ddl = CONCAT(@ddl, ' ', in_old_column_name); SET @ddl = CONCAT(@ddl, ' ', in_new_column_name); SET @ddl = CONCAT(@ddl, ' ', in_column_definition); PREPARE stmt FROM @ddl; EXECUTE stmt; DEALLOCATE PREPARE stmt; END ;;
 DELIMITER ;
-/*!50003 SET sql_mode              = @saved_sql_mode */ ;
-/*!50003 SET character_set_client  = @saved_cs_client */ ;
-/*!50003 SET character_set_results = @saved_cs_results */ ;
-/*!50003 SET collation_connection  = @saved_col_connection */ ;
-/*!50003 SET @saved_cs_client      = @@character_set_client */ ;
-/*!50003 SET @saved_cs_results     = @@character_set_results */ ;
-/*!50003 SET @saved_col_connection = @@collation_connection */ ;
-/*!50003 SET character_set_client  = utf8mb4 */ ;
-/*!50003 SET character_set_results = utf8mb4 */ ;
-/*!50003 SET collation_connection  = utf8mb4_0900_ai_ci */ ;
-/*!50003 SET @saved_sql_mode       = @@sql_mode */ ;
-/*!50003 SET sql_mode              = 'STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION' */ ;
 DELIMITER ;;
 CREATE PROCEDURE `IDEMPOTENT_DROP_INDEX`(     IN in_index_name VARCHAR(200) , IN in_table_name VARCHAR(200) )
 BEGIN     DECLARE CONTINUE HANDLER FOR 1091 BEGIN END; SET @ddl = CONCAT('DROP INDEX ', in_index_name); SET @ddl = CONCAT(@ddl, ' ', ' ON ') ; SET @ddl = CONCAT(@ddl, ' ', in_table_name); PREPARE stmt FROM @ddl; EXECUTE stmt; DEALLOCATE PREPARE stmt; END ;;
 DELIMITER ;
-/*!50003 SET sql_mode              = @saved_sql_mode */ ;
-/*!50003 SET character_set_client  = @saved_cs_client */ ;
-/*!50003 SET character_set_results = @saved_cs_results */ ;
-/*!50003 SET collation_connection  = @saved_col_connection */ ;
-/*!50003 SET @saved_cs_client      = @@character_set_client */ ;
-/*!50003 SET @saved_cs_results     = @@character_set_results */ ;
-/*!50003 SET @saved_col_connection = @@collation_connection */ ;
-/*!50003 SET character_set_client  = utf8mb4 */ ;
-/*!50003 SET character_set_results = utf8mb4 */ ;
-/*!50003 SET collation_connection  = utf8mb4_0900_ai_ci */ ;
-/*!50003 SET @saved_sql_mode       = @@sql_mode */ ;
-/*!50003 SET sql_mode              = 'STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION' */ ;
 DELIMITER ;;
 CREATE PROCEDURE `IDEMPOTENT_MODIFY_COLUMN_CHAR_SET`(   IN in_table_name VARCHAR(200) , IN in_column_name VARCHAR(200) , IN in_column_type VARCHAR(200) , IN in_column_definition VARCHAR(1000) )
 BEGIN     DECLARE CONTINUE HANDLER FOR 1060 BEGIN END; SET @ddl = CONCAT('ALTER TABLE ', in_table_name); SET @ddl = CONCAT(@ddl, ' ', ' MODIFY COLUMN') ; SET @ddl = CONCAT(@ddl, ' ', in_column_name); SET @ddl = CONCAT(@ddl, ' ', in_column_type); SET @ddl = CONCAT(@ddl, ' ', ' CHARACTER SET utf8mb4'); SET @ddl = CONCAT(@ddl, ' ', in_column_definition); PREPARE stmt FROM @ddl; EXECUTE stmt; DEALLOCATE PREPARE stmt; END ;;
 DELIMITER ;
-/*!50003 SET sql_mode              = @saved_sql_mode */ ;
-/*!50003 SET character_set_client  = @saved_cs_client */ ;
-/*!50003 SET character_set_results = @saved_cs_results */ ;
-/*!50003 SET collation_connection  = @saved_col_connection */ ;
 
 USE `cloud`;
 /*!50001 DROP VIEW IF EXISTS `account_netstats_view`*/;
@@ -8432,6 +8021,5 @@ USE `cloud_usage`;
 /*!50001 CREATE ALGORITHM=UNDEFINED */
 /*!50013 SQL SECURITY DEFINER */
 /*!50001 VIEW `quota_usage_view` AS select `qu`.`id` AS `id`,`qu`.`usage_item_id` AS `usage_item_id`,`qu`.`zone_id` AS `zone_id`,`qu`.`account_id` AS `account_id`,`qu`.`domain_id` AS `domain_id`,`qu`.`usage_type` AS `usage_type`,`qu`.`quota_used` AS `quota_used`,`qu`.`start_date` AS `start_date`,`qu`.`end_date` AS `end_date`,`cu`.`usage_id` AS `resource_id`,`cu`.`network_id` AS `network_id`,`cu`.`offering_id` AS `offering_id` from (`quota_usage` `qu` join `cloud_usage` `cu` on((`cu`.`id` = `qu`.`usage_item_id`))) */;
-SET @@SESSION.SQL_LOG_BIN = @MYSQLDUMP_TEMP_LOG_BIN;
 
 
