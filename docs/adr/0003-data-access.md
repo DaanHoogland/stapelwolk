@@ -46,8 +46,9 @@ Options considered:
 - **Queries**: built with `sea-query`, so one query description runs on every supported
   engine. Queries are written explicitly: joins, ordering and paging are chosen by hand to
   match CloudStack, not derived by an ORM.
-- **Identifiers**: `xtask` generates a sea-query identifier enum for every table and view from
-  `spec/schema`. A wrong table or column name fails to compile.
+- **Identifiers**: a sea-query identifier enum for every table and view is generated from
+  `spec/schema` by the `build.rs` of `stapelwolk-db` (see
+  [ADR 0005](0005-generated-api-types.md)). A wrong table or column name fails to compile.
 - **Engine-specific SQL** (upserts, row locks, named locks, version gate) lives in
   `stapelwolk-db` behind a dialect interface. Domain crates never write engine-specific SQL.
 - **Rows**: `sqlx::FromRow` structs using portable types only. `DbId` keeps `u64` in the API

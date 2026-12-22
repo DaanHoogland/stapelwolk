@@ -10,8 +10,9 @@ Decisions still to make. When one is settled, move it to an ADR under `docs/adr/
    so Stapelwolk stays on the CloudStack schema.
 3. **DB access.** *Decided*, see [ADR 0003](adr/0003-data-access.md): `sqlx` with
    `sea-query`, engine agnostic by design, MySQL 8 and MariaDB as reference engines.
-4. **Generated vs hand-written API types.** Generate parameter and response structs from
-   `spec/api`, or write them by hand and test them against the spec?
+4. **Generated vs hand-written API types.** *Decided*, see
+   [ADR 0005](adr/0005-generated-api-types.md): parameter and response types, dispatch and
+   `listApis` are generated from `spec/api` at build time; behaviour is hand-written.
 5. **Out-of-process contract.** gRPC (`tonic`) or JSON-RPC over Unix sockets? gRPC gives
    typed contracts in many languages. JSON-RPC is easier to debug and closer to the
    script tier.

@@ -14,8 +14,13 @@ early, and earn trust before it writes anything.
 - [x] Settings spec from that database after one management server start.
 - [ ] Regenerate all specs from the 24.0.0 release tag once it exists.
 - [ ] CI, with a database matrix of the supported MySQL and MariaDB versions.
-- [ ] Generated sea-query identifiers from `spec/schema`, and `xtask check-tables` for table
-  ownership ([ADR 0003](adr/0003-data-access.md)).
+- [ ] Sea-query identifiers generated from `spec/schema` at build time, and
+  `xtask check-tables` for table ownership ([ADR 0003](adr/0003-data-access.md),
+  [ADR 0005](adr/0005-generated-api-types.md)).
+- [ ] Response object names in the API spec: literal `setObjectName(...)` values extracted,
+  the rest listed by hand ([ADR 0005](adr/0005-generated-api-types.md)).
+- [ ] `stapelwolk-codegen`, run from `build.rs`, for API parameter and response types,
+  dispatch and `listApis`, with snapshot tests ([ADR 0005](adr/0005-generated-api-types.md)).
 - [ ] Conformance harness on top of cloudstack-rs.
 
 ## Phase 1: Shadow (L0)

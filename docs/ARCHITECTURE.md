@@ -23,7 +23,8 @@
    as deep call chains with partial cleanup in `finally` blocks.
 6. **Contracts are data.** API commands, response fields, agent commands and the DB schema
    are described in `spec/`, extracted from a reference CloudStack. Code is generated from or
-   checked against those specs.
+   checked against those specs. Code is generated at build time and not committed, so the
+   spec is the only source of truth ([ADR 0005](adr/0005-generated-api-types.md)).
 
 ## Layers
 
