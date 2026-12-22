@@ -40,7 +40,7 @@ early, and earn trust before it writes anything.
 
 ## Phase 3: Simulator (L2)
 
-- `inventory`, `agent-proto`, `agent-gateway`, `placement`, `compute`, `storage`, `images`,
+- `inventory`, `agentproto`, `agentgateway`, `placement`, `compute`, `storage`, `images`,
   `network` (basic + advanced isolated), `systemvm`, `accounting`.
 - Simulator hypervisor driver.
 - Pass the Marvin smoke tests that run against the simulator.

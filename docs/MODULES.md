@@ -1,7 +1,8 @@
 # Modules
 
 This is a proposed Cargo workspace layout. Crate names are `stapelwolk-<name>` and live in
-`crates/<name>`. Drivers live in `drivers/<kind>/<name>`.
+`crates/<name>`. Drivers are `stapelwolk-<kind>-<name>` and live in `drivers/<kind>/<name>`.
+Each element of a name is a single word; see [ADR 0006](adr/0006-naming.md).
 
 ## Starting set
 
@@ -32,8 +33,8 @@ To reach L2 (simulator) and L3 (KVM):
 | Crate | Responsibility |
 |---|---|
 | `inventory` | Zones, pods, clusters, hosts, capacity, dedication, maintenance |
-| `agent-proto` | Port 8250 framing, Gson codec with the Java class-name registry, TLS and agent certificate provisioning |
-| `agent-gateway` | Agent connections, ping and status, request/answer routing, agent load balancing and transfer between management servers |
+| `agentproto` | Port 8250 framing, Gson codec with the Java class-name registry, TLS and agent certificate provisioning |
+| `agentgateway` | Agent connections, ping and status, request/answer routing, agent load balancing and transfer between management servers |
 | `cluster` | `mshost` registration, heartbeat, peer messaging, failover |
 | `placement` | Planners, allocators, affinity processors, DRS, as pure functions over a capacity snapshot |
 | `compute` | Instance lifecycle and state machine, offerings, userdata, VM snapshots, instance groups, affinity groups |
@@ -46,12 +47,12 @@ To reach L2 (simulator) and L3 (KVM):
 | `ha` | VM HA, host HA, fencing |
 | `drivers/hypervisor/simulator` | First driver. Makes L2 testable without hardware |
 | `drivers/hypervisor/kvm` | Talks to the stock KVM agent |
-| `drivers/storage/nfs`, `drivers/storage/ceph-rbd` | First primary and image storage drivers |
-| `drivers/network/virtual-router` | Default network provider |
+| `drivers/storage/nfs`, `drivers/storage/rbd` | First primary and image storage drivers |
+| `drivers/network/virtualrouter` | Default network provider |
 
 ## Later
 
-- Contexts: `backup`, `kms`, `quota`, `metrics`, `oobm`, `object-storage`, `gpu`
+- Contexts: `backup`, `kms`, `quota`, `metrics`, `oobm`, `objectstorage`, `gpu`
 - Applications on top of the domain: `kubernetes` (CKS), `autoscale`, `webhooks`
 - Binaries: `stapelwolk-usage` (usage server), `stapelwolk-ctl` (setup and key tools),
   `stapelwolk-migrate` (moves a database between engines, see
@@ -72,7 +73,7 @@ Each crate declares a layer in its `Cargo.toml`, and `cargo xtask check-deps` en
 | `spi` | spi | foundation, platform |
 | `driver` | drivers/* | foundation, platform, spi |
 | `domain` | identity, inventory, compute, ... | foundation, platform, spi, domain |
-| `edge` | api, agent-gateway | foundation, platform, spi, domain |
+| `edge` | api, agentgateway | foundation, platform, spi, domain |
 | `app` / `test` | server, usage, ctl / conformance | everything |
 
 Each domain crate is split as `<name>` (public trait, commands, events, DTOs) and
@@ -87,10 +88,10 @@ necessary. Until then, a module boundary with `pub(crate)` is enough.
 | `server/` managers | split over the domain crates by bounded context |
 | `engine/orchestration`, `engine/storage` | `compute`, `storage` and `jobs` orchestration plans |
 | `engine/schema` (VO, DAO, SQL) | repositories inside the owning crates; `spec/schema` |
-| `framework/{config,db,jobs,events,cluster,ca,security}` | `config`, `db`, `jobs`, `events`, `cluster`, `crypto`, `agent-proto` |
+| `framework/{config,db,jobs,events,cluster,ca,security}` | `config`, `db`, `jobs`, `events`, `cluster`, `crypto`, `agentproto` |
 | `framework/extensions`, `plugins/hypervisors/external` | `spi` + script tier + `drivers/hypervisor/external` |
 | `plugins/*` | `drivers/*` |
-| `core/` (agent commands) | `spec/agent` + `agent-proto` |
+| `core/` (agent commands) | `spec/agent` + `agentproto` |
 | `usage/` | `stapelwolk-usage` |
 | `ui/` | unchanged, served by `server` |
 | `agent/`, `systemvm/` | unchanged, reused as is |

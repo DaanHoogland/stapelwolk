@@ -24,8 +24,8 @@ Decisions still to make. When one is settled, move it to an ADR under `docs/adr/
    Java one byte for byte?
 9. **Licence and home.** Apache-2.0 as an independent project, with an eye on proposing it to
    the ASF later? Check the naming against the ASF trademark policy before any public release.
-10. **Crate naming.** `stapelwolk-*` for every crate, or short internal names with only the
-    public crates prefixed?
+10. **Crate naming.** *Decided*, see [ADR 0006](adr/0006-naming.md): `stapelwolk-` on every
+    package, one word per element, drivers as `stapelwolk-<kind>-<name>`.
 11. **24.0.x patch releases.** CloudStack will likely ship 24.0.1 and later patch releases.
     Accept installations on those as a migration source too, or require exactly 24.0.0?
 12. **Upgrade mechanism.** Stapelwolk upgrades the database from one CloudStack release's

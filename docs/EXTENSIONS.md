@@ -13,10 +13,10 @@ and a **contract version**.
 | Extension point | Examples | Replaces in CloudStack |
 |---|---|---|
 | `HypervisorDriver` | kvm, vmware, xen, simulator, external | `HypervisorGuru`, `ServerResource`, discoverers |
-| `PrimaryStorageDriver` | nfs, ceph-rbd, linstor, storpool, powerflex, ontap | `PrimaryDataStoreDriver`, lifecycle, provider |
+| `PrimaryStorageDriver` | nfs, rbd, linstor, storpool, powerflex, ontap | `PrimaryDataStoreDriver`, lifecycle, provider |
 | `ImageStoreDriver` | nfs, s3, swift | image store providers |
 | `ObjectStoreDriver` | minio, ceph | object store providers |
-| `NetworkProvider` | virtual-router, nsx, netris, tungsten, ovs | `NetworkElement` and its `*ServiceProvider` sub-interfaces |
+| `NetworkProvider` | virtualrouter, nsx, netris, tungsten, ovs | `NetworkElement` and its `*ServiceProvider` sub-interfaces |
 | `IpamProvider` / `DnsProvider` | internal, external DNS | parts of the network elements |
 | `Authenticator` | password, ldap, saml, oauth | `UserAuthenticator`, API authenticators |
 | `SecondFactor` | totp, static pin | 2FA providers |

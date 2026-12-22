@@ -31,7 +31,7 @@
 ```
             ┌──────────────────────────────────────────────────────────────┐
   edge      │  api (HTTP /client/api, UI static files, SAML/OAuth endpoints)│
-            │  agent-gateway (port 8250)   cluster (peer MS)   event sinks │
+            │  agentgateway (port 8250)    cluster (peer MS)   event sinks │
             └───────────────┬──────────────────────────────────────────────┘
                             │  commands / queries
             ┌───────────────▼──────────────────────────────────────────────┐
@@ -41,8 +41,8 @@
                             │  extension traits (spi)
             ┌───────────────▼──────────────────────────────────────────────┐
   drivers   │ hypervisor: kvm, vmware, xen, simulator, external            │
-            │ storage: nfs, ceph, linstor, storpool, ...                   │
-            │ network: virtual-router, nsx, netris, tungsten, ...          │
+            │ storage: nfs, rbd, linstor, storpool, ...                    │
+            │ network: virtualrouter, nsx, netris, tungsten, ...           │
             │ auth: ldap, saml, oauth, totp ...                            │
             └──────────────────────────────────────────────────────────────┘
   platform    runtime · config · db · crypto · jobs · events · locks · telemetry

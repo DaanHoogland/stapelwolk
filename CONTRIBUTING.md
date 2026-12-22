@@ -4,11 +4,19 @@
 
 ```
 crates/<name>          platform, domain and edge crates (stapelwolk-<name>)
-drivers/<kind>/<name>  extension implementations
+drivers/<kind>/<name>  extension implementations (stapelwolk-<kind>-<name>)
 spec/                  CloudStack contracts extracted from the reference release
 xtask/                 build tooling (spec extraction, dependency-rule checks)
 docs/                  design documents and ADRs
 ```
+
+Each element of a crate name is one word: `-` only separates elements, so a name of several
+words is joined (`virtualrouter`, not `virtual-router`). See
+[docs/adr/0006-naming.md](docs/adr/0006-naming.md).
+
+`xtask/` follows the [cargo xtask](https://github.com/matklad/cargo-xtask) pattern: project
+automation written as a Rust binary in the workspace, run as `cargo xtask <command>` through
+the alias in `.cargo/config.toml`. It is never published.
 
 ## Rules
 
