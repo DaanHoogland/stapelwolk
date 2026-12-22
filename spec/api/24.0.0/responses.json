@@ -1,7 +1,7 @@
 {
   "origin": {
     "commit": "85ca17a4d700113ba9837b4a1a11ff805cd7d244",
-    "ref": "main",
+    "ref": "85ca17a",
     "repository": "apache/cloudstack",
     "snapshot": true,
     "version": "24.0.0"

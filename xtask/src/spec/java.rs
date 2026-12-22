@@ -84,6 +84,9 @@ pub struct Class {
     pub fields: Vec<Field>,
     /// For an annotation type: its elements that have a `default` value.
     pub defaults: Vec<(String, Expr)>,
+    /// For an annotation type: its elements of an array type. Java lets a single value stand
+    /// for a one-element array, so these need normalising.
+    pub array_elements: Vec<String>,
 }
 
 #[derive(Debug, Clone)]
@@ -579,6 +582,7 @@ impl Parser {
             implements,
             fields: Vec::new(),
             defaults: Vec::new(),
+            array_elements: Vec::new(),
         };
         if self.eat_punct('{') {
             self.class_body(&mut class, file);
@@ -640,6 +644,9 @@ impl Parser {
         };
         if class.kind == Kind::Annotation && self.is_punct('(') && self.peek_at(1) == Some(&Tok::Punct(')')) {
             self.i += 2;
+            if ty.ends_with("[]") {
+                class.array_elements.push(name.clone());
+            }
             if self.eat_ident("default") {
                 let value = self.expr();
                 class.defaults.push((name, value));

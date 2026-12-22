@@ -286,7 +286,8 @@ impl Index {
     }
 
     /// An annotation's arguments as JSON, completed with the defaults its declaration gives for
-    /// elements that are not written out.
+    /// elements that are not written out. A single value written for an array element becomes a
+    /// one-element array, as it does in Java.
     pub fn annotation(&self, a: &Annotation, ctx: &str) -> Map<String, Value> {
         let mut out: Map<String, Value> = a.args.iter().map(|(k, v)| (k.clone(), self.value(v, ctx))).collect();
         let decl = self.resolve(&a.name, ctx).and_then(|b| self.class(&b).map(|c| (b, c)));
@@ -294,6 +295,13 @@ impl Index {
             for (k, e) in &decl.defaults {
                 if !out.contains_key(k) {
                     out.insert(k.clone(), self.value(e, &binary));
+                }
+            }
+            for k in &decl.array_elements {
+                if let Some(v) = out.get_mut(k) {
+                    if !v.is_array() && !v.is_null() {
+                        *v = Value::Array(vec![v.take()]);
+                    }
                 }
             }
         }
@@ -337,7 +345,8 @@ mod tests {
             parse("package c; public class String {} "),
             parse(
                 "package a; public @interface Parameter { String name() default \"\"; \
-                 BaseCmd.CommandType type() default BaseCmd.CommandType.LONG; boolean required() default false; int noDefault(); }",
+                 BaseCmd.CommandType type() default BaseCmd.CommandType.LONG; boolean required() default false; int noDefault(); \
+                 String[] tags() default {}; }",
             ),
         ])
     }
@@ -352,8 +361,19 @@ mod tests {
         let json = Value::Object(ix.annotation(&written, "b.Cmd"));
         assert_eq!(
             json,
-            serde_json::json!({ "name": "x", "type": "LONG", "required": false })
+            serde_json::json!({ "name": "x", "type": "LONG", "required": false, "tags": [] })
         );
+    }
+
+    #[test]
+    fn single_value_for_array_element_becomes_array() {
+        let ix = index();
+        let written = Annotation {
+            name: "Parameter".into(),
+            args: vec![("tags".into(), Expr::Str("one".into()))],
+        };
+        let json = ix.annotation(&written, "b.Cmd");
+        assert_eq!(json["tags"], serde_json::json!(["one"]));
     }
 
     #[test]
