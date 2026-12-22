@@ -1,0 +1,121 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  rust:
+    name: fmt, clippy, test, xtask check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo fmt --all --check
+      - run: cargo clippy --workspace --all-targets -- -D warnings
+      - run: cargo test --workspace
+      - run: cargo xtask check
+
+  msrv:
+    name: Minimum Rust version
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # Keep in line with `rust-version` in Cargo.toml.
+      - uses: dtolnay/rust-toolchain@1.85
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo check --workspace --all-targets
+
+  deny:
+    name: Dependency licences, advisories and sources
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: EmbarkStudios/cargo-deny-action@v2
+        with:
+          command: check licenses bans sources advisories
+
+  signoff:
+    name: DCO sign-off
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Check Signed-off-by on new commits
+        env:
+          BASE: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}
+          HEAD: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || github.sha }}
+        run: .github/scripts/check-signoff.sh "$BASE" "$HEAD"
+
+  schema:
+    name: Schema spec loads on ${{ matrix.image }}
+    runs-on: ubuntu-latest
+    # MariaDB is a supported variant (ADR 0003) but not yet shown to load the MySQL-made
+    # schema dump; its failures are reported without failing the build until it does.
+    continue-on-error: ${{ matrix.experimental }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { image: "mysql:8.0", client: mysql, env: MYSQL_ALLOW_EMPTY_PASSWORD, experimental: false }
+          - { image: "mysql:8.4", client: mysql, env: MYSQL_ALLOW_EMPTY_PASSWORD, experimental: false }
+          - { image: "mariadb:10.11", client: mariadb, env: MARIADB_ALLOW_EMPTY_ROOT_PASSWORD, experimental: true }
+          - { image: "mariadb:11.4", client: mariadb, env: MARIADB_ALLOW_EMPTY_ROOT_PASSWORD, experimental: true }
+    steps:
+      - uses: actions/checkout@v4
+      - name: Start ${{ matrix.image }}
+        run: docker run -d --name db -e ${{ matrix.env }}=1 "${{ matrix.image }}"
+      - name: Wait for the server
+        # Over TCP: the entrypoint's temporary init server listens on the socket only.
+        run: |
+          for _ in $(seq 1 60); do
+            if docker exec db ${{ matrix.client }} -uroot -h127.0.0.1 --protocol=tcp -e 'SELECT 1' >/dev/null 2>&1; then
+              exit 0
+            fi
+            sleep 2
+          done
+          docker logs db
+          exit 1
+      - name: Load spec/schema
+        # Foreign keys refer to tables created later in the dump.
+        run: |
+          for f in spec/schema/*.sql; do
+            echo "loading $f"
+            { echo 'SET FOREIGN_KEY_CHECKS=0;'; cat "$f"; } \
+              | docker exec -i db ${{ matrix.client }} -uroot -h127.0.0.1 --protocol=tcp
+          done
+      - name: Count tables, views and routines
+        run: |
+          docker exec db ${{ matrix.client }} -uroot -h127.0.0.1 --protocol=tcp -N -e "
+            SELECT CONCAT(table_schema, ' ', table_type, ' ', COUNT(*))
+              FROM information_schema.tables
+             WHERE table_schema IN ('cloud', 'cloud_usage')
+             GROUP BY table_schema, table_type;
+            SELECT CONCAT(routine_schema, ' ROUTINE ', COUNT(*))
+              FROM information_schema.routines
+             WHERE routine_schema IN ('cloud', 'cloud_usage')
+             GROUP BY routine_schema;" | sort > counts.txt
+          cat counts.txt
+          diff -u - counts.txt <<'EOF'
+          cloud BASE TABLE 354
+          cloud ROUTINE 22
+          cloud VIEW 40
+          cloud_usage BASE TABLE 32
+          cloud_usage ROUTINE 5
+          cloud_usage VIEW 2
+          EOF

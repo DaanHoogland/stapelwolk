@@ -13,8 +13,10 @@ early, and earn trust before it writes anything.
 - [x] Schema spec from a database freshly deployed from `main`.
 - [x] Settings spec from that database after one management server start.
 - [ ] Regenerate all specs from the 24.0.0 release tag once it exists.
-- [ ] CI, with a database matrix of the supported MySQL and MariaDB versions, a DCO sign-off
-  check and a `cargo-deny` licence check ([ADR 0007](adr/0007-licence-and-trademarks.md)).
+- [x] CI: fmt, clippy, tests, `xtask check`, the minimum Rust version, a DCO sign-off check
+  and `cargo-deny` ([ADR 0007](adr/0007-licence-and-trademarks.md)), and the schema spec
+  loaded into MySQL 8.0 and 8.4.
+- [ ] MariaDB 10.11 and 11.4 loading the schema spec (runs in CI, not yet required).
 - [ ] Sea-query identifiers generated from `spec/schema` at build time, and
   `xtask check-tables` for table ownership ([ADR 0003](adr/0003-data-access.md),
   [ADR 0005](adr/0005-generated-api-types.md)).

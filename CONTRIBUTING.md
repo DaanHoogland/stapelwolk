@@ -51,6 +51,11 @@ cargo test
 cargo xtask check          # check-deps + check-headers
 ```
 
+CI (`.github/workflows/ci.yml`) runs these, plus `cargo check` on the minimum Rust version,
+`cargo deny check` (dependency licences, advisories and sources, configured in `deny.toml`),
+the sign-off check (`.github/scripts/check-signoff.sh <base> <head>`), and a load of
+`spec/schema` into each supported database version.
+
 ## Specs
 
 `spec/` is generated. To refresh it or add a version, run `cargo xtask spec-extract`; see
