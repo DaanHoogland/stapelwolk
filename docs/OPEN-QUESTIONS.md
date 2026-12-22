@@ -2,14 +2,14 @@
 
 Decisions still to make. When one is settled, move it to an ADR under `docs/adr/`.
 
-1. **Target version.** *Decided:* compatibility starts at the upcoming 24.0 release; older
-   versions are not supported. Until 24.0.0 is tagged, the spec follows CloudStack's `main`
-   branch (`origin.snapshot` is `true`). Open: how often to refresh it before the release, and
-   how to follow later releases (one spec per release, or only the latest)?
-2. **Schema ownership after parity.** Stay on the CloudStack schema for good, or allow
-   Stapelwolk-only tables once the switch-back guarantee is dropped?
-3. **DB access.** `sqlx` with hand-written SQL (current assumption), `sea-orm`, or `diesel`?
-   The `*_view` tables and the soft-delete conventions push towards plain SQL.
+1. **Target version.** *Decided*, see [ADR 0001](adr/0001-cloudstack-baseline.md): follow
+   `main` until 24.0.0 is tagged, start at 24.0.0, and stay compatible with later releases
+   through a Stapelwolk upgrade scheme.
+2. **Schema ownership after parity.** *Decided for now*, see
+   [ADR 0002](adr/0002-switch-back-guarantee.md): the switch-back guarantee is maintained,
+   so Stapelwolk stays on the CloudStack schema.
+3. **DB access.** *Decided*, see [ADR 0003](adr/0003-data-access.md): `sqlx` with
+   `sea-query`, engine agnostic by design, MySQL 8 and MariaDB as reference engines.
 4. **Generated vs hand-written API types.** Generate parameter and response structs from
    `spec/api`, or write them by hand and test them against the spec?
 5. **Out-of-process contract.** gRPC (`tonic`) or JSON-RPC over Unix sockets? gRPC gives
@@ -25,3 +25,15 @@ Decisions still to make. When one is settled, move it to an ADR under `docs/adr/
    the ASF later? Check the naming against the ASF trademark policy before any public release.
 10. **Crate naming.** `stapelwolk-*` for every crate, or short internal names with only the
     public crates prefixed?
+11. **24.0.x patch releases.** CloudStack will likely ship 24.0.1 and later patch releases.
+    Accept installations on those as a migration source too, or require exactly 24.0.0?
+12. **Upgrade mechanism.** Stapelwolk upgrades the database from one CloudStack release's
+    schema to the next without CloudStack's upgrade code (ADR 0001). How: hand-written
+    migrations (for example `sqlx` migrations), migrations generated from the difference
+    between two schema specs, or a mix? Where is the version recorded: CloudStack's
+    `version` table, a Stapelwolk table, or both? And how is each upgrade checked against
+    the result of CloudStack's own upgrade? The mechanism has to work for every supported
+    database engine (ADR 0003).
+13. **Switch-back from other engines.** *Decided*, see
+    [ADR 0004](adr/0004-engine-migration-tool.md): a separate migration tool converts between
+    engines in both directions.

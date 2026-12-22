@@ -53,7 +53,9 @@ To reach L2 (simulator) and L3 (KVM):
 
 - Contexts: `backup`, `kms`, `quota`, `metrics`, `oobm`, `object-storage`, `gpu`
 - Applications on top of the domain: `kubernetes` (CKS), `autoscale`, `webhooks`
-- Binaries: `stapelwolk-usage` (usage server), `stapelwolk-ctl` (setup and key tools)
+- Binaries: `stapelwolk-usage` (usage server), `stapelwolk-ctl` (setup and key tools),
+  `stapelwolk-migrate` (moves a database between engines, see
+  [ADR 0004](adr/0004-engine-migration-tool.md))
 - Drivers, roughly in order of demand: `vmware`, `xen` (XenServer/XCP-ng), `external`
   (script extensions); storage `linstor`, `storpool`, `powerflex`, `ontap`, `s3`; network
   `nsx`, `netris`, `tungsten`; auth `ldap`, `saml`, `oauth`, `totp`; events `kafka`,

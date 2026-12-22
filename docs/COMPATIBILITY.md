@@ -1,9 +1,10 @@
 # Compatibility contract
 
-Stapelwolk targets **one pinned CloudStack release at a time**, starting with the upcoming
-24.0 release. Older releases are out of scope: an installation upgrades CloudStack to 24.0
-first, then switches to Stapelwolk. Each
-boundary below has to behave exactly like that release does. A list like this is only useful
+Stapelwolk targets **one pinned CloudStack release at a time**, starting with 24.0.0
+([ADR 0001](adr/0001-cloudstack-baseline.md)). Older releases are out of scope: an
+installation upgrades CloudStack to 24.0.0 first, then switches to Stapelwolk. Later
+releases are followed with Stapelwolk's own upgrade scheme instead of CloudStack's upgrade
+code. Each boundary below has to behave exactly like the targeted release does. A list like this is only useful
 if it is tested, so every row names how it will be verified.
 
 ## 1. Public API
@@ -27,8 +28,9 @@ the normalised responses.
 ## 2. Database
 
 - Stapelwolk reads and writes the existing `cloud` and `cloud_usage` schemas of the target
-  version. It refuses to start when the `version` table says otherwise. Running upgrades
-  comes later, see the roadmap.
+  version. It refuses to start when the `version` table says otherwise. Moving to a later
+  CloudStack release uses Stapelwolk's own upgrade scheme, whose result must match
+  CloudStack's own upgrade, see the roadmap.
 - **Rows must stay valid for Java CloudStack.** That is what makes switching back possible.
   It covers:
   - encrypted columns and configuration values, in both encryptor formats CloudStack uses,

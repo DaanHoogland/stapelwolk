@@ -102,6 +102,7 @@ The [open questions](OPEN-QUESTIONS.md) list what is still undecided. The workin
 assumptions are:
 
 - `tokio` async runtime, `axum` for HTTP, `rustls` for TLS
-- `sqlx` against MySQL/MariaDB, with queries checked at compile time against the targeted schema
+- `sqlx` with `sea-query`, engine agnostic, MySQL/MariaDB first, with table and column
+  names generated from `spec/schema` ([ADR 0003](adr/0003-data-access.md))
 - `tracing` for logs and spans, with log ids that mirror CloudStack's `logid`
 - `serde` throughout, plus custom serializers where CloudStack's Gson format needs them

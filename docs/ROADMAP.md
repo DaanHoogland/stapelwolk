@@ -13,7 +13,9 @@ early, and earn trust before it writes anything.
 - [x] Schema spec from a database freshly deployed from `main`.
 - [x] Settings spec from that database after one management server start.
 - [ ] Regenerate all specs from the 24.0.0 release tag once it exists.
-- [ ] CI.
+- [ ] CI, with a database matrix of the supported MySQL and MariaDB versions.
+- [ ] Generated sea-query identifiers from `spec/schema`, and `xtask check-tables` for table
+  ownership ([ADR 0003](adr/0003-data-access.md)).
 - [ ] Conformance harness on top of cloudstack-rs.
 
 ## Phase 1: Shadow (L0)
@@ -49,6 +51,10 @@ early, and earn trust before it writes anything.
 - Declared plugin parity set (VMware, XenServer/XCP-ng, main storage and network vendors,
   LDAP/SAML/OAuth, 2FA, backup, KMS, CKS).
 - `stapelwolk-usage`.
-- Schema upgrades, so that Stapelwolk can follow new CloudStack releases.
+- Schema upgrades with Stapelwolk's own scheme, so that Stapelwolk can follow new
+  CloudStack releases without CloudStack's upgrade code (see
+  [ADR 0001](adr/0001-cloudstack-baseline.md)).
+- Other database engines, starting with PostgreSQL, each with `stapelwolk-migrate` support in
+  both directions ([ADR 0004](adr/0004-engine-migration-tool.md)).
 - Packaging that replaces `cloudstack-management` (same service name, paths and ports).
 - Stretch: mixed Java/Stapelwolk clusters for rolling migration.
