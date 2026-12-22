@@ -14,6 +14,8 @@ CloudStack contracts for the target release (see
 | `schema/<version>.sql` | `CREATE` statements of `cloud` and `cloud_usage`, without instance details | A deployed reference database |
 | `settings/<version>.json` | Rows of `cloud.configuration` without `value`; hidden and secure defaults withheld | A deployed reference database |
 
+The contents are derived from Apache CloudStack; see [NOTICE](../NOTICE).
+
 Every JSON file starts with an `origin` object naming the tag and commit, or the database
 version, it was extracted from.
 

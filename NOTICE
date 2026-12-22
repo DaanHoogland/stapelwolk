@@ -1,0 +1,13 @@
+Stapelwolk
+Copyright 2026 The Stapelwolk contributors
+
+This product includes material derived from Apache CloudStack
+(https://cloudstack.apache.org), in the spec/ directory:
+API command and response descriptions, the agent command catalogue,
+the database schema and the setting descriptions.
+
+Apache CloudStack
+Copyright 2014 The Apache Software Foundation
+
+  This product includes software developed at
+  The Apache Software Foundation (http://www.apache.org/).

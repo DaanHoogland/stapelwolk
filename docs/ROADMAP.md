@@ -13,7 +13,8 @@ early, and earn trust before it writes anything.
 - [x] Schema spec from a database freshly deployed from `main`.
 - [x] Settings spec from that database after one management server start.
 - [ ] Regenerate all specs from the 24.0.0 release tag once it exists.
-- [ ] CI, with a database matrix of the supported MySQL and MariaDB versions.
+- [ ] CI, with a database matrix of the supported MySQL and MariaDB versions, a DCO sign-off
+  check and a `cargo-deny` licence check ([ADR 0007](adr/0007-licence-and-trademarks.md)).
 - [ ] Sea-query identifiers generated from `spec/schema` at build time, and
   `xtask check-tables` for table ownership ([ADR 0003](adr/0003-data-access.md),
   [ADR 0005](adr/0005-generated-api-types.md)).
@@ -61,5 +62,6 @@ early, and earn trust before it writes anything.
   [ADR 0001](adr/0001-cloudstack-baseline.md)).
 - Other database engines, starting with PostgreSQL, each with `stapelwolk-migrate` support in
   both directions ([ADR 0004](adr/0004-engine-migration-tool.md)).
-- Packaging that replaces `cloudstack-management` (same service name, paths and ports).
+- `stapelwolk-*` packages that provide, replace and conflict with `cloudstack-management`,
+  keeping its paths and ports ([ADR 0007](adr/0007-licence-and-trademarks.md)).
 - Stretch: mixed Java/Stapelwolk clusters for rolling migration.

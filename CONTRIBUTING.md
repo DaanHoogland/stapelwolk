@@ -35,6 +35,12 @@ the alias in `.cargo/config.toml`. It is never published.
 - Add a dependency on another workspace crate only once the code uses it. Cargo warns about
   unused ones.
 - Keep issue and PR numbers out of code comments. They belong in commit messages and PRs.
+- Sign off every commit (`git commit -s`). The `Signed-off-by` line certifies the
+  [Developer Certificate of Origin](https://developercertificate.org): that you have the
+  right to contribute the change under the project's licence.
+- Refer to CloudStack as "Apache CloudStack" on first use, as a description of what
+  Stapelwolk is compatible with. Never use it in product, package or domain names
+  ([ADR 0007](docs/adr/0007-licence-and-trademarks.md)).
 
 ## Checks
 

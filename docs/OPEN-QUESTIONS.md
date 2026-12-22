@@ -22,8 +22,9 @@ Decisions still to make. When one is settled, move it to an ADR under `docs/adr/
 8. **Async job result blobs.** `job_result` holds serialized Java response objects. Can the UI
    and clients cope if Stapelwolk writes a normalised form, or does it have to imitate the
    Java one byte for byte?
-9. **Licence and home.** Apache-2.0 as an independent project, with an eye on proposing it to
-   the ASF later? Check the naming against the ASF trademark policy before any public release.
+9. **Licence and home.** *Decided*, see [ADR 0007](adr/0007-licence-and-trademarks.md):
+   independent Apache-2.0 project with a move to the ASF kept open, `stapelwolk-*` packages,
+   CloudStack named only as a factual reference, DCO sign-off and a licence check in CI.
 10. **Crate naming.** *Decided*, see [ADR 0006](adr/0006-naming.md): `stapelwolk-` on every
     package, one word per element, drivers as `stapelwolk-<kind>-<name>`.
 11. **24.0.x patch releases.** CloudStack will likely ship 24.0.1 and later patch releases.
