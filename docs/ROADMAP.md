@@ -33,7 +33,13 @@ early, and earn trust before it writes anything.
   caller, and the JSON envelope of `ApiResponseSerializer`.
 - [ ] The `listApis` response, XML writing, async job replies, and
   `cargo xtask codegen --out <dir>`.
-- [ ] Conformance harness on top of cloudstack-rs.
+- [x] Conformance harness on top of cloudstack-rs (v0.2.0, raw calls): JSON scenarios,
+  recordings of a reference CloudStack, normalisation (UUIDs, dates) and a structural diff
+  that includes key order.
+- [ ] An in-process Stapelwolk target for the harness, with the CloudStack error envelope
+  (`uuidList`, `errorcode`, `cserrorcode`, `errortext`; HTTP status = `errorcode`) and
+  `cserrorcode` values in `CsError`.
+- [ ] Specs refreshed to the commit the reference server runs (now `main` at `350b3a9`).
 
 ## Phase 1: Shadow (L0)
 

@@ -1,0 +1,81 @@
+{
+  "scenario": "capabilities",
+  "reference": "http://localhost:8096/client/api (24.0.0-SNAPSHOT)",
+  "steps": [
+    {
+      "step": {
+        "command": "listCapabilities",
+        "params": [],
+        "format": "json"
+      },
+      "reply": {
+        "status": 200,
+        "content_type": "application/json; charset=UTF-8",
+        "body": {
+          "listcapabilitiesresponse": {
+            "capability": {
+              "securitygroupsenabled": false,
+              "dynamicrolesenabled": true,
+              "cloudstackversion": "24.0.0-SNAPSHOT",
+              "userpublictemplateenabled": true,
+              "supportELB": "false",
+              "projectinviterequired": false,
+              "allowusercreateprojects": true,
+              "customdiskofferingminsize": 1,
+              "customdiskofferingmaxsize": 1024,
+              "regionsecondaryenabled": false,
+              "kvmsnapshotenabled": true,
+              "snapshotshowchainsize": false,
+              "allowuserviewdestroyedvm": true,
+              "allowuserexpungerecovervm": true,
+              "allowuserexpungerecovervolume": true,
+              "allowuserviewalldomainaccounts": false,
+              "allowuserforcestopvm": true,
+              "kubernetesserviceenabled": true,
+              "kubernetesclusterexperimentalfeaturesenabled": false,
+              "customhypervisordisplayname": "Custom",
+              "defaultuipagesize": 20,
+              "instancesstatsretentiontime": 720,
+              "instancesstatsuseronly": false,
+              "instancesdisksstatsretentionenabled": false,
+              "instancesdisksstatsretentiontime": 720,
+              "sharedfsvmmincpucount": 2,
+              "sharedfsvmminramsize": 1024,
+              "instanceleaseenabled": false,
+              "extensionspath": "/Users/daan/shapeblue/cloudstack/extensions",
+              "dynamicscalingenabled": false,
+              "additionalconfigenabled": false
+            }
+          }
+        },
+        "json": true
+      }
+    },
+    {
+      "step": {
+        "command": "listCapabilities",
+        "params": [],
+        "format": "xml"
+      },
+      "reply": {
+        "status": 200,
+        "content_type": "text/xml",
+        "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><listcapabilitiesresponse><capability><securitygroupsenabled>false</securitygroupsenabled><dynamicrolesenabled>true</dynamicrolesenabled><cloudstackversion>24.0.0-SNAPSHOT</cloudstackversion><userpublictemplateenabled>true</userpublictemplateenabled><supportELB>false</supportELB><projectinviterequired>false</projectinviterequired><allowusercreateprojects>true</allowusercreateprojects><customdiskofferingminsize>1</customdiskofferingminsize><customdiskofferingmaxsize>1024</customdiskofferingmaxsize><regionsecondaryenabled>false</regionsecondaryenabled><kvmsnapshotenabled>true</kvmsnapshotenabled><snapshotshowchainsize>false</snapshotshowchainsize><allowuserviewdestroyedvm>true</allowuserviewdestroyedvm><allowuserexpungerecovervm>true</allowuserexpungerecovervm><allowuserexpungerecovervolume>true</allowuserexpungerecovervolume><allowuserviewalldomainaccounts>false</allowuserviewalldomainaccounts><allowuserforcestopvm>true</allowuserforcestopvm><kubernetesserviceenabled>true</kubernetesserviceenabled><kubernetesclusterexperimentalfeaturesenabled>false</kubernetesclusterexperimentalfeaturesenabled><customhypervisordisplayname>Custom</customhypervisordisplayname><defaultuipagesize>20</defaultuipagesize><instancesstatsretentiontime>720</instancesstatsretentiontime><instancesstatsuseronly>false</instancesstatsuseronly><instancesdisksstatsretentionenabled>false</instancesdisksstatsretentionenabled><instancesdisksstatsretentiontime>720</instancesdisksstatsretentiontime><sharedfsvmmincpucount>2</sharedfsvmmincpucount><sharedfsvmminramsize>1024</sharedfsvmminramsize><instanceleaseenabled>false</instanceleaseenabled><extensionspath>/Users/daan/shapeblue/cloudstack/extensions</extensionspath><dynamicscalingenabled>false</dynamicscalingenabled><additionalconfigenabled>false</additionalconfigenabled></capability></listcapabilitiesresponse>",
+        "json": false
+      }
+    },
+    {
+      "step": {
+        "command": "listCapabilities",
+        "params": [],
+        "format": "default"
+      },
+      "reply": {
+        "status": 200,
+        "content_type": "text/xml",
+        "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><listcapabilitiesresponse><capability><securitygroupsenabled>false</securitygroupsenabled><dynamicrolesenabled>true</dynamicrolesenabled><cloudstackversion>24.0.0-SNAPSHOT</cloudstackversion><userpublictemplateenabled>true</userpublictemplateenabled><supportELB>false</supportELB><projectinviterequired>false</projectinviterequired><allowusercreateprojects>true</allowusercreateprojects><customdiskofferingminsize>1</customdiskofferingminsize><customdiskofferingmaxsize>1024</customdiskofferingmaxsize><regionsecondaryenabled>false</regionsecondaryenabled><kvmsnapshotenabled>true</kvmsnapshotenabled><snapshotshowchainsize>false</snapshotshowchainsize><allowuserviewdestroyedvm>true</allowuserviewdestroyedvm><allowuserexpungerecovervm>true</allowuserexpungerecovervm><allowuserexpungerecovervolume>true</allowuserexpungerecovervolume><allowuserviewalldomainaccounts>false</allowuserviewalldomainaccounts><allowuserforcestopvm>true</allowuserforcestopvm><kubernetesserviceenabled>true</kubernetesserviceenabled><kubernetesclusterexperimentalfeaturesenabled>false</kubernetesclusterexperimentalfeaturesenabled><customhypervisordisplayname>Custom</customhypervisordisplayname><defaultuipagesize>20</defaultuipagesize><instancesstatsretentiontime>720</instancesstatsretentiontime><instancesstatsuseronly>false</instancesstatsuseronly><instancesdisksstatsretentionenabled>false</instancesdisksstatsretentionenabled><instancesdisksstatsretentiontime>720</instancesdisksstatsretentiontime><sharedfsvmmincpucount>2</sharedfsvmmincpucount><sharedfsvmminramsize>1024</sharedfsvmminramsize><instanceleaseenabled>false</instanceleaseenabled><extensionspath>/Users/daan/shapeblue/cloudstack/extensions</extensionspath><dynamicscalingenabled>false</dynamicscalingenabled><additionalconfigenabled>false</additionalconfigenabled></capability></listcapabilitiesresponse>",
+        "json": false
+      }
+    }
+  ]
+}

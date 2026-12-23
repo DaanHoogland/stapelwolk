@@ -1,0 +1,234 @@
+{
+  "scenario": "errors",
+  "reference": "http://localhost:8096/client/api (24.0.0-SNAPSHOT)",
+  "steps": [
+    {
+      "step": {
+        "command": "deleteZone",
+        "params": [],
+        "format": "json"
+      },
+      "reply": {
+        "status": 431,
+        "content_type": "application/json; charset=UTF-8",
+        "body": {
+          "deletezoneresponse": {
+            "uuidList": [],
+            "errorcode": 431,
+            "cserrorcode": 9999,
+            "errortext": "Unable to execute API command deletezone due to missing parameter id"
+          }
+        },
+        "json": true
+      }
+    },
+    {
+      "step": {
+        "command": "deleteZone",
+        "params": [],
+        "format": "xml"
+      },
+      "reply": {
+        "status": 431,
+        "content_type": "text/xml",
+        "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><deletezoneresponse><errorcode>431</errorcode><cserrorcode>9999</cserrorcode><errortext>Unable to execute API command deletezone due to missing parameter id</errortext></deletezoneresponse>",
+        "json": false
+      }
+    },
+    {
+      "step": {
+        "command": "fooBar",
+        "params": [],
+        "format": "json"
+      },
+      "reply": {
+        "status": 432,
+        "content_type": "application/json; charset=UTF-8",
+        "body": {
+          "errorresponse": {
+            "uuidList": [],
+            "errorcode": 432,
+            "cserrorcode": 9999,
+            "errortext": "Unknown API command: fooBar"
+          }
+        },
+        "json": true
+      }
+    },
+    {
+      "step": {
+        "command": "listZones",
+        "params": [
+          [
+            "tags[0][1].key",
+            "a"
+          ]
+        ],
+        "format": "json"
+      },
+      "reply": {
+        "status": 430,
+        "content_type": "application/json; charset=UTF-8",
+        "body": {
+          "listzonesresponse": {
+            "uuidList": [],
+            "errorcode": 430,
+            "cserrorcode": 9999,
+            "errortext": "Unable to decode parameter tags[0][1].key; if specifying an object array, please use parameter[index].field=XXX, e.g. userGroupList[0].group=httpGroup"
+          }
+        },
+        "json": true
+      }
+    },
+    {
+      "step": {
+        "command": "listZones",
+        "params": [
+          [
+            "tags[x].key",
+            "a"
+          ]
+        ],
+        "format": "json"
+      },
+      "reply": {
+        "status": 430,
+        "content_type": "application/json; charset=UTF-8",
+        "body": {
+          "listzonesresponse": {
+            "uuidList": [],
+            "errorcode": 430,
+            "cserrorcode": 9999,
+            "errortext": "Unable to decode parameter tags[x].key; if specifying an object array, please use parameter[index].field=XXX, e.g. userGroupList[0].group=httpGroup"
+          }
+        },
+        "json": true
+      }
+    },
+    {
+      "step": {
+        "command": "listZones",
+        "params": [
+          [
+            "pagesize",
+            "abc"
+          ]
+        ],
+        "format": "json"
+      },
+      "reply": {
+        "status": 431,
+        "content_type": "application/json; charset=UTF-8",
+        "body": {
+          "listzonesresponse": {
+            "uuidList": [],
+            "errorcode": 431,
+            "cserrorcode": 9999,
+            "errortext": "Unable to execute API command listzones due to invalid value abc for parameter pagesize"
+          }
+        },
+        "json": true
+      }
+    },
+    {
+      "step": {
+        "command": "listZones",
+        "params": [
+          [
+            "id",
+            "9e3a5a5c-3d2b-4c1f-9a6e-1f2b3c4d5e6f"
+          ]
+        ],
+        "format": "json"
+      },
+      "reply": {
+        "status": 431,
+        "content_type": "application/json; charset=UTF-8",
+        "body": {
+          "listzonesresponse": {
+            "uuidList": [],
+            "errorcode": 431,
+            "cserrorcode": 9999,
+            "errortext": "Unable to execute API command listzones due to invalid value. Invalid parameter id value=<uuid-1> due to incorrect long value format, or entity does not exist or due to incorrect parameter annotation for the field in api cmd class."
+          }
+        },
+        "json": true
+      }
+    },
+    {
+      "step": {
+        "command": "listZones",
+        "params": [
+          [
+            "id",
+            "not-a-uuid"
+          ]
+        ],
+        "format": "json"
+      },
+      "reply": {
+        "status": 431,
+        "content_type": "application/json; charset=UTF-8",
+        "body": {
+          "listzonesresponse": {
+            "uuidList": [],
+            "errorcode": 431,
+            "cserrorcode": 9999,
+            "errortext": "Unable to execute API command listzones due to invalid value. Invalid parameter id value=not-a-uuid due to incorrect long value format, or entity does not exist or due to incorrect parameter annotation for the field in api cmd class."
+          }
+        },
+        "json": true
+      }
+    },
+    {
+      "step": {
+        "command": "listZones",
+        "params": [
+          [
+            "name",
+            "a very long name ................................................................................................................................................................................................................................................................................"
+          ]
+        ],
+        "format": "json"
+      },
+      "reply": {
+        "status": 431,
+        "content_type": "application/json; charset=UTF-8",
+        "body": {
+          "listzonesresponse": {
+            "uuidList": [],
+            "errorcode": 431,
+            "cserrorcode": 9999,
+            "errortext": "Unable to execute API command listzones due to invalid value. Value greater than max allowed length 255 for param: name"
+          }
+        },
+        "json": true
+      }
+    },
+    {
+      "step": {
+        "command": "createDomain",
+        "params": [
+          [
+            "name",
+            ""
+          ]
+        ],
+        "format": "json"
+      },
+      "reply": {
+        "status": 431,
+        "content_type": "application/json; charset=UTF-8",
+        "body": {
+          "createdomainresponse": {
+            "uuidList": [],
+            "errorcode": 431,
+            "cserrorcode": 4350,
+            "errortext": "Invalid value provided for API arg: name"
+          }
+        },
+        "json": true
+      }
+    }
+  ]
+}

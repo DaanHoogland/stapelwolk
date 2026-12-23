@@ -1,0 +1,17 @@
+{
+  "name": "lists",
+  "description": "List APIs with data on a fresh install: envelopes, counts, object names, field order",
+  "steps": [
+    { "command": "listZones", "format": "json" },
+    { "command": "listZones", "format": "xml" },
+    { "command": "listDomains", "format": "json" },
+    { "command": "listDomains", "format": "xml" },
+    { "command": "listAccounts", "params": [["listall", "true"]], "format": "json" },
+    { "command": "listUsers", "params": [["listall", "true"]], "format": "json" },
+    { "command": "listServiceOfferings", "params": [["issystem", "true"]], "format": "json" },
+    { "command": "listDiskOfferings", "format": "json" },
+    { "command": "listRoles", "format": "json" },
+    { "command": "listOsCategories", "format": "json" },
+    { "command": "listApis", "params": [["name", "listZones"]], "format": "json" }
+  ]
+}

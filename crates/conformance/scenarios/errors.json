@@ -1,0 +1,16 @@
+{
+  "name": "errors",
+  "description": "Parameter errors and unknown commands: codes, texts and envelopes",
+  "steps": [
+    { "command": "deleteZone", "format": "json" },
+    { "command": "deleteZone", "format": "xml" },
+    { "command": "fooBar", "format": "json" },
+    { "command": "listZones", "params": [["tags[0][1].key", "a"]], "format": "json" },
+    { "command": "listZones", "params": [["tags[x].key", "a"]], "format": "json" },
+    { "command": "listZones", "params": [["pagesize", "abc"]], "format": "json" },
+    { "command": "listZones", "params": [["id", "9e3a5a5c-3d2b-4c1f-9a6e-1f2b3c4d5e6f"]], "format": "json" },
+    { "command": "listZones", "params": [["id", "not-a-uuid"]], "format": "json" },
+    { "command": "listZones", "params": [["name", "a very long name ................................................................................................................................................................................................................................................................................"]], "format": "json" },
+    { "command": "createDomain", "params": [["name", ""]], "format": "json" }
+  ]
+}

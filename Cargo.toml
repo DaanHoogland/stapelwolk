@@ -23,6 +23,9 @@ stapelwolk-identity = { path = "crates/identity" }
 stapelwolk-api = { path = "crates/api" }
 stapelwolk-codegen = { path = "crates/codegen" }
 serde_json = "1"
+serde = { version = "1", features = ["derive"] }
+cloudstack-rs = { git = "https://github.com/DaanHoogland/cloudstack-rs", tag = "v0.2.0" }
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
 
 [workspace.lints.rust]
 unsafe_code = "forbid"

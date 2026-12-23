@@ -67,6 +67,22 @@ change to the generator, update the snapshots and review the diff:
 UPDATE_SNAPSHOTS=1 cargo test -p stapelwolk-codegen
 ```
 
+## Conformance
+
+`stapelwolk-conformance` replays the scenarios in `crates/conformance/scenarios` against a
+server and compares the replies with `crates/conformance/recordings`, recorded from a
+reference CloudStack. Requests go unauthenticated to CloudStack's integration API
+(`integration.api.port`), or are signed when `CONFORMANCE_API_KEY` and
+`CONFORMANCE_SECRET_KEY` are set.
+
+```sh
+cargo run -p stapelwolk-conformance -- record  --url http://localhost:8096/client/api
+cargo run -p stapelwolk-conformance -- compare --url <target API URL> [--only <scenario>]
+```
+
+Recordings are normalised: UUIDs become `<uuid-N>` and dates `<date>`. Each records the
+reference's URL and version.
+
 ## Specs
 
 `spec/` is generated. To refresh it or add a version, run `cargo xtask spec-extract`; see

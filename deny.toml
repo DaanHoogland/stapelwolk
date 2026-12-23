@@ -21,6 +21,19 @@ allow = [
 ]
 unused-allowed-license = "allow"
 
+# Exceptions for crates that only the conformance test crate pulls in (through cloudstack-rs).
+# That crate is never distributed, so these do not end up in a release. Revisit if a shipped
+# crate ever depends on them.
+[[licenses.exceptions]]
+# MPL-2.0 (ASF Category B), through `dirs`.
+name = "option-ext"
+allow = ["MPL-2.0"]
+
+[[licenses.exceptions]]
+# The Mozilla CA bundle used by rustls.
+name = "webpki-roots"
+allow = ["CDLA-Permissive-2.0"]
+
 [licenses.private]
 # Workspace crates are not published; their licence is the workspace's.
 ignore = true
@@ -34,6 +47,8 @@ allow-wildcard-paths = true
 [sources]
 unknown-registry = "deny"
 unknown-git = "deny"
+# cloudstack-rs is not on crates.io yet; pinned to a tag in Cargo.toml.
+allow-git = ["https://github.com/DaanHoogland/cloudstack-rs"]
 
 [advisories]
 yanked = "deny"

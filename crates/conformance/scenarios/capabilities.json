@@ -1,0 +1,9 @@
+{
+  "name": "capabilities",
+  "description": "listCapabilities in each response format",
+  "steps": [
+    { "command": "listCapabilities", "format": "json" },
+    { "command": "listCapabilities", "format": "xml" },
+    { "command": "listCapabilities", "format": "default" }
+  ]
+}

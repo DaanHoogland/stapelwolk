@@ -1,0 +1,1077 @@
+{
+  "scenario": "lists",
+  "reference": "http://localhost:8096/client/api (24.0.0-SNAPSHOT)",
+  "steps": [
+    {
+      "step": {
+        "command": "listZones",
+        "params": [],
+        "format": "json"
+      },
+      "reply": {
+        "status": 200,
+        "content_type": "application/json; charset=UTF-8",
+        "body": {
+          "listzonesresponse": {}
+        },
+        "json": true
+      }
+    },
+    {
+      "step": {
+        "command": "listZones",
+        "params": [],
+        "format": "xml"
+      },
+      "reply": {
+        "status": 200,
+        "content_type": "text/xml",
+        "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><listzonesresponse></listzonesresponse>",
+        "json": false
+      }
+    },
+    {
+      "step": {
+        "command": "listDomains",
+        "params": [],
+        "format": "json"
+      },
+      "reply": {
+        "status": 200,
+        "content_type": "application/json; charset=UTF-8",
+        "body": {
+          "listdomainsresponse": {
+            "count": 1,
+            "domain": [
+              {
+                "id": "<uuid-1>",
+                "name": "ROOT",
+                "level": 0,
+                "haschild": false,
+                "path": "ROOT",
+                "state": "Active",
+                "vmlimit": "Unlimited",
+                "vmtotal": 0,
+                "vmavailable": "Unlimited",
+                "iplimit": "Unlimited",
+                "iptotal": 0,
+                "ipavailable": "Unlimited",
+                "volumelimit": "Unlimited",
+                "volumetotal": 0,
+                "volumeavailable": "Unlimited",
+                "snapshotlimit": "Unlimited",
+                "snapshottotal": 0,
+                "snapshotavailable": "Unlimited",
+                "backuplimit": "Unlimited",
+                "backuptotal": 0,
+                "backupavailable": "Unlimited",
+                "backupstoragelimit": "Unlimited",
+                "backupstoragetotal": 0,
+                "backupstorageavailable": "Unlimited",
+                "templatelimit": "Unlimited",
+                "templatetotal": 15,
+                "templateavailable": "Unlimited",
+                "projectlimit": "Unlimited",
+                "projecttotal": 0,
+                "projectavailable": "Unlimited",
+                "networklimit": "Unlimited",
+                "networktotal": 0,
+                "networkavailable": "Unlimited",
+                "vpclimit": "Unlimited",
+                "vpctotal": 0,
+                "vpcavailable": "Unlimited",
+                "cpulimit": "Unlimited",
+                "cputotal": 0,
+                "cpuavailable": "Unlimited",
+                "memorylimit": "Unlimited",
+                "memorytotal": 0,
+                "memoryavailable": "Unlimited",
+                "gpulimit": "Unlimited",
+                "gputotal": 0,
+                "gpuavailable": "Unlimited",
+                "primarystoragelimit": "Unlimited",
+                "primarystoragetotal": 0,
+                "primarystorageavailable": "Unlimited",
+                "secondarystoragelimit": "Unlimited",
+                "secondarystoragetotal": 0.0,
+                "secondarystorageavailable": "Unlimited",
+                "bucketlimit": "Unlimited",
+                "buckettotal": 0,
+                "bucketavailable": "Unlimited",
+                "objectstoragelimit": "Unlimited",
+                "objectstoragetotal": 0,
+                "objectstorageavailable": "Unlimited",
+                "hasannotations": false
+              }
+            ]
+          }
+        },
+        "json": true
+      }
+    },
+    {
+      "step": {
+        "command": "listDomains",
+        "params": [],
+        "format": "xml"
+      },
+      "reply": {
+        "status": 200,
+        "content_type": "text/xml",
+        "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><listdomainsresponse><count>1</count><domain><id><uuid-1></id><name>ROOT</name><level>0</level><haschild>false</haschild><path>ROOT</path><state>Active</state><vmlimit>Unlimited</vmlimit><vmtotal>0</vmtotal><vmavailable>Unlimited</vmavailable><iplimit>Unlimited</iplimit><iptotal>0</iptotal><ipavailable>Unlimited</ipavailable><volumelimit>Unlimited</volumelimit><volumetotal>0</volumetotal><volumeavailable>Unlimited</volumeavailable><snapshotlimit>Unlimited</snapshotlimit><snapshottotal>0</snapshottotal><snapshotavailable>Unlimited</snapshotavailable><backuplimit>Unlimited</backuplimit><backuptotal>0</backuptotal><backupavailable>Unlimited</backupavailable><backupstoragelimit>Unlimited</backupstoragelimit><backupstoragetotal>0</backupstoragetotal><backupstorageavailable>Unlimited</backupstorageavailable><templatelimit>Unlimited</templatelimit><templatetotal>15</templatetotal><templateavailable>Unlimited</templateavailable><projectlimit>Unlimited</projectlimit><projecttotal>0</projecttotal><projectavailable>Unlimited</projectavailable><networklimit>Unlimited</networklimit><networktotal>0</networktotal><networkavailable>Unlimited</networkavailable><vpclimit>Unlimited</vpclimit><vpctotal>0</vpctotal><vpcavailable>Unlimited</vpcavailable><cpulimit>Unlimited</cpulimit><cputotal>0</cputotal><cpuavailable>Unlimited</cpuavailable><memorylimit>Unlimited</memorylimit><memorytotal>0</memorytotal><memoryavailable>Unlimited</memoryavailable><gpulimit>Unlimited</gpulimit><gputotal>0</gputotal><gpuavailable>Unlimited</gpuavailable><primarystoragelimit>Unlimited</primarystoragelimit><primarystoragetotal>0</primarystoragetotal><primarystorageavailable>Unlimited</primarystorageavailable><secondarystoragelimit>Unlimited</secondarystoragelimit><secondarystoragetotal>0.0</secondarystoragetotal><secondarystorageavailable>Unlimited</secondarystorageavailable><bucketlimit>Unlimited</bucketlimit><buckettotal>0</buckettotal><bucketavailable>Unlimited</bucketavailable><objectstoragelimit>Unlimited</objectstoragelimit><objectstoragetotal>0</objectstoragetotal><objectstorageavailable>Unlimited</objectstorageavailable><hasannotations>false</hasannotations></domain></listdomainsresponse>",
+        "json": false
+      }
+    },
+    {
+      "step": {
+        "command": "listAccounts",
+        "params": [
+          [
+            "listall",
+            "true"
+          ]
+        ],
+        "format": "json"
+      },
+      "reply": {
+        "status": 200,
+        "content_type": "application/json; charset=UTF-8",
+        "body": {
+          "listaccountsresponse": {
+            "count": 2,
+            "account": [
+              {
+                "id": "<uuid-2>",
+                "name": "admin",
+                "accounttype": 1,
+                "roleid": "<uuid-3>",
+                "roletype": "Admin",
+                "rolename": "Root Admin",
+                "domainid": "<uuid-1>",
+                "domain": "ROOT",
+                "domainpath": "ROOT",
+                "vmlimit": "Unlimited",
+                "vmtotal": 0,
+                "vmavailable": "Unlimited",
+                "iplimit": "Unlimited",
+                "iptotal": 0,
+                "ipavailable": "Unlimited",
+                "volumelimit": "Unlimited",
+                "volumetotal": 0,
+                "volumeavailable": "Unlimited",
+                "snapshotlimit": "Unlimited",
+                "snapshottotal": 0,
+                "snapshotavailable": "Unlimited",
+                "backuplimit": "Unlimited",
+                "backuptotal": 0,
+                "backupavailable": "Unlimited",
+                "backupstoragelimit": "Unlimited",
+                "backupstoragetotal": 0,
+                "backupstorageavailable": "Unlimited",
+                "templatelimit": "Unlimited",
+                "templatetotal": 0,
+                "templateavailable": "Unlimited",
+                "vmstopped": 0,
+                "vmrunning": 0,
+                "projectlimit": "Unlimited",
+                "projecttotal": 0,
+                "projectavailable": "Unlimited",
+                "networklimit": "Unlimited",
+                "networktotal": 0,
+                "networkavailable": "Unlimited",
+                "vpclimit": "Unlimited",
+                "vpctotal": 0,
+                "vpcavailable": "Unlimited",
+                "cpulimit": "Unlimited",
+                "cputotal": 0,
+                "cpuavailable": "Unlimited",
+                "memorylimit": "Unlimited",
+                "memorytotal": 0,
+                "memoryavailable": "Unlimited",
+                "gpulimit": "Unlimited",
+                "gputotal": 0,
+                "gpuavailable": "Unlimited",
+                "primarystoragelimit": "Unlimited",
+                "primarystoragetotal": 0,
+                "primarystorageavailable": "Unlimited",
+                "secondarystoragelimit": "Unlimited",
+                "secondarystoragetotal": 0.0,
+                "secondarystorageavailable": "Unlimited",
+                "bucketlimit": "Unlimited",
+                "buckettotal": 0,
+                "bucketavailable": "Unlimited",
+                "objectstoragelimit": "Unlimited",
+                "objectstoragetotal": 0,
+                "objectstorageavailable": "Unlimited",
+                "state": "enabled",
+                "user": [
+                  {
+                    "id": "<uuid-4>",
+                    "username": "admin",
+                    "firstname": "Admin",
+                    "lastname": "User",
+                    "email": "admin@mailprovider.com",
+                    "created": "<date>",
+                    "state": "enabled",
+                    "account": "admin",
+                    "accounttype": 1,
+                    "usersource": "native",
+                    "roleid": "<uuid-3>",
+                    "roletype": "Admin",
+                    "rolename": "Root Admin",
+                    "domainid": "<uuid-1>",
+                    "domain": "ROOT",
+                    "accountid": "<uuid-2>",
+                    "iscallerchilddomain": false,
+                    "isdefault": true,
+                    "is2faenabled": false,
+                    "is2famandated": false
+                  }
+                ],
+                "isdefault": true,
+                "groups": [],
+                "apikeyaccess": "INHERIT"
+              },
+              {
+                "id": "<uuid-5>",
+                "name": "baremetal-system-account",
+                "accounttype": 0,
+                "roleid": "<uuid-6>",
+                "roletype": "User",
+                "rolename": "User",
+                "domainid": "<uuid-1>",
+                "domain": "ROOT",
+                "domainpath": "ROOT",
+                "vmlimit": "20",
+                "vmtotal": 0,
+                "vmavailable": "20",
+                "iplimit": "20",
+                "iptotal": 0,
+                "ipavailable": "0",
+                "volumelimit": "20",
+                "volumetotal": 0,
+                "volumeavailable": "20",
+                "snapshotlimit": "20",
+                "snapshottotal": 0,
+                "snapshotavailable": "20",
+                "backuplimit": "20",
+                "backuptotal": 0,
+                "backupavailable": "20",
+                "backupstoragelimit": "400",
+                "backupstoragetotal": 0,
+                "backupstorageavailable": "400",
+                "templatelimit": "20",
+                "templatetotal": 0,
+                "templateavailable": "20",
+                "vmstopped": 0,
+                "vmrunning": 0,
+                "projectlimit": "10",
+                "projecttotal": 0,
+                "projectavailable": "10",
+                "networklimit": "20",
+                "networktotal": 0,
+                "networkavailable": "20",
+                "vpclimit": "20",
+                "vpctotal": 0,
+                "vpcavailable": "20",
+                "cpulimit": "40",
+                "cputotal": 0,
+                "cpuavailable": "40",
+                "memorylimit": "40960",
+                "memorytotal": 0,
+                "memoryavailable": "40960",
+                "gpulimit": "20",
+                "gputotal": 0,
+                "gpuavailable": "20",
+                "primarystoragelimit": "200",
+                "primarystoragetotal": 0,
+                "primarystorageavailable": "200",
+                "secondarystoragelimit": "400",
+                "secondarystoragetotal": 0.0,
+                "secondarystorageavailable": "400.0",
+                "bucketlimit": "20",
+                "buckettotal": 0,
+                "bucketavailable": "20",
+                "objectstoragelimit": "400",
+                "objectstoragetotal": 0,
+                "objectstorageavailable": "400",
+                "state": "enabled",
+                "created": "<date>",
+                "user": [
+                  {
+                    "id": "<uuid-7>",
+                    "username": "baremetal-system-account",
+                    "firstname": "baremetal-system-account",
+                    "lastname": "baremetal-system-account",
+                    "created": "<date>",
+                    "state": "enabled",
+                    "account": "baremetal-system-account",
+                    "accounttype": 0,
+                    "usersource": "native",
+                    "roleid": "<uuid-6>",
+                    "roletype": "User",
+                    "rolename": "User",
+                    "domainid": "<uuid-1>",
+                    "domain": "ROOT",
+                    "apikey": "B4X-sxM5PI5g3Umc9tQEXjMsvIkh1wMKNJq6lHwFLd7pg69CtBRsTWkEF2V-Tmj5qQYsaPJHl2rVK3MtiiWYYw",
+                    "accountid": "<uuid-5>",
+                    "iscallerchilddomain": false,
+                    "isdefault": false,
+                    "is2faenabled": false,
+                    "is2famandated": false
+                  }
+                ],
+                "isdefault": false,
+                "groups": [],
+                "apikeyaccess": "INHERIT"
+              }
+            ]
+          }
+        },
+        "json": true
+      }
+    },
+    {
+      "step": {
+        "command": "listUsers",
+        "params": [
+          [
+            "listall",
+            "true"
+          ]
+        ],
+        "format": "json"
+      },
+      "reply": {
+        "status": 200,
+        "content_type": "application/json; charset=UTF-8",
+        "body": {
+          "listusersresponse": {
+            "count": 2,
+            "user": [
+              {
+                "id": "<uuid-4>",
+                "username": "admin",
+                "firstname": "Admin",
+                "lastname": "User",
+                "email": "admin@mailprovider.com",
+                "created": "<date>",
+                "state": "enabled",
+                "account": "admin",
+                "accounttype": 1,
+                "usersource": "native",
+                "roleid": "<uuid-3>",
+                "roletype": "Admin",
+                "rolename": "Root Admin",
+                "domainid": "<uuid-1>",
+                "domain": "ROOT",
+                "accountid": "<uuid-2>",
+                "iscallerchilddomain": false,
+                "isdefault": true,
+                "is2faenabled": false,
+                "is2famandated": false,
+                "apikeyaccess": "INHERIT"
+              },
+              {
+                "id": "<uuid-7>",
+                "username": "baremetal-system-account",
+                "firstname": "baremetal-system-account",
+                "lastname": "baremetal-system-account",
+                "created": "<date>",
+                "state": "enabled",
+                "account": "baremetal-system-account",
+                "accounttype": 0,
+                "usersource": "native",
+                "roleid": "<uuid-6>",
+                "roletype": "User",
+                "rolename": "User",
+                "domainid": "<uuid-1>",
+                "domain": "ROOT",
+                "apikey": "B4X-sxM5PI5g3Umc9tQEXjMsvIkh1wMKNJq6lHwFLd7pg69CtBRsTWkEF2V-Tmj5qQYsaPJHl2rVK3MtiiWYYw",
+                "accountid": "<uuid-5>",
+                "iscallerchilddomain": false,
+                "isdefault": false,
+                "is2faenabled": false,
+                "is2famandated": false,
+                "apikeyaccess": "INHERIT"
+              }
+            ]
+          }
+        },
+        "json": true
+      }
+    },
+    {
+      "step": {
+        "command": "listServiceOfferings",
+        "params": [
+          [
+            "issystem",
+            "true"
+          ]
+        ],
+        "format": "json"
+      },
+      "reply": {
+        "status": 431,
+        "content_type": "application/json; charset=UTF-8",
+        "body": {
+          "listserviceofferingsresponse": {
+            "uuidList": [],
+            "errorcode": 431,
+            "cserrorcode": 4350,
+            "errortext": "Account and domainId are needed for resource creation"
+          }
+        },
+        "json": true
+      }
+    },
+    {
+      "step": {
+        "command": "listDiskOfferings",
+        "params": [],
+        "format": "json"
+      },
+      "reply": {
+        "status": 431,
+        "content_type": "application/json; charset=UTF-8",
+        "body": {
+          "listdiskofferingsresponse": {
+            "uuidList": [],
+            "errorcode": 431,
+            "cserrorcode": 4350,
+            "errortext": "Account and domainId are needed for resource creation"
+          }
+        },
+        "json": true
+      }
+    },
+    {
+      "step": {
+        "command": "listRoles",
+        "params": [],
+        "format": "json"
+      },
+      "reply": {
+        "status": 200,
+        "content_type": "application/json; charset=UTF-8",
+        "body": {
+          "listrolesresponse": {
+            "count": 9,
+            "role": [
+              {
+                "type": "Admin",
+                "isdefault": true,
+                "state": "enabled",
+                "id": "<uuid-3>",
+                "name": "Root Admin",
+                "description": "Default root admin role",
+                "ispublic": true
+              },
+              {
+                "type": "ResourceAdmin",
+                "isdefault": true,
+                "state": "enabled",
+                "id": "<uuid-8>",
+                "name": "Resource Admin",
+                "description": "Default resource admin role",
+                "ispublic": true
+              },
+              {
+                "type": "DomainAdmin",
+                "isdefault": true,
+                "state": "enabled",
+                "id": "<uuid-9>",
+                "name": "Domain Admin",
+                "description": "Default domain admin role",
+                "ispublic": true
+              },
+              {
+                "type": "User",
+                "isdefault": true,
+                "state": "enabled",
+                "id": "<uuid-6>",
+                "name": "User",
+                "description": "Default user role",
+                "ispublic": true
+              },
+              {
+                "type": "Admin",
+                "isdefault": true,
+                "state": "enabled",
+                "id": "<uuid-10>",
+                "name": "Read-Only Admin - Default",
+                "description": "Default read-only admin role",
+                "ispublic": true
+              },
+              {
+                "type": "User",
+                "isdefault": true,
+                "state": "enabled",
+                "id": "<uuid-11>",
+                "name": "Read-Only User - Default",
+                "description": "Default read-only user role",
+                "ispublic": true
+              },
+              {
+                "type": "Admin",
+                "isdefault": true,
+                "state": "enabled",
+                "id": "<uuid-12>",
+                "name": "Support Admin - Default",
+                "description": "Default support admin role",
+                "ispublic": true
+              },
+              {
+                "type": "User",
+                "isdefault": true,
+                "state": "enabled",
+                "id": "<uuid-13>",
+                "name": "Support User - Default",
+                "description": "Default support user role",
+                "ispublic": true
+              },
+              {
+                "type": "User",
+                "isdefault": false,
+                "state": "enabled",
+                "id": "<uuid-14>",
+                "name": "Project Kubernetes Service Role",
+                "description": "Project Kubernetes Service Role",
+                "ispublic": false
+              }
+            ]
+          }
+        },
+        "json": true
+      }
+    },
+    {
+      "step": {
+        "command": "listOsCategories",
+        "params": [],
+        "format": "json"
+      },
+      "reply": {
+        "status": 200,
+        "content_type": "application/json; charset=UTF-8",
+        "body": {
+          "listoscategoriesresponse": {
+            "count": 11,
+            "oscategory": [
+              {
+                "id": "<uuid-15>",
+                "name": "Ubuntu",
+                "isfeatured": true
+              },
+              {
+                "id": "<uuid-16>",
+                "name": "Debian",
+                "isfeatured": true
+              },
+              {
+                "id": "<uuid-17>",
+                "name": "Fedora",
+                "isfeatured": true
+              },
+              {
+                "id": "<uuid-18>",
+                "name": "CentOS",
+                "isfeatured": true
+              },
+              {
+                "id": "<uuid-19>",
+                "name": "Rocky Linux",
+                "isfeatured": true
+              },
+              {
+                "id": "<uuid-20>",
+                "name": "AlmaLinux",
+                "isfeatured": true
+              },
+              {
+                "id": "<uuid-21>",
+                "name": "Oracle",
+                "isfeatured": true
+              },
+              {
+                "id": "<uuid-22>",
+                "name": "RedHat",
+                "isfeatured": true
+              },
+              {
+                "id": "<uuid-23>",
+                "name": "SUSE",
+                "isfeatured": true
+              },
+              {
+                "id": "<uuid-24>",
+                "name": "Windows",
+                "isfeatured": true
+              },
+              {
+                "id": "<uuid-25>",
+                "name": "Other",
+                "isfeatured": true
+              }
+            ]
+          }
+        },
+        "json": true
+      }
+    },
+    {
+      "step": {
+        "command": "listApis",
+        "params": [
+          [
+            "name",
+            "listZones"
+          ]
+        ],
+        "format": "json"
+      },
+      "reply": {
+        "status": 200,
+        "content_type": "application/json; charset=UTF-8",
+        "body": {
+          "listapisresponse": {
+            "count": 1,
+            "api": [
+              {
+                "name": "listZones",
+                "description": "Lists zones",
+                "isasync": false,
+                "related": "createZone,listZones",
+                "params": [
+                  {
+                    "name": "pagesize",
+                    "description": "",
+                    "type": "integer",
+                    "length": 255,
+                    "required": false
+                  },
+                  {
+                    "name": "storageaccessgroup",
+                    "description": "the name of the storage access group",
+                    "type": "string",
+                    "length": 255,
+                    "required": false,
+                    "since": "4.21.0"
+                  },
+                  {
+                    "name": "domainid",
+                    "description": "The ID of the domain associated with the zone",
+                    "type": "uuid",
+                    "length": 255,
+                    "required": false,
+                    "related": "createDomain,listDomainChildren,listDomains,listDomains,moveDomain"
+                  },
+                  {
+                    "name": "name",
+                    "description": "The name of the zone",
+                    "type": "string",
+                    "length": 255,
+                    "required": false
+                  },
+                  {
+                    "name": "showcapacities",
+                    "description": "Flag to display the capacity of the zones",
+                    "type": "boolean",
+                    "length": 255,
+                    "required": false
+                  },
+                  {
+                    "name": "tags",
+                    "description": "List zones by resource tags (key/value pairs)",
+                    "type": "map",
+                    "length": 255,
+                    "required": false,
+                    "since": "4.3"
+                  },
+                  {
+                    "name": "keyword",
+                    "description": "List by keyword",
+                    "type": "string",
+                    "length": 255,
+                    "required": false
+                  },
+                  {
+                    "name": "available",
+                    "description": "True if you want to retrieve all available Zones. False if you only want to return the Zones from which you have at least one Instance. Default is false.",
+                    "type": "boolean",
+                    "length": 255,
+                    "required": false
+                  },
+                  {
+                    "name": "showicon",
+                    "description": "Flag to display the resource image for the zones",
+                    "type": "boolean",
+                    "length": 255,
+                    "required": false
+                  },
+                  {
+                    "name": "networktype",
+                    "description": "The Network type of the zone that the Instance belongs to",
+                    "type": "string",
+                    "length": 255,
+                    "required": false
+                  },
+                  {
+                    "name": "ids",
+                    "description": "the IDs of the zones, mutually exclusive with id",
+                    "type": "list",
+                    "length": 255,
+                    "required": false,
+                    "since": "4.19.0",
+                    "related": "createZone,listZones,listZones"
+                  },
+                  {
+                    "name": "id",
+                    "description": "The ID of the zone",
+                    "type": "uuid",
+                    "length": 255,
+                    "required": false,
+                    "related": "createZone,listZones,listZones"
+                  },
+                  {
+                    "name": "page",
+                    "description": "",
+                    "type": "integer",
+                    "length": 255,
+                    "required": false
+                  }
+                ],
+                "response": [
+                  {
+                    "name": "localstorageenabled",
+                    "description": "True if local storage offering enabled, false otherwise",
+                    "type": "boolean"
+                  },
+                  {
+                    "name": "asnrange",
+                    "description": "AS Number Range",
+                    "type": "string"
+                  },
+                  {},
+                  {
+                    "name": "internaldns2",
+                    "description": "The second internal DNS for the Zone",
+                    "type": "string"
+                  },
+                  {
+                    "name": "gputotal",
+                    "description": "Total GPUs in the Zone",
+                    "type": "long"
+                  },
+                  {
+                    "name": "gpuused",
+                    "description": "Used GPUs in the Zone",
+                    "type": "long"
+                  },
+                  {
+                    "name": "dhcpprovider",
+                    "description": "The DHCP Provider for the Zone",
+                    "type": "string"
+                  },
+                  {
+                    "name": "isnsxenabled",
+                    "description": "True, if zone is NSX enabled",
+                    "type": "boolean"
+                  },
+                  {
+                    "name": "hasannotations",
+                    "description": "True if the entity/resource has annotations",
+                    "type": "boolean"
+                  },
+                  {
+                    "name": "name",
+                    "description": "Zone name",
+                    "type": "string"
+                  },
+                  {
+                    "name": "icon",
+                    "description": "Base64 string representation of the resource icon",
+                    "type": "resourceiconresponse"
+                  },
+                  {
+                    "name": "routedmodeenabled",
+                    "description": "True, if routed Network/VPC is enabled",
+                    "type": "boolean"
+                  },
+                  {
+                    "name": "networktype",
+                    "description": "The Network type of the zone; can be Basic or Advanced",
+                    "type": "string"
+                  },
+                  {
+                    "name": "domain",
+                    "description": "Network domain name for the Networks in the zone",
+                    "type": "string"
+                  },
+                  {
+                    "name": "storageaccessgroups",
+                    "description": "comma-separated list of storage access groups for the zone",
+                    "type": "string"
+                  },
+                  {
+                    "name": "dns1",
+                    "description": "The first DNS for the Zone",
+                    "type": "string"
+                  },
+                  {
+                    "name": "domainid",
+                    "description": "The UUID of the containing domain, null for public zones",
+                    "type": "string"
+                  },
+                  {
+                    "name": "ip6dns2",
+                    "description": "The second IPv6 DNS for the Zone",
+                    "type": "string"
+                  },
+                  {
+                    "name": "displaytext",
+                    "description": "The display text of the zone",
+                    "type": "string"
+                  },
+                  {
+                    "name": "allocationstate",
+                    "description": "The allocation state of the cluster",
+                    "type": "string"
+                  },
+                  {
+                    "name": "routerpublicinterfacemaxmtu",
+                    "description": "The maximum value the MTU can have on the VR's public interfaces",
+                    "type": "integer"
+                  },
+                  {
+                    "name": "ismultiarch",
+                    "description": "True, if zone contains clusters and hosts from different CPU architectures",
+                    "type": "boolean"
+                  },
+                  {
+                    "name": "internaldns1",
+                    "description": "The first internal DNS for the Zone",
+                    "type": "string"
+                  },
+                  {
+                    "name": "zonetoken",
+                    "description": "Zone Token",
+                    "type": "string"
+                  },
+                  {
+                    "name": "ip6dns1",
+                    "description": "The first IPv6 DNS for the Zone",
+                    "type": "string"
+                  },
+                  {
+                    "name": "id",
+                    "description": "Zone id",
+                    "type": "string"
+                  },
+                  {
+                    "name": "jobstatus",
+                    "description": "The current status of the latest async job acting on this object",
+                    "type": "integer"
+                  },
+                  {
+                    "name": "type",
+                    "description": "The type of the zone - core or edge",
+                    "type": "string"
+                  },
+                  {},
+                  {
+                    "name": "jobid",
+                    "description": "The UUID of the latest async job acting on this object",
+                    "type": "string"
+                  },
+                  {
+                    "name": "domainname",
+                    "description": "The name of the containing domain, null for public zones",
+                    "type": "string"
+                  },
+                  {
+                    "name": "capacity",
+                    "description": "The capacity of the Zone",
+                    "type": "list",
+                    "response": [
+                      {
+                        "name": "capacityused",
+                        "description": "The capacity currently in use",
+                        "type": "long"
+                      },
+                      {
+                        "name": "clusterid",
+                        "description": "The Cluster ID",
+                        "type": "string"
+                      },
+                      {
+                        "name": "clustername",
+                        "description": "The Cluster name",
+                        "type": "string"
+                      },
+                      {
+                        "name": "podid",
+                        "description": "The Pod ID",
+                        "type": "string"
+                      },
+                      {
+                        "name": "zoneid",
+                        "description": "The Zone ID",
+                        "type": "string"
+                      },
+                      {
+                        "name": "zonename",
+                        "description": "The Zone name",
+                        "type": "string"
+                      },
+                      {
+                        "name": "type",
+                        "description": "The capacity type",
+                        "type": "short"
+                      },
+                      {
+                        "name": "capacitytotal",
+                        "description": "The total capacity available",
+                        "type": "long"
+                      },
+                      {
+                        "name": "name",
+                        "description": "The capacity name",
+                        "type": "string"
+                      },
+                      {
+                        "name": "percentused",
+                        "description": "The percentage of capacity currently in use",
+                        "type": "string"
+                      },
+                      {
+                        "name": "tag",
+                        "description": "The tag for the capacity type",
+                        "type": "string"
+                      },
+                      {
+                        "name": "podname",
+                        "description": "The Pod name",
+                        "type": "string"
+                      },
+                      {
+                        "name": "capacityallocated",
+                        "description": "The capacity currently in allocated",
+                        "type": "long"
+                      }
+                    ]
+                  },
+                  {
+                    "name": "securitygroupsenabled",
+                    "description": "True if security groups support is enabled, false otherwise",
+                    "type": "boolean"
+                  },
+                  {
+                    "name": "provider",
+                    "description": "External network provider if any",
+                    "type": "string"
+                  },
+                  {
+                    "name": "dns2",
+                    "description": "The second DNS for the Zone",
+                    "type": "string"
+                  },
+                  {
+                    "name": "routerprivateinterfacemaxmtu",
+                    "description": "The maximum value the MTU can have on the VR's private interfaces",
+                    "type": "integer"
+                  },
+                  {
+                    "name": "description",
+                    "description": "Zone description",
+                    "type": "string"
+                  },
+                  {
+                    "name": "guestcidraddress",
+                    "description": "The guest CIDR address for the Zone",
+                    "type": "string"
+                  },
+                  {
+                    "name": "resourcedetails",
+                    "description": "Meta data associated with the zone (key/value pairs)",
+                    "type": "map"
+                  },
+                  {
+                    "name": "tags",
+                    "description": "The list of resource tags associated with zone.",
+                    "type": "set",
+                    "response": [
+                      {
+                        "name": "project",
+                        "description": "The project name where tag belongs to",
+                        "type": "string"
+                      },
+                      {
+                        "name": "domainpath",
+                        "description": "Path of the Domain associated with the tag",
+                        "type": "string"
+                      },
+                      {
+                        "name": "domain",
+                        "description": "The domain associated with the tag",
+                        "type": "string"
+                      },
+                      {
+                        "name": "account",
+                        "description": "The Account associated with the tag",
+                        "type": "string"
+                      },
+                      {
+                        "name": "domainid",
+                        "description": "The ID of the domain associated with the tag",
+                        "type": "string"
+                      },
+                      {
+                        "name": "customer",
+                        "description": "Customer associated with the tag",
+                        "type": "string"
+                      },
+                      {
+                        "name": "value",
+                        "description": "Tag value",
+                        "type": "string"
+                      },
+                      {
+                        "name": "resourcetype",
+                        "description": "Resource type",
+                        "type": "string"
+                      },
+                      {
+                        "name": "resourceid",
+                        "description": "ID of the resource",
+                        "type": "string"
+                      },
+                      {
+                        "name": "projectid",
+                        "description": "The project ID the tag belongs to",
+                        "type": "string"
+                      },
+                      {
+                        "name": "key",
+                        "description": "Tag key name",
+                        "type": "string"
+                      }
+                    ]
+                  },
+                  {
+                    "name": "allowuserspecifyvrmtu",
+                    "description": "Allow end users to specify VR MTU",
+                    "type": "boolean"
+                  }
+                ],
+                "httprequesttype": "GET"
+              }
+            ]
+          }
+        },
+        "json": true
+      }
+    }
+  ]
+}
