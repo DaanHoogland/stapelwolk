@@ -188,11 +188,12 @@ impl Index {
         while let Some(cur) = work.pop() {
             let Some(c) = self.class(&cur) else { continue };
             for t in c.extends.iter().chain(&c.implements) {
-                if let Some(b) = self.resolve_at(t, &cur, depth + 1) {
-                    if b != binary && seen.insert(b.clone()) {
-                        order.push(b.clone());
-                        work.push(b);
-                    }
+                if let Some(b) = self.resolve_at(t, &cur, depth + 1)
+                    && b != binary
+                    && seen.insert(b.clone())
+                {
+                    order.push(b.clone());
+                    work.push(b);
                 }
             }
         }
@@ -298,10 +299,11 @@ impl Index {
                 }
             }
             for k in &decl.array_elements {
-                if let Some(v) = out.get_mut(k) {
-                    if !v.is_array() && !v.is_null() {
-                        *v = Value::Array(vec![v.take()]);
-                    }
+                if let Some(v) = out.get_mut(k)
+                    && !v.is_array()
+                    && !v.is_null()
+                {
+                    *v = Value::Array(vec![v.take()]);
                 }
             }
         }
@@ -315,10 +317,10 @@ fn number(n: &str) -> Value {
     if let Ok(i) = int.parse::<i64>() {
         return Value::Number(i.into());
     }
-    if let Some(hex) = int.strip_prefix("0x").or_else(|| int.strip_prefix("0X")) {
-        if let Ok(i) = i64::from_str_radix(hex, 16) {
-            return Value::Number(i.into());
-        }
+    if let Some(hex) = int.strip_prefix("0x").or_else(|| int.strip_prefix("0X"))
+        && let Ok(i) = i64::from_str_radix(hex, 16)
+    {
+        return Value::Number(i.into());
     }
     clean
         .trim_end_matches(['f', 'F', 'd', 'D'])
