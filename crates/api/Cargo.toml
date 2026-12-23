@@ -15,3 +15,7 @@ layer = "edge"
 workspace = true
 
 [dependencies]
+serde_json.workspace = true
+
+[build-dependencies]
+stapelwolk-codegen.workspace = true

@@ -75,6 +75,7 @@ Each crate declares a layer in its `Cargo.toml`, and `cargo xtask check-deps` en
 | `domain` | identity, inventory, compute, ... | foundation, platform, spi, domain |
 | `edge` | api, agentgateway | foundation, platform, spi, domain |
 | `app` / `test` | server, usage, ctl / conformance | everything |
+| `build` | codegen | nothing; any crate may use it as a build dependency, none as a normal dependency |
 
 Each domain crate is split as `<name>` (public trait, commands, events, DTOs) and
 `<name>-impl` (repositories, logic) only once a second implementation or a cycle makes that

@@ -1,0 +1,49 @@
+{
+  "origin": { "note": "Hand-written fixture for the snapshot tests" },
+  "responses": [
+    {
+      "class": "org.apache.cloudstack.api.BaseResponse",
+      "extends": null,
+      "objectNames": [],
+      "fields": [
+        { "name": "jobid", "field": "jobId", "javaType": "String", "param": { "description": "the UUID of the latest async job acting on this object", "authorized": [], "isSensitive": false } },
+        { "name": "jobstatus", "field": "jobStatus", "javaType": "Integer", "param": { "description": "the current status of the latest async job acting on this object", "authorized": [], "isSensitive": false } }
+      ]
+    },
+    {
+      "class": "org.apache.cloudstack.api.response.TagResponse",
+      "extends": "org.apache.cloudstack.api.BaseResponse",
+      "objectNames": ["tag"],
+      "fields": [
+        { "name": "key", "field": "key", "javaType": "String", "param": { "description": "tag key name", "authorized": [], "isSensitive": false } }
+      ]
+    },
+    {
+      "class": "org.apache.cloudstack.api.response.FooResponse",
+      "extends": "org.apache.cloudstack.api.BaseResponse",
+      "objectNames": ["foo"],
+      "fields": [
+        { "name": "id", "field": "id", "javaType": "String", "param": { "description": "the ID", "authorized": [], "isSensitive": false } },
+        { "name": "count", "field": "count", "javaType": "long", "param": { "description": "always written", "authorized": [], "isSensitive": false } },
+        { "name": "ratio", "field": "ratio", "javaType": "float", "param": null },
+        { "name": "created", "field": "created", "javaType": "Date", "param": null },
+        { "name": "state", "field": "state", "javaType": "VirtualMachine.State", "param": null },
+        { "name": "type", "field": "type", "javaType": "String", "param": null },
+        { "name": "tags", "field": "tags", "javaType": "java.util.Set<TagResponse>", "param": null },
+        { "name": "primarytag", "field": "primaryTag", "javaType": "TagResponse", "param": null },
+        { "name": "details", "field": "details", "javaType": "Map<String, String>", "param": null },
+        { "name": "extra", "field": "extra", "javaType": "Map", "param": null },
+        { "name": "password", "field": "password", "javaType": "String", "param": { "description": "", "authorized": [], "isSensitive": true } },
+        { "name": "instancename", "field": "instanceName", "javaType": "String", "param": { "description": "for root admins only", "authorized": ["Admin"], "isSensitive": false } }
+      ]
+    },
+    {
+      "class": "org.apache.cloudstack.api.response.FooMetricsResponse",
+      "extends": "org.apache.cloudstack.api.response.FooResponse",
+      "objectNames": [],
+      "fields": [
+        { "name": "cpuused", "field": "cpuUsed", "javaType": "Double", "param": null }
+      ]
+    }
+  ]
+}

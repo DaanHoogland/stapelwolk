@@ -24,8 +24,11 @@ early, and earn trust before it writes anything.
 - [ ] `spec/api/24.0.0/object-names.manual.json` filled in for the 75 command classes where the
   extracted names leave a choice made at run time, recorded from a running CloudStack with
   the conformance harness.
-- [ ] `stapelwolk-codegen`, run from `build.rs`, for API parameter and response types,
-  dispatch and `listApis`, with snapshot tests ([ADR 0005](adr/0005-generated-api-types.md)).
+- [x] `stapelwolk-codegen`, run from `build.rs` of `stapelwolk-api`: response structs with
+  their field metadata, and JSON writing as CloudStack's Gson setup does it, with snapshot
+  tests ([ADR 0005](adr/0005-generated-api-types.md)).
+- [ ] `stapelwolk-codegen` for command parameter structs and parsing, the dispatch table and
+  `listApis`; XML writing; `cargo xtask codegen --out <dir>`.
 - [ ] Conformance harness on top of cloudstack-rs.
 
 ## Phase 1: Shadow (L0)

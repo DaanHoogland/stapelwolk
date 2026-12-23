@@ -1,0 +1,18 @@
+[package]
+name = "stapelwolk-codegen"
+description = "Generates Rust code from the CloudStack contracts in spec/, for use from build.rs"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[package.metadata.stapelwolk]
+layer = "build"
+
+[lints]
+workspace = true
+
+[dependencies]
+serde_json.workspace = true

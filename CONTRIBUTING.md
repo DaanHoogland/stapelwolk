@@ -56,6 +56,17 @@ CI (`.github/workflows/ci.yml`) runs these, plus `cargo check` on the minimum Ru
 the sign-off check (`.github/scripts/check-signoff.sh <base> <head>`), and a load of
 `spec/schema` into each supported database version.
 
+## Generated code
+
+`stapelwolk-codegen` generates code from `spec/` in the `build.rs` of the crates that use it;
+nothing generated is committed. Its snapshot tests compare the output for the fixtures in
+`crates/codegen/tests/fixtures` with `crates/codegen/tests/snapshots`. After an intended
+change to the generator, update the snapshots and review the diff:
+
+```sh
+UPDATE_SNAPSHOTS=1 cargo test -p stapelwolk-codegen
+```
+
 ## Specs
 
 `spec/` is generated. To refresh it or add a version, run `cargo xtask spec-extract`; see
