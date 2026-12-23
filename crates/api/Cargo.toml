@@ -16,6 +16,7 @@ workspace = true
 
 [dependencies]
 serde_json.workspace = true
+stapelwolk-core.workspace = true
 
 [build-dependencies]
 stapelwolk-codegen.workspace = true

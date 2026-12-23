@@ -1,0 +1,38 @@
+{
+  "origin": { "note": "Hand-written fixture for the snapshot tests" },
+  "commands": [
+    {
+      "name": "listFoos",
+      "class": "org.apache.cloudstack.api.command.user.foo.ListFoosCmd",
+      "async": false,
+      "abstract": false,
+      "annotation": { "description": "Lists foos", "responseObject": "org.apache.cloudstack.api.response.FooResponse", "responseView": "Restricted", "since": "4.20", "authorized": [] },
+      "objectNames": [],
+      "params": [
+        { "name": "id", "field": "id", "javaType": "Long", "declaredIn": "org.apache.cloudstack.api.command.user.foo.ListFoosCmd",
+          "annotation": { "type": "UUID", "collectionType": "OBJECT", "entityType": ["org.apache.cloudstack.api.response.FooResponse"], "required": false, "length": 255, "since": "", "authorized": [], "validations": [], "description": "the ID", "expose": true } },
+        { "name": "type", "field": "type", "javaType": "String", "declaredIn": "org.apache.cloudstack.api.command.user.foo.ListFoosCmd",
+          "annotation": { "type": "STRING", "collectionType": "OBJECT", "entityType": ["Object"], "required": true, "length": 32, "since": "4.20", "authorized": [], "validations": ["NotNullOrEmpty"], "description": "the type", "expose": true } },
+        { "name": "ids", "field": "ids", "javaType": "List<Long>", "declaredIn": "org.apache.cloudstack.api.command.user.foo.ListFoosCmd",
+          "annotation": { "type": "LIST", "collectionType": "UUID", "entityType": ["org.apache.cloudstack.api.response.FooResponse"], "required": false, "length": 255, "since": "4.20", "authorized": [], "validations": [], "description": "", "expose": true } },
+        { "name": "details", "field": "details", "javaType": "Map", "declaredIn": "org.apache.cloudstack.api.command.user.foo.ListFoosCmd",
+          "annotation": { "type": "MAP", "collectionType": "OBJECT", "entityType": ["Object"], "required": false, "length": 255, "since": "", "authorized": ["Admin"], "validations": [], "description": "details", "expose": true } },
+        { "name": "hidden", "field": "hidden", "javaType": "Boolean", "declaredIn": "org.apache.cloudstack.api.command.user.foo.ListFoosCmd",
+          "annotation": { "type": "BOOLEAN", "collectionType": "OBJECT", "entityType": ["Object"], "required": false, "length": 255, "since": "", "authorized": [], "validations": [], "description": "not exposed", "expose": false } },
+        { "name": "pagesize", "field": "pageSize", "javaType": "Integer", "declaredIn": "org.apache.cloudstack.api.BaseListCmd",
+          "annotation": { "type": "INTEGER", "collectionType": "OBJECT", "entityType": ["Object"], "required": false, "length": 255, "since": "", "authorized": [], "validations": ["PositiveNumber"], "description": "", "expose": true } },
+        { "name": "response", "field": "responseType", "javaType": "String", "declaredIn": "org.apache.cloudstack.api.BaseCmd",
+          "annotation": { "type": "STRING", "collectionType": "OBJECT", "entityType": ["Object"], "required": false, "length": 255, "since": "", "authorized": [], "validations": [], "description": "", "expose": true } }
+      ]
+    },
+    {
+      "name": "listFoos",
+      "class": "org.apache.cloudstack.api.command.admin.foo.ListFoosCmdByAdmin",
+      "async": true,
+      "abstract": false,
+      "annotation": { "description": "Lists foos", "responseObject": "org.apache.cloudstack.api.response.FooResponse", "responseView": "Full", "since": "4.20", "authorized": ["Admin"] },
+      "objectNames": [],
+      "params": []
+    }
+  ]
+}

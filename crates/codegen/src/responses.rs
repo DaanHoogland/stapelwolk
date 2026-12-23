@@ -40,8 +40,9 @@ pub fn responses(spec: &Spec) -> String {
     for (class, r) in &classes {
         let fields = all_fields(&classes, class);
         let names = object_names(&classes, class);
+        let ancestors = ancestors(r, spec);
         out.push('\n');
-        out.push_str(&response(class, r, &fields, &names, &types));
+        out.push_str(&response(class, r, &fields, &names, &ancestors, &types));
     }
     out
 }
@@ -54,6 +55,26 @@ fn all_fields<'a>(classes: &BTreeMap<&str, &'a Value>, class: &str) -> Vec<&'a V
         let Some(r) = classes.get(c.as_str()) else { break };
         out.extend(r.get("fields").and_then(Value::as_array).into_iter().flatten());
         cur = r.get("extends").and_then(Value::as_str).map(String::from);
+    }
+    out
+}
+
+/// The Java superclasses of a response class, nearest first, as far as the spec knows them.
+fn ancestors(r: &Value, spec: &Spec) -> Vec<String> {
+    let mut out = Vec::new();
+    let mut cur = r.get("extends").and_then(Value::as_str).map(String::from);
+    while let Some(c) = cur {
+        if out.contains(&c) {
+            break;
+        }
+        cur = spec
+            .responses
+            .iter()
+            .find(|x| x.get("class").and_then(Value::as_str) == Some(c.as_str()))
+            .and_then(|x| x.get("extends"))
+            .and_then(Value::as_str)
+            .map(String::from);
+        out.push(c);
     }
     out
 }
@@ -79,7 +100,14 @@ fn object_names(classes: &BTreeMap<&str, &Value>, class: &str) -> Vec<String> {
     Vec::new()
 }
 
-fn response(class: &str, r: &Value, fields: &[&Value], object_names: &[String], types: &Types) -> String {
+fn response(
+    class: &str,
+    r: &Value,
+    fields: &[&Value],
+    object_names: &[String],
+    ancestors: &[String],
+    types: &Types,
+) -> String {
     let name = type_name(class);
     let mut decl = String::new();
     let mut write = String::new();
@@ -130,11 +158,17 @@ fn response(class: &str, r: &Value, fields: &[&Value], object_names: &[String], 
         let _ = writeln!(out, "pub struct {name} {{\n{decl}}}");
     }
     let names: Vec<String> = object_names.iter().map(|n| lit(n)).collect();
+    let ancestors: Vec<String> = ancestors.iter().map(|a| lit(a)).collect();
     let _ = writeln!(out, "\nimpl Response for {name} {{");
     let _ = writeln!(
         out,
         "    fn java_class(&self) -> &'static str {{\n        {}\n    }}\n",
         lit(class)
+    );
+    let _ = writeln!(
+        out,
+        "    fn java_ancestors(&self) -> &'static [&'static str] {{\n        &[{}]\n    }}\n",
+        ancestors.join(", ")
     );
     let _ = writeln!(
         out,

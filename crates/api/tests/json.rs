@@ -2,7 +2,7 @@
 
 //! Generated response types written as JSON, the way CloudStack's Gson setup writes them.
 
-use stapelwolk_api::generated::NetworkACLResponse;
+use stapelwolk_api::generated::responses::NetworkACLResponse;
 use stapelwolk_api::response::{Response, RoleType, WriteOptions, to_json};
 
 fn options(caller: RoleType) -> WriteOptions {

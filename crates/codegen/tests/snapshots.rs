@@ -15,8 +15,9 @@ fn dir(name: &str) -> PathBuf {
 }
 
 fn fixture_spec() -> Spec {
+    let commands = fs::read_to_string(dir("fixtures").join("commands.json")).expect("fixture");
     let responses = fs::read_to_string(dir("fixtures").join("responses.json")).expect("fixture");
-    Spec::from_json(r#"{"commands": []}"#, &responses).expect("fixture spec")
+    Spec::from_json(&commands, &responses).expect("fixture spec")
 }
 
 fn check(name: &str, actual: &str) {
@@ -36,4 +37,12 @@ fn check(name: &str, actual: &str) {
 #[test]
 fn responses() {
     check("responses.rs", &stapelwolk_codegen::responses(&fixture_spec()));
+}
+
+#[test]
+fn commands() {
+    check(
+        "commands.rs",
+        &stapelwolk_codegen::commands(&fixture_spec()).expect("generate"),
+    );
 }

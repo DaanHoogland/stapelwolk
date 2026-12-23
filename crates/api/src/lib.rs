@@ -4,12 +4,23 @@
 //! signature and session authentication, role checks, and JSON/XML responses shaped exactly
 //! like CloudStack's.
 
+pub mod dispatch;
+pub mod params;
 pub mod response;
 
 /// Types generated from `spec/api` at build time (see `build.rs`).
-#[allow(missing_docs, clippy::all, clippy::pedantic)]
 pub mod generated {
-    include!(concat!(env!("OUT_DIR"), "/responses.rs"));
+    /// One struct per response class.
+    #[allow(missing_docs, clippy::all, clippy::pedantic)]
+    pub mod responses {
+        include!(concat!(env!("OUT_DIR"), "/responses.rs"));
+    }
+
+    /// One struct per command class, and `COMMANDS`, the metadata of all of them.
+    #[allow(missing_docs, clippy::all, clippy::pedantic)]
+    pub mod commands {
+        include!(concat!(env!("OUT_DIR"), "/commands.rs"));
+    }
 }
 
 /// Response format, selected by the `response` parameter. CloudStack defaults to XML.

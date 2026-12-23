@@ -97,6 +97,8 @@ pub trait FieldWriter {
 pub trait Response {
     /// The Java class this mirrors.
     fn java_class(&self) -> &'static str;
+    /// Its Java superclasses, nearest first.
+    fn java_ancestors(&self) -> &'static [&'static str];
     /// The object names CloudStack gives objects of this class. Several mean the command
     /// decides; `<commandresponse>` stands for the command's own response name.
     fn object_names(&self) -> &'static [&'static str];

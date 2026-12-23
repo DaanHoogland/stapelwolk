@@ -27,8 +27,12 @@ early, and earn trust before it writes anything.
 - [x] `stapelwolk-codegen`, run from `build.rs` of `stapelwolk-api`: response structs with
   their field metadata, and JSON writing as CloudStack's Gson setup does it, with snapshot
   tests ([ADR 0005](adr/0005-generated-api-types.md)).
-- [ ] `stapelwolk-codegen` for command parameter structs and parsing, the dispatch table and
-  `listApis`; XML writing; `cargo xtask codegen --out <dir>`.
+- [x] `stapelwolk-codegen` for commands: a struct per command class with typed parameters,
+  parsed as `ParamUnpackWorker` and `ParamProcessWorker` do (with their error texts), command
+  metadata for dispatch and `listApis`, typed handlers in a registry, class selection by
+  caller, and the JSON envelope of `ApiResponseSerializer`.
+- [ ] The `listApis` response, XML writing, async job replies, and
+  `cargo xtask codegen --out <dir>`.
 - [ ] Conformance harness on top of cloudstack-rs.
 
 ## Phase 1: Shadow (L0)

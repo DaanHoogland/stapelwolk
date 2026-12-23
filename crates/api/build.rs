@@ -20,4 +20,6 @@ fn main() {
     }
     fs::write(out.join("responses.rs"), stapelwolk_codegen::responses(&spec))
         .unwrap_or_else(|e| panic!("writing responses.rs: {e}"));
+    let commands = stapelwolk_codegen::commands(&spec).unwrap_or_else(|e| panic!("generating commands: {e}"));
+    fs::write(out.join("commands.rs"), commands).unwrap_or_else(|e| panic!("writing commands.rs: {e}"));
 }

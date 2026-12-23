@@ -21,6 +21,10 @@ impl Response for BaseResponse {
         "org.apache.cloudstack.api.BaseResponse"
     }
 
+    fn java_ancestors(&self) -> &'static [&'static str] {
+        &[]
+    }
+
     fn object_names(&self) -> &'static [&'static str] {
         &[]
     }
@@ -85,6 +89,10 @@ pub struct FooMetricsResponse {
 impl Response for FooMetricsResponse {
     fn java_class(&self) -> &'static str {
         "org.apache.cloudstack.api.response.FooMetricsResponse"
+    }
+
+    fn java_ancestors(&self) -> &'static [&'static str] {
+        &["org.apache.cloudstack.api.response.FooResponse", "org.apache.cloudstack.api.BaseResponse"]
     }
 
     fn object_names(&self) -> &'static [&'static str] {
@@ -186,6 +194,10 @@ impl Response for FooResponse {
         "org.apache.cloudstack.api.response.FooResponse"
     }
 
+    fn java_ancestors(&self) -> &'static [&'static str] {
+        &["org.apache.cloudstack.api.BaseResponse"]
+    }
+
     fn object_names(&self) -> &'static [&'static str] {
         &["foo"]
     }
@@ -254,6 +266,10 @@ pub struct TagResponse {
 impl Response for TagResponse {
     fn java_class(&self) -> &'static str {
         "org.apache.cloudstack.api.response.TagResponse"
+    }
+
+    fn java_ancestors(&self) -> &'static [&'static str] {
+        &["org.apache.cloudstack.api.BaseResponse"]
     }
 
     fn object_names(&self) -> &'static [&'static str] {

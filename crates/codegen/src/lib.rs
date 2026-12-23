@@ -5,11 +5,13 @@
 //! include the output from `OUT_DIR`; nothing generated is committed.
 //!
 //! The output is plain Rust source. It refers to the runtime types of the crate that
-//! includes it, under `crate::response`.
+//! includes it, under `crate::response`, `crate::params` and `crate::dispatch`.
 
+mod commands;
 mod responses;
 mod rust;
 mod spec;
 
+pub use commands::commands;
 pub use responses::responses;
 pub use spec::{Spec, load};
