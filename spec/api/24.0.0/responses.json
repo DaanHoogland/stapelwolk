@@ -6841,6 +6841,13 @@
           }
         },
         {
+          "field": "csUrl",
+          "implicitName": true,
+          "javaType": "String",
+          "name": "csUrl",
+          "param": null
+        },
+        {
           "field": "accountName",
           "javaType": "String",
           "name": "account",
@@ -26670,7 +26677,15 @@
     {
       "class": "org.apache.cloudstack.api.response.ListResponse",
       "extends": "org.apache.cloudstack.api.BaseResponse",
-      "fields": [],
+      "fields": [
+        {
+          "field": "responses",
+          "implicitName": true,
+          "javaType": "List<T>",
+          "name": "responses",
+          "param": null
+        }
+      ],
       "objectNames": [
         "<commandresponse>",
         "annotations",

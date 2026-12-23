@@ -81,19 +81,22 @@ pub fn responses(ix: &Index, names: &ObjectNames) -> Vec<Value> {
         let fields: Vec<Value> = c
             .fields
             .iter()
-            .filter(|f| !f.has("static"))
-            .filter_map(|f| {
-                let sn = f.annotation("SerializedName")?;
+            // Gson serializes every field that is neither static nor transient, under its
+            // `@SerializedName` or, without one, under the Java field name.
+            .filter(|f| !f.has("static") && !f.has("transient"))
+            .map(|f| {
+                let sn = f.annotation("SerializedName");
                 let name = sn
-                    .args
-                    .iter()
-                    .find(|(k, _)| k == "value")
-                    .map(|(_, e)| ix.value(e, &c.binary_name))
-                    .unwrap_or(Value::Null);
+                    .and_then(|sn| sn.args.iter().find(|(k, _)| k == "value"))
+                    .map_or_else(|| Value::String(f.name.clone()), |(_, e)| ix.value(e, &c.binary_name));
                 let param = f
                     .annotation("Param")
                     .map(|p| Value::Object(ix.annotation(p, &c.binary_name)));
-                Some(json!({ "name": name, "field": f.name, "javaType": f.ty, "param": param }))
+                let mut field = json!({ "name": name, "field": f.name, "javaType": f.ty, "param": param });
+                if sn.is_none() {
+                    field["implicitName"] = Value::Bool(true);
+                }
+                field
             })
             .collect();
         out.push((
