@@ -74,7 +74,11 @@ tables created later in the file:
   running CloudStack, code generation may fall back to the candidate that matches the command
   name (`listIsos` gives `iso`), marked as unverified.
 
-- Parameter names are as declared; CloudStack matches them case-insensitively.
+- Parameter names are as declared. CloudStack lowercases the names in a request and then
+  looks them up exactly, so the few declared with capitals (`domainId`, `forDisplay`) can
+  never be set.
+- Parameters are listed in the order Java processes them: the class's own fields first, then
+  each ancestor's. That order decides which error is reported when several are wrong.
 - Annotation defaults are filled in from the annotation declarations, so `type`, `required`,
   `length`, `expose` and so on are always present.
 - Parameters declared in `BaseCmd`, `BaseAsyncCmd` and `BaseAsyncCreateCmd` (`response`,

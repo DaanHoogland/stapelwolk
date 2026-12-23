@@ -3,8 +3,6 @@
 //! API commands (`@APICommand` classes with their `@Parameter` fields, including inherited
 //! ones) and response objects (`@SerializedName` / `@Param` fields).
 
-use std::collections::BTreeMap;
-
 use serde_json::{Value, json};
 
 use super::index::Index;
@@ -31,8 +29,11 @@ pub fn commands(ix: &Index, names: &ObjectNames) -> Vec<Value> {
         };
         let ancestors = ix.ancestors(&c.binary_name);
 
-        let mut params: BTreeMap<String, Value> = BTreeMap::new();
-        for owner in ancestors.iter().rev().chain(std::iter::once(&c.binary_name)) {
+        // In the order Java processes them (`ReflectUtil.getAllFieldsForClass`): the class's
+        // own fields first, then each ancestor's. A parameter redeclared in a subclass is
+        // listed once, as the subclass declares it.
+        let mut params: Vec<Value> = Vec::new();
+        for owner in std::iter::once(&c.binary_name).chain(ancestors.iter()) {
             let Some(oc) = ix.class(owner) else { continue };
             for f in &oc.fields {
                 let Some(pa) = f.annotation("Parameter") else { continue };
@@ -41,8 +42,10 @@ pub fn commands(ix: &Index, names: &ObjectNames) -> Vec<Value> {
                     Some(Value::String(n)) => n,
                     _ => f.name.clone(),
                 };
-                params.insert(
-                    pname.clone(),
+                if params.iter().any(|q| q["name"] == pname.as_str()) {
+                    continue;
+                }
+                params.push(
                     json!({ "name": pname, "field": f.name, "javaType": f.ty, "declaredIn": owner, "annotation": p }),
                 );
             }
@@ -55,7 +58,7 @@ pub fn commands(ix: &Index, names: &ObjectNames) -> Vec<Value> {
             "abstract": c.modifiers.iter().any(|m| m == "abstract"),
             "annotation": annotation,
             "objectNames": names.for_class(&c.binary_name),
-            "params": params.into_values().collect::<Vec<_>>(),
+            "params": params,
         });
         out.push((name, c.binary_name.clone(), value));
     }
