@@ -4,6 +4,8 @@
 //!
 //! - `check-deps`: every crate declares a layer in `[package.metadata.stapelwolk]`, and
 //!   depends only on crates in the layers its own layer allows (see `docs/MODULES.md`).
+//!   Crates in the `build` layer are code generators: any crate may use them as a
+//!   build dependency, and none as a normal dependency.
 //! - `check-headers`: every Rust source file starts with the SPDX licence line.
 //! - `check`: both.
 
@@ -15,7 +17,7 @@ const HEADER: &str = "// SPDX-License-Identifier: Apache-2.0";
 /// Which layers a crate in a given layer may depend on.
 fn allowed(layer: &str) -> Option<&'static [&'static str]> {
     Some(match layer {
-        "foundation" => &[],
+        "foundation" | "build" => &[],
         "platform" | "spi" => &["foundation", "platform"],
         "driver" => &["foundation", "platform", "spi"],
         "domain" | "edge" => &["foundation", "platform", "spi", "domain"],
@@ -28,6 +30,7 @@ struct Manifest {
     name: String,
     layer: Option<String>,
     deps: Vec<String>,
+    build_deps: Vec<String>,
 }
 
 pub fn check_deps(root: &Path) -> Vec<String> {
@@ -48,8 +51,18 @@ pub fn check_deps(root: &Path) -> Vec<String> {
             errors.push(format!("{}: unknown layer `{layer}`", m.name));
             continue;
         };
+        for dep in &m.build_deps {
+            match layer_of(dep).as_deref() {
+                Some("build") => {}
+                Some(_) => errors.push(format!("{}: build dependency {dep} is not a `build` crate", m.name)),
+                None => errors.push(format!("{}: build dependency {dep} is not a workspace crate", m.name)),
+            }
+        }
         for dep in &m.deps {
             match layer_of(dep) {
+                Some(dl) if dl == "build" => {
+                    errors.push(format!("{} must use {dep} as a build dependency only", m.name));
+                }
                 Some(dl) if ok.contains(&dl.as_str()) => {}
                 Some(dl) => errors.push(format!("{} ({layer}) must not depend on {dep} ({dl})", m.name)),
                 None => errors.push(format!("{}: dependency {dep} is not a workspace crate", m.name)),
@@ -65,6 +78,7 @@ fn parse_manifest(text: &str) -> Manifest {
         name: String::new(),
         layer: None,
         deps: Vec::new(),
+        build_deps: Vec::new(),
     };
     let mut section = "";
     for line in text.lines().map(str::trim) {
@@ -82,7 +96,12 @@ fn parse_manifest(text: &str) -> Manifest {
             "[dependencies]" | "[build-dependencies]" => {
                 let dep = key.split('.').next().unwrap_or(key);
                 if dep.starts_with("stapelwolk-") {
-                    m.deps.push(dep.to_string());
+                    let list = if section == "[dependencies]" {
+                        &mut m.deps
+                    } else {
+                        &mut m.build_deps
+                    };
+                    list.push(dep.to_string());
                 }
             }
             _ => {}
