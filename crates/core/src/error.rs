@@ -68,6 +68,12 @@ impl ApiErrorCode {
     }
 }
 
+/// CloudStack's `cserrorcode` for a `ServerApiException`, the exception most API errors are
+/// reported through.
+pub const CS_SERVER_API_EXCEPTION: u16 = 9999;
+/// CloudStack's `cserrorcode` for an `InvalidParameterValueException` reported as is.
+pub const CS_INVALID_PARAMETER_VALUE: u16 = 4350;
+
 /// An error that can be reported to an API client.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct CsError {
@@ -75,15 +81,31 @@ pub struct CsError {
     pub code: ApiErrorCode,
     /// The text shown to the client as `errortext`.
     pub text: String,
+    /// `cserrorcode`: identifies the Java exception class CloudStack would have thrown
+    /// (`CSExceptionErrorCode`).
+    pub cs_code: u16,
 }
 
 impl CsError {
-    /// Creates an error with the given code and client-facing text.
+    /// Creates an error with the given code and client-facing text, reported as a
+    /// `ServerApiException`.
     pub fn new(code: ApiErrorCode, text: impl Into<String>) -> Self {
         Self {
             code,
             text: text.into(),
+            cs_code: CS_SERVER_API_EXCEPTION,
         }
+    }
+
+    /// The same error with another `cserrorcode`.
+    pub fn with_cs_code(mut self, cs_code: u16) -> Self {
+        self.cs_code = cs_code;
+        self
+    }
+
+    /// An `InvalidParameterValueException` that reaches the client unwrapped (431, 4350).
+    pub fn invalid_parameter_value(text: impl Into<String>) -> Self {
+        Self::new(ApiErrorCode::ParamError, text).with_cs_code(CS_INVALID_PARAMETER_VALUE)
     }
 
     /// A parameter validation error (431).
@@ -117,5 +139,7 @@ mod tests {
         assert_eq!(ApiErrorCode::ParamError.code(), 431);
         assert_eq!(ApiErrorCode::Unauthorized2Fa.code(), 511);
         assert_eq!(CsError::internal("boom").to_string(), "boom (530)");
+        assert_eq!(CsError::param("x").cs_code, 9999);
+        assert_eq!(CsError::invalid_parameter_value("x").cs_code, 4350);
     }
 }

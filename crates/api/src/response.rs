@@ -220,7 +220,7 @@ impl FieldWriter for JsonWriter<'_> {
 /// A JSON string as CloudStack writes it. Gson escapes HTML characters and the like as
 /// `\uXXXX`, and `ApiResponseSerializer.unescape` turns every `\uXXXX` back into the
 /// character, so only the short escapes remain.
-fn json_string(out: &mut String, s: &str) {
+pub(crate) fn json_string(out: &mut String, s: &str) {
     out.push('"');
     for c in s.chars() {
         match c {

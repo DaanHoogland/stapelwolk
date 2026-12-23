@@ -5,8 +5,12 @@
 use std::future::Future;
 
 use cloudstack_rs::{Client, Params};
+use stapelwolk_api::dispatch::{Call, Registry};
+use stapelwolk_api::params::EntityResolver;
+use stapelwolk_api::request::Server;
+use stapelwolk_api::response::RoleType;
 
-use crate::scenario::Step;
+use crate::scenario::{Format, Step};
 
 /// A raw reply.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -69,6 +73,60 @@ impl Target for Remote {
             status: raw.status,
             content_type: raw.content_type().map(String::from),
             body: raw.text().into_owned(),
+        })
+    }
+}
+
+/// Stapelwolk's API layer, called in process: request handling, parameter parsing and the
+/// registered handlers, without HTTP and, for now, without a database.
+pub struct InProcess {
+    registry: Registry,
+    caller: RoleType,
+}
+
+/// Finds no entities, like an empty database.
+struct NoEntities;
+
+impl EntityResolver for NoEntities {
+    fn id_by_uuid(&self, _entity_type: &str, _uuid: &str) -> Option<i64> {
+        None
+    }
+}
+
+impl InProcess {
+    /// Stapelwolk with the handlers in `registry`, called as root admin (as CloudStack's
+    /// integration API runs requests).
+    pub fn new(registry: Registry) -> InProcess {
+        InProcess {
+            registry,
+            caller: RoleType::Admin,
+        }
+    }
+}
+
+impl Target for InProcess {
+    fn describe(&self) -> String {
+        "Stapelwolk in process".into()
+    }
+
+    async fn call(&self, step: &Step) -> Result<Reply, String> {
+        let mut pairs = step.params.clone();
+        pairs.push(("command".into(), step.command.clone()));
+        match step.format {
+            Format::Json => pairs.push(("response".into(), "json".into())),
+            Format::Xml => pairs.push(("response".into(), "xml".into())),
+            Format::Default => {}
+        }
+        let server = Server {
+            registry: &self.registry,
+            resolver: &NoEntities,
+            utc_offset_minutes: 0,
+        };
+        let reply = server.handle(&pairs, &Call { caller: self.caller });
+        Ok(Reply {
+            status: reply.status,
+            content_type: Some(reply.content_type.to_string()),
+            body: reply.body,
         })
     }
 }

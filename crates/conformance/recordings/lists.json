@@ -230,7 +230,7 @@
                 ],
                 "isdefault": true,
                 "groups": [],
-                "apikeyaccess": "INHERIT"
+                "apikeyaccess": "<redacted>"
               },
               {
                 "id": "<uuid-5>",
@@ -313,7 +313,7 @@
                     "rolename": "User",
                     "domainid": "<uuid-1>",
                     "domain": "ROOT",
-                    "apikey": "B4X-sxM5PI5g3Umc9tQEXjMsvIkh1wMKNJq6lHwFLd7pg69CtBRsTWkEF2V-Tmj5qQYsaPJHl2rVK3MtiiWYYw",
+                    "apikey": "<redacted>",
                     "accountid": "<uuid-5>",
                     "iscallerchilddomain": false,
                     "isdefault": false,
@@ -323,7 +323,7 @@
                 ],
                 "isdefault": false,
                 "groups": [],
-                "apikeyaccess": "INHERIT"
+                "apikeyaccess": "<redacted>"
               }
             ]
           }
@@ -370,7 +370,7 @@
                 "isdefault": true,
                 "is2faenabled": false,
                 "is2famandated": false,
-                "apikeyaccess": "INHERIT"
+                "apikeyaccess": "<redacted>"
               },
               {
                 "id": "<uuid-7>",
@@ -387,13 +387,13 @@
                 "rolename": "User",
                 "domainid": "<uuid-1>",
                 "domain": "ROOT",
-                "apikey": "B4X-sxM5PI5g3Umc9tQEXjMsvIkh1wMKNJq6lHwFLd7pg69CtBRsTWkEF2V-Tmj5qQYsaPJHl2rVK3MtiiWYYw",
+                "apikey": "<redacted>",
                 "accountid": "<uuid-5>",
                 "iscallerchilddomain": false,
                 "isdefault": false,
                 "is2faenabled": false,
                 "is2famandated": false,
-                "apikeyaccess": "INHERIT"
+                "apikeyaccess": "<redacted>"
               }
             ]
           }

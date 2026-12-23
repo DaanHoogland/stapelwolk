@@ -5,7 +5,10 @@
 //! ```text
 //! stapelwolk-conformance record  --url <reference API URL> [--only <scenario>]
 //! stapelwolk-conformance compare --url <target API URL>    [--only <scenario>]
+//! stapelwolk-conformance compare --in-process              [--only <scenario>]
 //! ```
+//!
+//! `--in-process` compares Stapelwolk's API layer, called directly, with the recordings.
 //!
 //! Scenarios are read from `crates/conformance/scenarios`, recordings written to and read
 //! from `crates/conformance/recordings`. Requests are unauthenticated (for CloudStack's
@@ -15,9 +18,11 @@ use std::env;
 use std::path::PathBuf;
 use std::process::ExitCode;
 
+use stapelwolk_api::dispatch::Registry;
 use stapelwolk_conformance::recording;
+use stapelwolk_conformance::scenario::Scenario;
 use stapelwolk_conformance::scenario::{self, Format, Step};
-use stapelwolk_conformance::target::{Remote, Target};
+use stapelwolk_conformance::target::{InProcess, Remote, Target};
 
 fn dir(name: &str) -> PathBuf {
     PathBuf::from(env!("CARGO_MANIFEST_DIR")).join(name)
@@ -42,13 +47,7 @@ async fn run(args: Vec<String>) -> Result<bool, String> {
             .and_then(|i| args.get(i + 1))
             .cloned()
     };
-    let url = get("--url").ok_or("--url is required")?;
     let only = get("--only");
-    let keys = match (env::var("CONFORMANCE_API_KEY"), env::var("CONFORMANCE_SECRET_KEY")) {
-        (Ok(k), Ok(s)) => Some((k, s)),
-        _ => None,
-    };
-    let target = Remote::new(&url, keys)?;
     let scenarios: Vec<_> = scenario::load_dir(&dir("scenarios"))?
         .into_iter()
         .filter(|s| only.as_deref().is_none_or(|o| o == s.name))
@@ -57,8 +56,17 @@ async fn run(args: Vec<String>) -> Result<bool, String> {
         return Err("no scenarios selected".into());
     }
 
+    let remote = || -> Result<Remote, String> {
+        let url = get("--url").ok_or("--url is required")?;
+        let keys = match (env::var("CONFORMANCE_API_KEY"), env::var("CONFORMANCE_SECRET_KEY")) {
+            (Ok(k), Ok(s)) => Some((k, s)),
+            _ => None,
+        };
+        Remote::new(&url, keys)
+    };
     match args.first().map(String::as_str) {
         Some("record") => {
+            let target = remote()?;
             let reference = format!("{} ({})", target.describe(), version(&target).await);
             for s in &scenarios {
                 let rec = recording::record(s, &target, &reference).await?;
@@ -67,29 +75,39 @@ async fn run(args: Vec<String>) -> Result<bool, String> {
             }
             Ok(true)
         }
-        Some("compare") => {
-            let mut all_equal = true;
-            for s in &scenarios {
-                let rec = recording::load(&dir("recordings"), &s.name)?;
-                let reports = recording::compare(&rec, &target).await?;
-                let failing: Vec<_> = reports.iter().filter(|r| !r.differences.is_empty()).collect();
-                if failing.is_empty() {
-                    println!("ok   {} ({} steps)", s.name, reports.len());
-                    continue;
-                }
-                all_equal = false;
-                println!("FAIL {} ({} of {} steps differ)", s.name, failing.len(), reports.len());
-                for r in failing {
-                    println!("  {} {:?} {:?}", r.step.command, r.step.format, r.step.params);
-                    for d in &r.differences {
-                        println!("    {d}");
-                    }
-                }
-            }
-            Ok(all_equal)
+        Some("compare") if args.iter().any(|a| a == "--in-process") => {
+            compare(&scenarios, &InProcess::new(Registry::new())).await
         }
-        _ => Err("usage: stapelwolk-conformance record|compare --url <API URL> [--only <scenario>]".into()),
+        Some("compare") => compare(&scenarios, &remote()?).await,
+        _ => Err(
+            "usage: stapelwolk-conformance record --url <API URL> | compare (--url <API URL> | --in-process) \
+                  [--only <scenario>]"
+                .into(),
+        ),
     }
+}
+
+/// Compares `target` with the recordings; true if every step matches.
+async fn compare<T: Target>(scenarios: &[Scenario], target: &T) -> Result<bool, String> {
+    let mut all_equal = true;
+    for s in scenarios {
+        let rec = recording::load(&dir("recordings"), &s.name)?;
+        let reports = recording::compare(&rec, target).await?;
+        let failing: Vec<_> = reports.iter().filter(|r| !r.differences.is_empty()).collect();
+        if failing.is_empty() {
+            println!("ok   {} ({} steps)", s.name, reports.len());
+            continue;
+        }
+        all_equal = false;
+        println!("FAIL {} ({} of {} steps differ)", s.name, failing.len(), reports.len());
+        for r in failing {
+            println!("  {} {:?} {:?}", r.step.command, r.step.format, r.step.params);
+            for d in &r.differences {
+                println!("    {d}");
+            }
+        }
+    }
+    Ok(all_equal)
 }
 
 /// The server's `cloudstackversion`, for the recording header.

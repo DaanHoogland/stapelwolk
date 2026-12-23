@@ -46,6 +46,14 @@ pub struct CommandInfo {
     pub since: &'static str,
     /// All parameters, in the order Java processes them.
     pub params: &'static [ParamSpec],
+    /// Parses the parameters into the command struct and drops it: the parameter errors a
+    /// command reports even when no handler is registered, as Java parses before executing.
+    pub check: fn(&Params, &ParseContext<'_>) -> Result<(), CsError>,
+}
+
+/// `CommandInfo::check` for command `C`.
+pub fn check<C: ApiCommand>(params: &Params, cx: &ParseContext<'_>) -> Result<(), CsError> {
+    C::parse(params, cx).map(drop)
 }
 
 impl CommandInfo {
@@ -134,13 +142,29 @@ impl Registry {
                 format!("Unknown API command: {command}"),
             )
         })?;
-        let handler = self.handlers.get(info.class).ok_or_else(|| {
-            CsError::new(
-                ApiErrorCode::UnsupportedAction,
-                format!("API command {command} is not implemented by Stapelwolk yet"),
-            )
-        })?;
-        handler(params, &cx.with_command(info.name.to_lowercase()), call)
+        self.run(info, params, cx, call)
+    }
+
+    /// Runs the command class `info`: its handler, or, without one, the parameter checks and
+    /// then a "not implemented" error.
+    pub fn run(
+        &self,
+        info: &CommandInfo,
+        params: &Params,
+        cx: &ParseContext<'_>,
+        call: &Call,
+    ) -> Result<Reply, CsError> {
+        let cx = cx.with_command(info.name.to_lowercase());
+        match self.handlers.get(info.class) {
+            Some(handler) => handler(params, &cx, call),
+            None => {
+                (info.check)(params, &cx)?;
+                Err(CsError::new(
+                    ApiErrorCode::UnsupportedAction,
+                    format!("API command {} is not implemented by Stapelwolk yet", info.name),
+                ))
+            }
+        }
     }
 }
 

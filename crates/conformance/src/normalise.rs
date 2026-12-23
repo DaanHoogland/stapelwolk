@@ -7,7 +7,10 @@
 //! - UUIDs become `<uuid-1>`, `<uuid-2>`, ... in order of first appearance within a scenario
 //!   run, so references between responses stay visible (the same UUID gets the same
 //!   placeholder in every step);
-//! - dates as CloudStack writes them (`2026-12-23T21:34:25+0100`) become `<date>`.
+//! - dates as CloudStack writes them (`2026-12-23T21:34:25+0100`) become `<date>`;
+//! - values of credential fields (API and secret keys, passwords, tokens) become
+//!   `<redacted>`, so recordings never hold credentials;
+//! - values that describe the reference's environment (local paths) become `<env>`.
 //!
 //! JSON bodies are parsed with their key order kept, so key order can be compared too.
 //! Other bodies (XML, error pages) are compared as text after the same replacements.
@@ -37,7 +40,7 @@ impl Placeholders {
     pub fn body(&mut self, text: &str) -> Body {
         match serde_json::from_str::<Value>(text) {
             Ok(v) => Body::Json(self.value(v)),
-            Err(_) => Body::Text(self.text(text)),
+            Err(_) => Body::Text(self.text(&mask_xml(text))),
         }
     }
 
@@ -45,7 +48,14 @@ impl Placeholders {
         match v {
             Value::String(s) => Value::String(self.text(&s)),
             Value::Array(items) => Value::Array(items.into_iter().map(|i| self.value(i)).collect()),
-            Value::Object(map) => Value::Object(map.into_iter().map(|(k, v)| (k, self.value(v))).collect()),
+            Value::Object(map) => Value::Object(
+                map.into_iter()
+                    .map(|(k, v)| match (mask(&k), &v) {
+                        (Some(m), Value::String(_)) => (k, Value::String(m.into())),
+                        _ => (k, self.value(v)),
+                    })
+                    .collect(),
+            ),
             other => other,
         }
     }
@@ -72,6 +82,56 @@ impl Placeholders {
         }
         out
     }
+}
+
+/// Credential fields, matched as substrings of the lowercased field name.
+const SECRETS: &[&str] = &[
+    "apikey",
+    "secretkey",
+    "password",
+    "privatekey",
+    "secret",
+    "token",
+    "sessionkey",
+];
+/// Fields that describe the reference's environment rather than CloudStack's behaviour.
+const ENVIRONMENT: &[&str] = &["extensionspath"];
+
+/// The placeholder for a field's value, if it must not be recorded as is.
+fn mask(field: &str) -> Option<&'static str> {
+    let f = field.to_ascii_lowercase();
+    if SECRETS.iter().any(|s| f.contains(s)) {
+        Some("<redacted>")
+    } else if ENVIRONMENT.contains(&f.as_str()) {
+        Some("<env>")
+    } else {
+        None
+    }
+}
+
+/// Replaces the text of XML elements whose name is masked: `<apikey>x</apikey>` becomes
+/// `<apikey><redacted></apikey>`.
+fn mask_xml(s: &str) -> String {
+    let mut out = String::with_capacity(s.len());
+    let mut rest = s;
+    while let Some(open) = rest.find('<') {
+        let Some(close) = rest[open..].find('>').map(|c| open + c) else {
+            break;
+        };
+        let name = &rest[open + 1..close];
+        out.push_str(&rest[..=close]);
+        rest = &rest[close + 1..];
+        let Some(m) = mask(name).filter(|_| !name.starts_with(['/', '?', '!']) && !name.contains(' ')) else {
+            continue;
+        };
+        let end_tag = format!("</{name}>");
+        if let Some(end) = rest.find(&end_tag) {
+            out.push_str(m);
+            rest = &rest[end..];
+        }
+    }
+    out.push_str(rest);
+    out
 }
 
 /// Length of a UUID (8-4-4-4-12 hex digits) starting at `i`, if there is one.
@@ -148,5 +208,28 @@ mod tests {
         assert_eq!(keys, ["b", "a"]);
         assert_eq!(v["a"], "<date>");
         assert!(matches!(p.body("<xml/>"), Body::Text(_)));
+    }
+
+    #[test]
+    fn credentials_and_environment_are_masked() {
+        let mut p = Placeholders::default();
+        let Body::Json(v) =
+            p.body(r#"{"user":{"apikey":"abc","secretkey":"def","name":"n","extensionspath":"/home/x"}}"#)
+        else {
+            panic!()
+        };
+        assert_eq!(v["user"]["apikey"], "<redacted>");
+        assert_eq!(v["user"]["secretkey"], "<redacted>");
+        assert_eq!(v["user"]["name"], "n");
+        assert_eq!(v["user"]["extensionspath"], "<env>");
+        let Body::Text(t) =
+            p.body("<user><apikey>abc</apikey><name>n</name><extensionspath>/x</extensionspath></user>")
+        else {
+            panic!()
+        };
+        assert_eq!(
+            t,
+            "<user><apikey><redacted></apikey><name>n</name><extensionspath><env></extensionspath></user>"
+        );
     }
 }

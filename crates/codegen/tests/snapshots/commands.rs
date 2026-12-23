@@ -3,7 +3,7 @@
 
 use stapelwolk_core::CsError;
 
-use crate::dispatch::{ApiCommand, CommandInfo, ResponseView};
+use crate::dispatch::{ApiCommand, CommandInfo, ResponseView, check};
 use crate::params::{ParamMap, ParamSpec, ParamType, Params, ParseContext, Validator};
 use crate::response::{RoleType, Timestamp};
 
@@ -27,6 +27,7 @@ pub static COMMANDS: [CommandInfo; 2] = [
             ParamSpec { name: "pagesize", field: "pageSize", kind: ParamType::Integer, collection: ParamType::Object, required: false, length: 255, since: "", entity_type: "Object", authorized: &[], validations: &[Validator::PositiveNumber], description: "" },
             ParamSpec { name: "response", field: "responseType", kind: ParamType::String, collection: ParamType::Object, required: false, length: 255, since: "", entity_type: "Object", authorized: &[], validations: &[], description: "" },
         ],
+        check: check::<ListFoosCmd>,
     },
     CommandInfo {
         name: "listFoos",
@@ -39,6 +40,7 @@ pub static COMMANDS: [CommandInfo; 2] = [
         since: "4.20",
         params: &[
         ],
+        check: check::<ListFoosCmdByAdmin>,
     },
 ];
 

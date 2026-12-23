@@ -6,6 +6,7 @@
 
 pub mod dispatch;
 pub mod params;
+pub mod request;
 pub mod response;
 
 /// Types generated from `spec/api` at build time (see `build.rs`).

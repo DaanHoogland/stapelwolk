@@ -36,9 +36,11 @@ early, and earn trust before it writes anything.
 - [x] Conformance harness on top of cloudstack-rs (v0.2.0, raw calls): JSON scenarios,
   recordings of a reference CloudStack, normalisation (UUIDs, dates) and a structural diff
   that includes key order.
-- [ ] An in-process Stapelwolk target for the harness, with the CloudStack error envelope
-  (`uuidList`, `errorcode`, `cserrorcode`, `errortext`; HTTP status = `errorcode`) and
-  `cserrorcode` values in `CsError`.
+- [x] An in-process Stapelwolk target for the harness (`compare --in-process`), with
+  request handling as `ApiServer` does it, CloudStack's error envelope in JSON and XML, and
+  `cserrorcode` in `CsError`. The `errors` scenario passes and is checked in CI.
+- [ ] Recordings and the in-process target extended to successful replies: handlers for the
+  first commands, XML for successful replies.
 - [ ] Specs refreshed to the commit the reference server runs (now `main` at `350b3a9`).
 
 ## Phase 1: Shadow (L0)

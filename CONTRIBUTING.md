@@ -80,8 +80,12 @@ cargo run -p stapelwolk-conformance -- record  --url http://localhost:8096/clien
 cargo run -p stapelwolk-conformance -- compare --url <target API URL> [--only <scenario>]
 ```
 
-Recordings are normalised: UUIDs become `<uuid-N>` and dates `<date>`. Each records the
-reference's URL and version.
+Recordings are normalised: UUIDs become `<uuid-N>`, dates `<date>`, credentials
+`<redacted>` and local paths `<env>`. Each records the reference's URL and version.
+
+`compare --in-process` runs the scenarios against Stapelwolk's API layer directly, without
+HTTP. Scenarios it passes completely are listed in `crates/conformance/tests/in_process.rs`
+and checked by `cargo test`; add a scenario there once it passes.
 
 ## Specs
 

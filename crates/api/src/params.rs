@@ -224,7 +224,10 @@ impl Params {
             return Ok(None);
         };
         if spec.required && value.text().is_empty() {
-            return Err(invalid_arg(spec.name, ""));
+            // Raised outside ParamProcessWorker's try block, so it reaches the client as the
+            // InvalidParameterValueException itself.
+            let text = invalid_arg(spec.name, "").text;
+            return Err(CsError::invalid_parameter_value(text));
         }
         validate(spec, value, cx)?;
         Ok(Some(value))
@@ -455,10 +458,11 @@ fn translate_uuid(value: &str, spec: &ParamSpec, cx: &ParseContext<'_>) -> Resul
         // Java leaves the field unset.
         return Ok(None);
     }
-    if pre3x && !uuid {
-        if let Ok(id) = value.parse::<i64>() {
-            return natural(id, spec, cx);
-        }
+    if pre3x
+        && !uuid
+        && let Ok(id) = value.parse::<i64>()
+    {
+        return natural(id, spec, cx);
     }
     match cx.resolver.id_by_uuid(spec.entity_type, value) {
         Some(id) => natural(id, spec, cx),

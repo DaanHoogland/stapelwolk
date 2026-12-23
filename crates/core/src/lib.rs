@@ -7,7 +7,7 @@ mod error;
 mod id;
 mod page;
 
-pub use error::{ApiErrorCode, CsError, Result};
+pub use error::{ApiErrorCode, CS_INVALID_PARAMETER_VALUE, CS_SERVER_API_EXCEPTION, CsError, Result};
 pub use id::{DbId, EntityRef};
 pub use page::Page;
 
