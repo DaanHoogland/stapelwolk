@@ -19,8 +19,11 @@ early, and earn trust before it writes anything.
 - [ ] Sea-query identifiers generated from `spec/schema` at build time, and
   `xtask check-tables` for table ownership ([ADR 0003](adr/0003-data-access.md),
   [ADR 0005](adr/0005-generated-api-types.md)).
-- [ ] Response object names in the API spec: literal `setObjectName(...)` values extracted,
-  the rest listed by hand ([ADR 0005](adr/0005-generated-api-types.md)).
+- [x] Response object names in the API spec, extracted from `setObjectName(...)` calls and
+  `super("...")` constructors ([ADR 0005](adr/0005-generated-api-types.md)).
+- [ ] `spec/api/24.0.0/object-names.manual.json` filled in for the 75 command classes where the
+  extracted names leave a choice made at run time, recorded from a running CloudStack with
+  the conformance harness.
 - [ ] `stapelwolk-codegen`, run from `build.rs`, for API parameter and response types,
   dispatch and `listApis`, with snapshot tests ([ADR 0005](adr/0005-generated-api-types.md)).
 - [ ] Conformance harness on top of cloudstack-rs.

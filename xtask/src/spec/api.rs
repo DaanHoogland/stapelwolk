@@ -9,11 +9,13 @@ use serde_json::{Value, json};
 
 use super::index::Index;
 use super::java::Kind;
+use super::objnames::ObjectNames;
 
 const BASE_ASYNC_CMD: &str = "org.apache.cloudstack.api.BaseAsyncCmd";
 const BASE_RESPONSE: &str = "org.apache.cloudstack.api.BaseResponse";
 
-pub fn commands(ix: &Index) -> Vec<Value> {
+/// `objectNames` lists the object names set in the command class itself (see `objnames`).
+pub fn commands(ix: &Index, names: &ObjectNames) -> Vec<Value> {
     let mut out: Vec<(String, String, Value)> = Vec::new();
     for c in ix.classes() {
         let Some(a) = c.annotations.iter().find(|a| a.name == "APICommand") else {
@@ -52,6 +54,7 @@ pub fn commands(ix: &Index) -> Vec<Value> {
             "async": ancestors.iter().any(|a| a == BASE_ASYNC_CMD),
             "abstract": c.modifiers.iter().any(|m| m == "abstract"),
             "annotation": annotation,
+            "objectNames": names.for_class(&c.binary_name),
             "params": params.into_values().collect::<Vec<_>>(),
         });
         out.push((name, c.binary_name.clone(), value));
@@ -60,7 +63,8 @@ pub fn commands(ix: &Index) -> Vec<Value> {
     out.into_iter().map(|(_, _, v)| v).collect()
 }
 
-pub fn responses(ix: &Index) -> Vec<Value> {
+/// `objectNames` lists the object names set on objects declared with the class's type.
+pub fn responses(ix: &Index, names: &ObjectNames) -> Vec<Value> {
     let mut out: Vec<(String, Value)> = Vec::new();
     for c in ix.classes() {
         if c.kind == Kind::Annotation {
@@ -94,7 +98,12 @@ pub fn responses(ix: &Index) -> Vec<Value> {
             .collect();
         out.push((
             c.binary_name.clone(),
-            json!({ "class": c.binary_name, "extends": ancestors.first(), "fields": fields }),
+            json!({
+                "class": c.binary_name,
+                "extends": ancestors.first(),
+                "objectNames": names.for_type(&c.binary_name),
+                "fields": fields,
+            }),
         ));
     }
     out.sort_by(|a, b| a.0.cmp(&b.0));

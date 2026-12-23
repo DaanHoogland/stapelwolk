@@ -1,0 +1,4 @@
+{
+  "about": "Hand-maintained. Response object names for API commands whose extracted objectNames leave a choice made at run time (see spec/README.md). Keys are API command names, values the object name Java CloudStack 24.0.0 uses; each entry is to be confirmed against a running CloudStack by the conformance tests.",
+  "objectNames": {}
+}

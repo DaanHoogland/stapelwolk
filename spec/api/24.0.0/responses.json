@@ -131,6 +131,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "bigswitchbcfdevice"
       ]
     },
     {
@@ -212,6 +215,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "brocadevcsdevice"
       ]
     },
     {
@@ -248,6 +254,9 @@
           "name": "networkid",
           "param": null
         }
+      ],
+      "objectNames": [
+        "CiscoAsa1000vResource"
       ]
     },
     {
@@ -434,6 +443,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "cisconexusvsm"
       ]
     },
     {
@@ -464,6 +476,9 @@
           "name": "resourcename",
           "param": null
         }
+      ],
+      "objectNames": [
+        "CiscoVnmcResource"
       ]
     },
     {
@@ -575,7 +590,8 @@
             "since": ""
           }
         }
-      ]
+      ],
+      "objectNames": []
     },
     {
       "class": "com.cloud.api.response.NetScalerServicePackageResponse",
@@ -626,6 +642,10 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "netscalerservicepackage",
+        "registeredServicepackage"
       ]
     },
     {
@@ -707,6 +727,10 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "netscalercontrolcenter",
+        "netscalerloadbalancer"
       ]
     },
     {
@@ -938,6 +962,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "netscalerloadbalancer"
       ]
     },
     {
@@ -1064,6 +1091,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "niciranvpdevice"
       ]
     },
     {
@@ -1310,6 +1340,10 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "pafirewall",
+        "paloaltofirewall"
       ]
     },
     {
@@ -1391,6 +1425,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "hastatetransition"
       ]
     },
     {
@@ -1472,6 +1509,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "baremetaldhcp"
       ]
     },
     {
@@ -1493,7 +1533,8 @@
             "since": ""
           }
         }
-      ]
+      ],
+      "objectNames": []
     },
     {
       "class": "com.cloud.baremetal.networkservice.BaremetalPxePingResponse",
@@ -1544,7 +1585,8 @@
             "since": ""
           }
         }
-      ]
+      ],
+      "objectNames": []
     },
     {
       "class": "com.cloud.baremetal.networkservice.BaremetalPxeResponse",
@@ -1610,6 +1652,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "baremetalpxeserver"
       ]
     },
     {
@@ -1646,6 +1691,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "baremetalrct"
       ]
     },
     {
@@ -1667,7 +1715,8 @@
             "since": ""
           }
         }
-      ]
+      ],
+      "objectNames": []
     },
     {
       "class": "com.cloud.server.api.response.NwDeviceDhcpResponse",
@@ -1733,7 +1782,8 @@
             "since": ""
           }
         }
-      ]
+      ],
+      "objectNames": []
     },
     {
       "class": "com.cloud.server.api.response.NwDevicePxeServerResponse",
@@ -1799,7 +1849,8 @@
             "since": ""
           }
         }
-      ]
+      ],
+      "objectNames": []
     },
     {
       "class": "com.cloud.server.api.response.PxePingResponse",
@@ -1850,7 +1901,8 @@
             "since": ""
           }
         }
-      ]
+      ],
+      "objectNames": []
     },
     {
       "class": "org.apache.cloudstack.affinity.AffinityGroupResponse",
@@ -2036,6 +2088,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "affinitygroup"
       ]
     },
     {
@@ -2057,6 +2112,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "affinityGroupType"
       ]
     },
     {
@@ -2093,7 +2151,8 @@
             "since": ""
           }
         }
-      ]
+      ],
+      "objectNames": []
     },
     {
       "class": "org.apache.cloudstack.api.BaseResponseWithAnnotations",
@@ -2114,7 +2173,8 @@
             "since": ""
           }
         }
-      ]
+      ],
+      "objectNames": []
     },
     {
       "class": "org.apache.cloudstack.api.BaseResponseWithAssociatedNetwork",
@@ -2150,7 +2210,8 @@
             "since": ""
           }
         }
-      ]
+      ],
+      "objectNames": []
     },
     {
       "class": "org.apache.cloudstack.api.BaseResponseWithTagInformation",
@@ -2171,7 +2232,8 @@
             "since": ""
           }
         }
-      ]
+      ],
+      "objectNames": []
     },
     {
       "class": "org.apache.cloudstack.api.response.ASNRangeResponse",
@@ -2252,6 +2314,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "asnumberrange"
       ]
     },
     {
@@ -2513,6 +2578,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "asnumber"
       ]
     },
     {
@@ -3644,6 +3712,9 @@
             "since": "4.20.1.0"
           }
         }
+      ],
+      "objectNames": [
+        "account"
       ]
     },
     {
@@ -4117,7 +4188,8 @@
             "since": "4.4"
           }
         }
-      ]
+      ],
+      "objectNames": []
     },
     {
       "class": "org.apache.cloudstack.api.response.AcquirePodIpCmdResponse",
@@ -4228,6 +4300,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "<commandresponse>"
       ]
     },
     {
@@ -4309,6 +4384,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "alert"
       ]
     },
     {
@@ -4360,6 +4438,9 @@
             "since": "4.22.0"
           }
         }
+      ],
+      "objectNames": [
+        "alerttype"
       ]
     },
     {
@@ -4516,6 +4597,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "annotation"
       ]
     },
     {
@@ -4657,6 +4741,9 @@
             "since": "4.23.0"
           }
         }
+      ],
+      "objectNames": [
+        "api"
       ]
     },
     {
@@ -4978,6 +5065,10 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "userapikey",
+        "userkeys"
       ]
     },
     {
@@ -5059,6 +5150,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "apilimit"
       ]
     },
     {
@@ -5170,7 +5264,8 @@
             "since": ""
           }
         }
-      ]
+      ],
+      "objectNames": []
     },
     {
       "class": "org.apache.cloudstack.api.response.ApiResponseResponse",
@@ -5236,7 +5331,8 @@
             "since": ""
           }
         }
-      ]
+      ],
+      "objectNames": []
     },
     {
       "class": "org.apache.cloudstack.api.response.ApplicationLoadBalancerInstanceResponse",
@@ -5302,6 +5398,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "loadbalancerinstance"
       ]
     },
     {
@@ -5565,6 +5664,9 @@
             "since": "4.4"
           }
         }
+      ],
+      "objectNames": [
+        "loadbalancer"
       ]
     },
     {
@@ -5616,6 +5718,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "loadbalancerrule"
       ]
     },
     {
@@ -5862,6 +5967,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "asyncjobs"
       ]
     },
     {
@@ -5943,12 +6051,14 @@
             "since": ""
           }
         }
-      ]
+      ],
+      "objectNames": []
     },
     {
       "class": "org.apache.cloudstack.api.response.AuthenticationCmdResponse",
       "extends": "org.apache.cloudstack.api.BaseResponse",
-      "fields": []
+      "fields": [],
+      "objectNames": []
     },
     {
       "class": "org.apache.cloudstack.api.response.AutoScalePolicyResponse",
@@ -6134,6 +6244,9 @@
             "since": "4.19.2.0"
           }
         }
+      ],
+      "objectNames": [
+        "autoscalepolicy"
       ]
     },
     {
@@ -6532,6 +6645,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "autoscalevmgroup"
       ]
     },
     {
@@ -6831,6 +6947,9 @@
             "since": "4.4"
           }
         }
+      ],
+      "objectNames": [
+        "autoscalevmprofile"
       ]
     },
     {
@@ -7032,6 +7151,9 @@
             "since": "4.23.0"
           }
         }
+      ],
+      "objectNames": [
+        "backupoffering"
       ]
     },
     {
@@ -7068,6 +7190,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "providers"
       ]
     },
     {
@@ -7239,6 +7364,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "backuprepository"
       ]
     },
     {
@@ -7695,6 +7823,9 @@
             "since": "4.23.0"
           }
         }
+      ],
+      "objectNames": [
+        "backup"
       ]
     },
     {
@@ -7746,7 +7877,8 @@
             "since": ""
           }
         }
-      ]
+      ],
+      "objectNames": []
     },
     {
       "class": "org.apache.cloudstack.api.response.BackupScheduleResponse",
@@ -7887,6 +8019,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "backupschedule"
       ]
     },
     {
@@ -8028,6 +8163,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "backupservicejob"
       ]
     },
     {
@@ -8079,6 +8217,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "keypermission"
       ]
     },
     {
@@ -8145,7 +8286,8 @@
             "since": ""
           }
         }
-      ]
+      ],
+      "objectNames": []
     },
     {
       "class": "org.apache.cloudstack.api.response.BgpPeerResponse",
@@ -8361,6 +8503,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "bgppeer"
       ]
     },
     {
@@ -8697,6 +8842,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "bucket"
       ]
     },
     {
@@ -8733,6 +8881,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "caprovider"
       ]
     },
     {
@@ -9251,6 +9402,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "capability"
       ]
     },
     {
@@ -9302,6 +9456,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "capability"
       ]
     },
     {
@@ -9503,6 +9660,9 @@
             "since": "4.20.0"
           }
         }
+      ],
+      "objectNames": [
+        "capacity"
       ]
     },
     {
@@ -9554,6 +9714,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "certificates"
       ]
     },
     {
@@ -9605,6 +9768,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "checkpoint"
       ]
     },
     {
@@ -9671,7 +9837,8 @@
             "since": ""
           }
         }
-      ]
+      ],
+      "objectNames": []
     },
     {
       "class": "org.apache.cloudstack.api.response.CloudIdentifierResponse",
@@ -9722,6 +9889,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "cloudidentifier"
       ]
     },
     {
@@ -9848,6 +10018,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "migrations"
       ]
     },
     {
@@ -9950,6 +10123,10 @@
           "name": "created",
           "param": null
         }
+      ],
+      "objectNames": [
+        "<commandresponse>",
+        "drsPlan"
       ]
     },
     {
@@ -10271,6 +10448,9 @@
             "since": "4.21.0"
           }
         }
+      ],
+      "objectNames": [
+        "cluster"
       ]
     },
     {
@@ -10472,6 +10652,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "condition"
       ]
     },
     {
@@ -10538,6 +10721,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "configurationgroup"
       ]
     },
     {
@@ -10769,6 +10955,9 @@
             "since": "4.18.0"
           }
         }
+      ],
+      "objectNames": [
+        "configuration"
       ]
     },
     {
@@ -10805,6 +10994,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "subgroup"
       ]
     },
     {
@@ -10886,6 +11078,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "websocket"
       ]
     },
     {
@@ -11147,6 +11342,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "consolesession"
       ]
     },
     {
@@ -11243,6 +11441,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "counter"
       ]
     },
     {
@@ -11255,7 +11456,8 @@
           "name": "id",
           "param": null
         }
-      ]
+      ],
+      "objectNames": []
     },
     {
       "class": "org.apache.cloudstack.api.response.CreateConsoleEndpointResponse",
@@ -11321,6 +11523,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "consoleendpoint"
       ]
     },
     {
@@ -11342,6 +11547,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "keypair"
       ]
     },
     {
@@ -11363,6 +11571,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "customcertificate"
       ]
     },
     {
@@ -11474,6 +11685,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "guestnetworkipv6prefix"
       ]
     },
     {
@@ -11630,6 +11844,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "zoneipv4subnet"
       ]
     },
     {
@@ -11726,6 +11943,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "dedicatedcluster"
       ]
     },
     {
@@ -11822,6 +12042,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "dedicatedhost"
       ]
     },
     {
@@ -11918,6 +12141,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "dedicatedpod"
       ]
     },
     {
@@ -12014,6 +12240,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "dedicatedzone"
       ]
     },
     {
@@ -12035,6 +12264,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "deploymentPlanner"
       ]
     },
     {
@@ -12056,6 +12288,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "detailoptions"
       ]
     },
     {
@@ -12122,6 +12357,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "directdownloadcertificatehoststatus"
       ]
     },
     {
@@ -12293,6 +12531,10 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "directdownloadcertificate",
+        "uploadtemplatedirectdownloadcertificate"
       ]
     },
     {
@@ -12869,6 +13111,9 @@
             "since": "4.20.0"
           }
         }
+      ],
+      "objectNames": [
+        "diskoffering"
       ]
     },
     {
@@ -12890,6 +13135,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "dnsprovider"
       ]
     },
     {
@@ -12956,6 +13204,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "dnsrecord"
       ]
     },
     {
@@ -13142,6 +13393,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "dnsserver"
       ]
     },
     {
@@ -13208,6 +13462,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "dnszonenetwork"
       ]
     },
     {
@@ -13409,6 +13666,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "dnszone"
       ]
     },
     {
@@ -14375,6 +14635,9 @@
             "since": "4.20.0"
           }
         }
+      ],
+      "objectNames": [
+        "domain"
       ]
     },
     {
@@ -15191,6 +15454,10 @@
             "since": "4.20.1"
           }
         }
+      ],
+      "objectNames": [
+        "internalloadbalancervm",
+        "router"
       ]
     },
     {
@@ -15467,6 +15734,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "event"
       ]
     },
     {
@@ -15488,6 +15758,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "eventtype"
       ]
     },
     {
@@ -15554,7 +15827,8 @@
             "since": ""
           }
         }
-      ]
+      ],
+      "objectNames": []
     },
     {
       "class": "org.apache.cloudstack.api.response.ExtensionCustomActionParameterResponse",
@@ -15635,7 +15909,8 @@
             "since": ""
           }
         }
-      ]
+      ],
+      "objectNames": []
     },
     {
       "class": "org.apache.cloudstack.api.response.ExtensionCustomActionResponse",
@@ -15851,6 +16126,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "extensioncustomaction"
       ]
     },
     {
@@ -15932,7 +16210,8 @@
             "since": ""
           }
         }
-      ]
+      ],
+      "objectNames": []
     },
     {
       "class": "org.apache.cloudstack.api.response.ExtensionResponse",
@@ -16139,6 +16418,9 @@
             "since": "4.22.1"
           }
         }
+      ],
+      "objectNames": [
+        "extension"
       ]
     },
     {
@@ -16310,7 +16592,8 @@
             "since": ""
           }
         }
-      ]
+      ],
+      "objectNames": []
     },
     {
       "class": "org.apache.cloudstack.api.response.ExternalLoadBalancerResponse",
@@ -16421,7 +16704,8 @@
             "since": ""
           }
         }
-      ]
+      ],
+      "objectNames": []
     },
     {
       "class": "org.apache.cloudstack.api.response.ExtractResponse",
@@ -16637,6 +16921,13 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "<commandresponse>",
+        "iso",
+        "snapshot",
+        "template",
+        "volume"
       ]
     },
     {
@@ -16885,6 +17176,9 @@
             "since": "4.17.0"
           }
         }
+      ],
+      "objectNames": [
+        "firewallrule"
       ]
     },
     {
@@ -17163,6 +17457,9 @@
             "since": "4.4"
           }
         }
+      ],
+      "objectNames": [
+        "portforwardingrule"
       ]
     },
     {
@@ -17244,6 +17541,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "getuploadparams"
       ]
     },
     {
@@ -17265,6 +17565,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "password"
       ]
     },
     {
@@ -17496,6 +17799,10 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "globalloadbalancer",
+        "globalloadbalancerrule"
       ]
     },
     {
@@ -17592,6 +17899,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "gpucard"
       ]
     },
     {
@@ -17838,6 +18148,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "gpudevice"
       ]
     },
     {
@@ -17874,7 +18187,8 @@
             "since": ""
           }
         }
-      ]
+      ],
+      "objectNames": []
     },
     {
       "class": "org.apache.cloudstack.api.response.GuestOSCategoryResponse",
@@ -17955,6 +18269,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "oscategory"
       ]
     },
     {
@@ -18066,6 +18383,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "ostype"
       ]
     },
     {
@@ -18177,6 +18497,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "guestosmapping"
       ]
     },
     {
@@ -18333,6 +18656,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "dedicatedguestvlanrange"
       ]
     },
     {
@@ -18579,6 +18905,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "guestvlan"
       ]
     },
     {
@@ -18780,6 +19109,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "guiThemes"
       ]
     },
     {
@@ -18816,6 +19148,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "haprovider"
       ]
     },
     {
@@ -19092,6 +19427,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "hsmprofile"
       ]
     },
     {
@@ -19143,6 +19481,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "host"
       ]
     },
     {
@@ -19224,6 +19565,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "hostha"
       ]
     },
     {
@@ -20400,6 +20744,9 @@
             "since": "4.21.0"
           }
         }
+      ],
+      "objectNames": [
+        "host"
       ]
     },
     {
@@ -20466,6 +20813,9 @@
             "since": "4.20.0"
           }
         }
+      ],
+      "objectNames": [
+        "hosttag"
       ]
     },
     {
@@ -20607,6 +20957,10 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "hypervisorCapabilities",
+        "hypervisorcapabilities"
       ]
     },
     {
@@ -20673,6 +21027,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "hypervisorguestosnames"
       ]
     },
     {
@@ -20709,6 +21066,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "guestoslist"
       ]
     },
     {
@@ -20730,6 +21090,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "hypervisor"
       ]
     },
     {
@@ -21293,6 +21656,10 @@
             "since": "4.21.0"
           }
         }
+      ],
+      "objectNames": [
+        "ipaddress",
+        "publicipaddress"
       ]
     },
     {
@@ -21344,6 +21711,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "idp"
       ]
     },
     {
@@ -21380,7 +21750,8 @@
             "since": ""
           }
         }
-      ]
+      ],
+      "objectNames": []
     },
     {
       "class": "org.apache.cloudstack.api.response.ImageStoreResponse",
@@ -21551,6 +21922,10 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "imagestore",
+        "secondarystorage"
       ]
     },
     {
@@ -21692,6 +22067,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "imagetransfer"
       ]
     },
     {
@@ -21983,6 +22361,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "importvmtask"
       ]
     },
     {
@@ -22034,7 +22415,8 @@
             "since": ""
           }
         }
-      ]
+      ],
+      "objectNames": []
     },
     {
       "class": "org.apache.cloudstack.api.response.InstanceBootGroupMemberResponse",
@@ -22220,6 +22602,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "instancebootgroupmember"
       ]
     },
     {
@@ -22436,6 +22821,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "instancebootgroupreadinessrule"
       ]
     },
     {
@@ -22667,6 +23055,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "instancebootgroup"
       ]
     },
     {
@@ -22808,6 +23199,9 @@
             "since": "4.19.2.0"
           }
         }
+      ],
+      "objectNames": [
+        "instancegroup"
       ]
     },
     {
@@ -22859,6 +23253,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "internalloadbalancerelement"
       ]
     },
     {
@@ -23015,6 +23412,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "ipforwardingrule"
       ]
     },
     {
@@ -23156,6 +23556,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "quarantinedips"
       ]
     },
     {
@@ -23252,7 +23655,8 @@
             "since": ""
           }
         }
-      ]
+      ],
+      "objectNames": []
     },
     {
       "class": "org.apache.cloudstack.api.response.Ipv4RouteResponse",
@@ -23288,7 +23692,8 @@
             "since": ""
           }
         }
-      ]
+      ],
+      "objectNames": []
     },
     {
       "class": "org.apache.cloudstack.api.response.Ipv4SubnetForGuestNetworkResponse",
@@ -23504,6 +23909,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "ipv4subnetforguestnetwork"
       ]
     },
     {
@@ -23540,7 +23948,8 @@
             "since": ""
           }
         }
-      ]
+      ],
+      "objectNames": []
     },
     {
       "class": "org.apache.cloudstack.api.response.IsAccountAllowedToCreateOfferingsWithTagsResponse",
@@ -23561,6 +23970,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "isallowed"
       ]
     },
     {
@@ -23732,7 +24144,8 @@
             "since": ""
           }
         }
-      ]
+      ],
+      "objectNames": []
     },
     {
       "class": "org.apache.cloudstack.api.response.IsolationMethodResponse",
@@ -23753,6 +24166,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "isolationmethod"
       ]
     },
     {
@@ -24061,6 +24477,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "kmskey"
       ]
     },
     {
@@ -24112,6 +24531,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "clusterconfig"
       ]
     },
     {
@@ -24913,6 +25335,9 @@
             "since": "4.23.0"
           }
         }
+      ],
+      "objectNames": [
+        "kubernetescluster"
       ]
     },
     {
@@ -25174,6 +25599,9 @@
             "since": "4.18.2"
           }
         }
+      ],
+      "objectNames": [
+        "kubernetessupportedversion"
       ]
     },
     {
@@ -25225,7 +25653,8 @@
             "since": ""
           }
         }
-      ]
+      ],
+      "objectNames": []
     },
     {
       "class": "org.apache.cloudstack.api.response.LBHealthCheckPolicyResponse",
@@ -25368,6 +25797,9 @@
             "since": "4.4"
           }
         }
+      ],
+      "objectNames": [
+        "healthcheckpolicy"
       ]
     },
     {
@@ -25464,6 +25896,10 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "healthcheckpolicies",
+        "healthcheckpolicy"
       ]
     },
     {
@@ -25577,6 +26013,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "stickinesspolicy"
       ]
     },
     {
@@ -25718,6 +26157,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "stickinesspolicies"
       ]
     },
     {
@@ -25829,12 +26271,18 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "ldapconfig"
       ]
     },
     {
       "class": "org.apache.cloudstack.api.response.LDAPRemoveResponse",
       "extends": "org.apache.cloudstack.api.BaseResponse",
-      "fields": []
+      "fields": [],
+      "objectNames": [
+        "ldapremove"
+      ]
     },
     {
       "class": "org.apache.cloudstack.api.response.LdapConfigurationResponse",
@@ -25900,6 +26348,11 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "LdapAddConfiguration",
+        "LdapConfiguration",
+        "LdapDeleteConfiguration"
       ]
     },
     {
@@ -26011,6 +26464,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "LdapUser"
       ]
     },
     {
@@ -26107,6 +26563,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "<commandresponse>"
       ]
     },
     {
@@ -26203,12 +26662,33 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "LinkDomainToLdap"
       ]
     },
     {
       "class": "org.apache.cloudstack.api.response.ListResponse",
       "extends": "org.apache.cloudstack.api.BaseResponse",
-      "fields": []
+      "fields": [],
+      "objectNames": [
+        "<commandresponse>",
+        "annotations",
+        "apivolumesnapshotdetails",
+        "baremetaldhcps",
+        "baremetalpxeservers",
+        "baremetalrcts",
+        "dnsserver",
+        "imagetransfer",
+        "simulatorhastatetransition",
+        "ucsblade",
+        "ucsmanager",
+        "ucsprofiles",
+        "userkeys",
+        "virtualmachine",
+        "vmschedule",
+        "vmwarecbtmigration"
+      ]
     },
     {
       "class": "org.apache.cloudstack.api.response.LoadBalancerResponse",
@@ -26591,6 +27071,10 @@
             "since": "4.4"
           }
         }
+      ],
+      "objectNames": [
+        "loadbalancer",
+        "loadbalancerrule"
       ]
     },
     {
@@ -26627,6 +27111,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "lbrulevmidip"
       ]
     },
     {
@@ -26903,7 +27390,8 @@
             "since": "4.23.0"
           }
         }
-      ]
+      ],
+      "objectNames": []
     },
     {
       "class": "org.apache.cloudstack.api.response.LogoutCmdResponse",
@@ -26924,7 +27412,8 @@
             "since": ""
           }
         }
-      ]
+      ],
+      "objectNames": []
     },
     {
       "class": "org.apache.cloudstack.api.response.ManagementServerMaintenanceResponse",
@@ -27050,6 +27539,14 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "cancelmaintenance",
+        "cancelshutdown",
+        "prepareformaintenance",
+        "prepareforshutdown",
+        "readyforshutdown",
+        "triggershutdown"
       ]
     },
     {
@@ -27326,6 +27823,9 @@
             "since": "4.21.0.0"
           }
         }
+      ],
+      "objectNames": [
+        "managementserver"
       ]
     },
     {
@@ -27377,6 +27877,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "imagestore"
       ]
     },
     {
@@ -27503,6 +28006,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "netrisProvider"
       ]
     },
     {
@@ -27751,6 +28257,9 @@
             "since": "4.12"
           }
         }
+      ],
+      "objectNames": [
+        "networkacl"
       ]
     },
     {
@@ -27849,6 +28358,9 @@
             "since": "4.4"
           }
         }
+      ],
+      "objectNames": [
+        "networkacllist"
       ]
     },
     {
@@ -27870,6 +28382,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "networkdevice"
       ]
     },
     {
@@ -28401,6 +28916,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "networkoffering"
       ]
     },
     {
@@ -28512,6 +29030,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "networkpermission"
       ]
     },
     {
@@ -28578,6 +29099,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "networkprotocol"
       ]
     },
     {
@@ -29741,6 +30265,9 @@
             "since": "4.23.0"
           }
         }
+      ],
+      "objectNames": [
+        "network"
       ]
     },
     {
@@ -29822,7 +30349,8 @@
             "since": ""
           }
         }
-      ]
+      ],
+      "objectNames": []
     },
     {
       "class": "org.apache.cloudstack.api.response.NicNetworkMapResponse",
@@ -29963,7 +30491,8 @@
             "since": ""
           }
         }
-      ]
+      ],
+      "objectNames": []
     },
     {
       "class": "org.apache.cloudstack.api.response.NicResponse",
@@ -30494,6 +31023,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "nic"
       ]
     },
     {
@@ -30605,6 +31137,10 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "nic",
+        "nicsecondaryip"
       ]
     },
     {
@@ -30746,6 +31282,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "nsxController"
       ]
     },
     {
@@ -30857,6 +31396,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "objectstore"
       ]
     },
     {
@@ -31028,6 +31570,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "outofbandmanagement"
       ]
     },
     {
@@ -31169,6 +31714,9 @@
             "since": "4.19.2.0"
           }
         }
+      ],
+      "objectNames": [
+        "ovselement"
       ]
     },
     {
@@ -31310,6 +31858,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "peermanagementserver"
       ]
     },
     {
@@ -31481,6 +32032,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "physicalnetwork"
       ]
     },
     {
@@ -31712,6 +32266,9 @@
             "since": "4.21.0"
           }
         }
+      ],
+      "objectNames": [
+        "pod"
       ]
     },
     {
@@ -31838,6 +32395,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "portableiprange"
       ]
     },
     {
@@ -31994,6 +32554,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "portableip"
       ]
     },
     {
@@ -32300,6 +32863,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "privategateway"
       ]
     },
     {
@@ -32501,6 +33067,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "projectaccount"
       ]
     },
     {
@@ -32657,6 +33226,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "projectinvitation"
       ]
     },
     {
@@ -33593,6 +34165,9 @@
             "since": "4.20.0"
           }
         }
+      ],
+      "objectNames": [
+        "project"
       ]
     },
     {
@@ -33659,6 +34234,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "projectrolepermission"
       ]
     },
     {
@@ -33680,6 +34258,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "projectrole"
       ]
     },
     {
@@ -33791,6 +34372,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "networkserviceprovider"
       ]
     },
     {
@@ -33812,6 +34396,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "<commandresponse>"
       ]
     },
     {
@@ -33878,6 +34465,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "balance"
       ]
     },
     {
@@ -33944,6 +34534,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "quotaconfigureemail"
       ]
     },
     {
@@ -34025,6 +34618,10 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "credit",
+        "quotacredits"
       ]
     },
     {
@@ -34106,6 +34703,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "quotaemailtemplate"
       ]
     },
     {
@@ -34127,6 +34727,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "isenabled"
       ]
     },
     {
@@ -34163,6 +34766,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "variables"
       ]
     },
     {
@@ -34259,6 +34865,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "quotaresourcestatementitem"
       ]
     },
     {
@@ -34325,6 +34934,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "quotaresourcestatement"
       ]
     },
     {
@@ -34376,7 +34988,8 @@
             "since": ""
           }
         }
-      ]
+      ],
+      "objectNames": []
     },
     {
       "class": "org.apache.cloudstack.api.response.QuotaStatementItemResourceResponse",
@@ -34457,7 +35070,8 @@
             "since": ""
           }
         }
-      ]
+      ],
+      "objectNames": []
     },
     {
       "class": "org.apache.cloudstack.api.response.QuotaStatementItemResponse",
@@ -34553,7 +35167,8 @@
             "since": ""
           }
         }
-      ]
+      ],
+      "objectNames": []
     },
     {
       "class": "org.apache.cloudstack.api.response.QuotaStatementResponse",
@@ -34679,6 +35294,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "statement"
       ]
     },
     {
@@ -34925,6 +35543,9 @@
             "since": "4.23.0"
           }
         }
+      ],
+      "objectNames": [
+        "summary"
       ]
     },
     {
@@ -35156,6 +35777,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "quotatariff"
       ]
     },
     {
@@ -35192,6 +35816,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "usagetype"
       ]
     },
     {
@@ -35213,6 +35840,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "quotacredits"
       ]
     },
     {
@@ -35279,6 +35909,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "validactivationrule"
       ]
     },
     {
@@ -35360,6 +35993,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "region"
       ]
     },
     {
@@ -35411,6 +36047,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "userkeys"
       ]
     },
     {
@@ -35614,6 +36253,9 @@
             "since": "4.4"
           }
         }
+      ],
+      "objectNames": [
+        "remoteaccessvpn"
       ]
     },
     {
@@ -35635,6 +36277,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "<commandresponse>"
       ]
     },
     {
@@ -35791,6 +36436,9 @@
             "since": "4.20.0"
           }
         }
+      ],
+      "objectNames": [
+        "resourcecount"
       ]
     },
     {
@@ -35872,6 +36520,9 @@
             "since": "4.3"
           }
         }
+      ],
+      "objectNames": [
+        "resourcedetail"
       ]
     },
     {
@@ -35923,6 +36574,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "icon"
       ]
     },
     {
@@ -36079,6 +36733,9 @@
             "since": "4.20.0"
           }
         }
+      ],
+      "objectNames": [
+        "resourcelimit"
       ]
     },
     {
@@ -36265,6 +36922,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "resourceschedule"
       ]
     },
     {
@@ -36436,6 +37096,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "tag"
       ]
     },
     {
@@ -36487,6 +37150,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "rolepermission"
       ]
     },
     {
@@ -36538,6 +37204,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "role"
       ]
     },
     {
@@ -36589,7 +37258,8 @@
             "since": ""
           }
         }
-      ]
+      ],
+      "objectNames": []
     },
     {
       "class": "org.apache.cloudstack.api.response.RollingMaintenanceHostUpdatedResponse",
@@ -36670,7 +37340,8 @@
             "since": ""
           }
         }
-      ]
+      ],
+      "objectNames": []
     },
     {
       "class": "org.apache.cloudstack.api.response.RollingMaintenanceResponse",
@@ -36736,6 +37407,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "rollingmaintenance"
       ]
     },
     {
@@ -36832,6 +37506,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "routerhealthchecks"
       ]
     },
     {
@@ -36868,6 +37545,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "routerhealthchecks"
       ]
     },
     {
@@ -36919,6 +37599,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "diagnostics"
       ]
     },
     {
@@ -36940,7 +37623,8 @@
             "since": ""
           }
         }
-      ]
+      ],
+      "objectNames": []
     },
     {
       "class": "org.apache.cloudstack.api.response.SSHKeyPairResponse",
@@ -37066,6 +37750,10 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "keypair",
+        "sshkeypair"
       ]
     },
     {
@@ -37117,6 +37805,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "samlauthorization"
       ]
     },
     {
@@ -37228,6 +37919,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "samluseraccount"
       ]
     },
     {
@@ -37354,6 +38048,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "heuristics"
       ]
     },
     {
@@ -37570,6 +38267,9 @@
             "since": "4.6.0"
           }
         }
+      ],
+      "objectNames": [
+        "securitygroup"
       ]
     },
     {
@@ -37726,6 +38426,10 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "egressrule",
+        "ingressrule"
       ]
     },
     {
@@ -38707,6 +39411,9 @@
             "since": "4.21.0"
           }
         }
+      ],
+      "objectNames": [
+        "serviceoffering"
       ]
     },
     {
@@ -38758,6 +39465,10 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "networkservice",
+        "service"
       ]
     },
     {
@@ -38779,6 +39490,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "sharedfilesystemprovider"
       ]
     },
     {
@@ -39385,6 +40099,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "sharedfs"
       ]
     },
     {
@@ -39736,6 +40453,9 @@
             "since": "4.23.0"
           }
         }
+      ],
+      "objectNames": [
+        "vpncustomergateway"
       ]
     },
     {
@@ -40134,6 +40854,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "vpnconnection"
       ]
     },
     {
@@ -40322,6 +41045,9 @@
             "since": "4.4"
           }
         }
+      ],
+      "objectNames": [
+        "vpngateway"
       ]
     },
     {
@@ -40480,6 +41206,9 @@
             "since": "4.21.0"
           }
         }
+      ],
+      "objectNames": [
+        "snapshotpolicy"
       ]
     },
     {
@@ -40981,6 +41710,9 @@
             "since": "4.22.1"
           }
         }
+      ],
+      "objectNames": [
+        "snapshot"
       ]
     },
     {
@@ -41047,6 +41779,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "snapshot"
       ]
     },
     {
@@ -41218,6 +41953,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "sslcert"
       ]
     },
     {
@@ -41284,6 +42022,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "ssphost"
       ]
     },
     {
@@ -41500,6 +42241,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "staticroute"
       ]
     },
     {
@@ -41716,7 +42460,8 @@
             "since": ""
           }
         }
-      ]
+      ],
+      "objectNames": []
     },
     {
       "class": "org.apache.cloudstack.api.response.StorageAccessGroupResponse",
@@ -41827,6 +42572,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "storageaccessgroup"
       ]
     },
     {
@@ -41968,6 +42716,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "storagenetworkiprange"
       ]
     },
     {
@@ -42469,6 +43220,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "storagepool"
       ]
     },
     {
@@ -42505,6 +43259,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "dataStoreProvider"
       ]
     },
     {
@@ -42556,6 +43313,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "storagetag"
       ]
     },
     {
@@ -42592,6 +43352,14 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "<commandresponse>",
+        "ha",
+        "imagetransfer",
+        "simulatorhaprovider",
+        "success",
+        "vmschedule"
       ]
     },
     {
@@ -42688,6 +43456,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "systemvminstance"
       ]
     },
     {
@@ -43279,6 +44050,9 @@
             "since": "4.20.1"
           }
         }
+      ],
+      "objectNames": [
+        "systemvm"
       ]
     },
     {
@@ -43375,7 +44149,8 @@
             "since": ""
           }
         }
-      ]
+      ],
+      "objectNames": []
     },
     {
       "class": "org.apache.cloudstack.api.response.TemplateOVFPropertyResponse",
@@ -43531,7 +44306,8 @@
             "since": ""
           }
         }
-      ]
+      ],
+      "objectNames": []
     },
     {
       "class": "org.apache.cloudstack.api.response.TemplatePermissionsResponse",
@@ -43612,6 +44388,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "templatepermission"
       ]
     },
     {
@@ -44443,6 +45222,10 @@
             "since": "4.21.0"
           }
         }
+      ],
+      "objectNames": [
+        "iso",
+        "template"
       ]
     },
     {
@@ -44524,6 +45307,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "trafficmonitor"
       ]
     },
     {
@@ -44560,6 +45346,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "traffictypeimplementorresponse"
       ]
     },
     {
@@ -44716,6 +45505,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "traffictype"
       ]
     },
     {
@@ -44797,6 +45589,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "ucsblade"
       ]
     },
     {
@@ -44863,6 +45658,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "ucsmanager"
       ]
     },
     {
@@ -44884,6 +45682,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "ucsprofile"
       ]
     },
     {
@@ -44935,6 +45736,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "<commandresponse>"
       ]
     },
     {
@@ -45106,7 +45910,8 @@
             "since": ""
           }
         }
-      ]
+      ],
+      "objectNames": []
     },
     {
       "class": "org.apache.cloudstack.api.response.UnmanagedInstanceResponse",
@@ -45382,12 +46187,18 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "unmanagedinstance"
       ]
     },
     {
       "class": "org.apache.cloudstack.api.response.UpgradeRouterTemplateResponse",
       "extends": "org.apache.cloudstack.api.BaseResponse",
-      "fields": []
+      "fields": [],
+      "objectNames": [
+        "asyncjobs"
+      ]
     },
     {
       "class": "org.apache.cloudstack.api.response.UsageRecordResponse",
@@ -45903,6 +46714,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "usagerecord"
       ]
     },
     {
@@ -45954,6 +46768,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "usagetype"
       ]
     },
     {
@@ -46125,6 +46942,10 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "cniconfig",
+        "userdata"
       ]
     },
     {
@@ -46506,6 +47327,10 @@
             "since": "4.20.1.0"
           }
         }
+      ],
+      "objectNames": [
+        "oauthemail",
+        "user"
       ]
     },
     {
@@ -46572,6 +47397,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "setup2fa"
       ]
     },
     {
@@ -46608,6 +47436,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "providers"
       ]
     },
     {
@@ -48206,6 +49037,9 @@
             "since": "4.21.0"
           }
         }
+      ],
+      "objectNames": [
+        "virtualmachine"
       ]
     },
     {
@@ -48362,6 +49196,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "vmschedule"
       ]
     },
     {
@@ -48683,6 +49520,10 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "vmSnapshot",
+        "vmsnapshot"
       ]
     },
     {
@@ -48719,6 +49560,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "virtualmachineuserdata"
       ]
     },
     {
@@ -48845,6 +49689,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "vgpuprofile"
       ]
     },
     {
@@ -48971,7 +49818,8 @@
             "since": ""
           }
         }
-      ]
+      ],
+      "objectNames": []
     },
     {
       "class": "org.apache.cloudstack.api.response.VirtualMachineResponse",
@@ -49082,6 +49930,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "virtualmachine"
       ]
     },
     {
@@ -49223,6 +50074,9 @@
             "since": "4.19.2.0"
           }
         }
+      ],
+      "objectNames": [
+        "virtualrouterelement"
       ]
     },
     {
@@ -49619,6 +50473,10 @@
             "since": "4.21.0"
           }
         }
+      ],
+      "objectNames": [
+        "vlan",
+        "vlaniprange"
       ]
     },
     {
@@ -49775,6 +50633,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "vmwarecbtmigrationcycle"
       ]
     },
     {
@@ -49946,6 +50807,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "vmwarecbtmigrationdisk"
       ]
     },
     {
@@ -50117,6 +50981,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "disk"
       ]
     },
     {
@@ -50198,6 +51065,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "finding"
       ]
     },
     {
@@ -50684,6 +51554,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "vmwarecbtmigrationpreflight"
       ]
     },
     {
@@ -51170,6 +52043,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "vmwarecbtmigration"
       ]
     },
     {
@@ -51236,6 +52112,10 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "VMwareDC",
+        "vmwaredc"
       ]
     },
     {
@@ -51347,7 +52227,8 @@
             "since": ""
           }
         }
-      ]
+      ],
+      "objectNames": []
     },
     {
       "class": "org.apache.cloudstack.api.response.VnfTemplateResponse",
@@ -51383,7 +52264,8 @@
             "since": ""
           }
         }
-      ]
+      ],
+      "objectNames": []
     },
     {
       "class": "org.apache.cloudstack.api.response.VolumeForImportResponse",
@@ -51569,6 +52451,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "volumeforimport"
       ]
     },
     {
@@ -52672,6 +53557,9 @@
             "since": "4.23.0"
           }
         }
+      ],
+      "objectNames": [
+        "volume"
       ]
     },
     {
@@ -52978,6 +53866,9 @@
             "since": "4.23.0"
           }
         }
+      ],
+      "objectNames": [
+        "vpcoffering"
       ]
     },
     {
@@ -53571,6 +54462,9 @@
             "since": "4.23.0"
           }
         }
+      ],
+      "objectNames": [
+        "vpc"
       ]
     },
     {
@@ -53712,6 +54606,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "vpnuser"
       ]
     },
     {
@@ -53793,6 +54690,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "StoragePolicy"
       ]
     },
     {
@@ -54339,6 +55239,9 @@
             "since": "4.21.0"
           }
         }
+      ],
+      "objectNames": [
+        "zone"
       ]
     },
     {
@@ -54360,6 +55263,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "diagnostics"
       ]
     },
     {
@@ -54381,6 +55287,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "apiupdatesiocinfo"
       ]
     },
     {
@@ -54402,6 +55311,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "apipathforvolume"
       ]
     },
     {
@@ -54423,6 +55335,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "apisolidfireaccountid"
       ]
     },
     {
@@ -54444,6 +55359,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "apisolidfirevolumeaccessgroupids"
       ]
     },
     {
@@ -54465,6 +55383,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "apisolidfirevolumesize"
       ]
     },
     {
@@ -54516,7 +55437,8 @@
             "since": ""
           }
         }
-      ]
+      ],
+      "objectNames": []
     },
     {
       "class": "org.apache.cloudstack.api.response.solidfire.ApiVolumeiScsiNameResponse",
@@ -54537,6 +55459,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "apivolumeiscsiname"
       ]
     },
     {
@@ -54573,6 +55498,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "<commandresponse>"
       ]
     },
     {
@@ -54594,6 +55522,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "<commandresponse>"
       ]
     },
     {
@@ -54645,7 +55576,8 @@
             "since": ""
           }
         }
-      ]
+      ],
+      "objectNames": []
     },
     {
       "class": "org.apache.cloudstack.extension.CustomActionResultResponse",
@@ -54711,6 +55643,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "customactionresult"
       ]
     },
     {
@@ -54912,6 +55847,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "webhookdelivery"
       ]
     },
     {
@@ -55038,6 +55976,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "webhookfilter"
       ]
     },
     {
@@ -55269,6 +56210,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "webhook"
       ]
     },
     {
@@ -55410,6 +56354,9 @@
             "since": "4.19.2.0"
           }
         }
+      ],
+      "objectNames": [
+        "serviceinstance"
       ]
     },
     {
@@ -55491,6 +56438,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "opendaylightcontroller"
       ]
     },
     {
@@ -55542,6 +56492,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "data"
       ]
     },
     {
@@ -55638,6 +56591,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "addressgroup"
       ]
     },
     {
@@ -55734,6 +56690,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "applicationpolicyset"
       ]
     },
     {
@@ -55815,6 +56774,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "firewallpolicy"
       ]
     },
     {
@@ -56031,6 +56993,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "firewallrule"
       ]
     },
     {
@@ -56217,6 +57182,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "healthmonitor"
       ]
     },
     {
@@ -56298,6 +57266,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "logicalrouter"
       ]
     },
     {
@@ -56364,6 +57335,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "network"
       ]
     },
     {
@@ -56430,6 +57404,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "nic"
       ]
     },
     {
@@ -56511,6 +57488,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "policy"
       ]
     },
     {
@@ -56667,6 +57647,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "tungstenProvider"
       ]
     },
     {
@@ -56928,6 +57911,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "rule"
       ]
     },
     {
@@ -57039,6 +58025,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "servicegroup"
       ]
     },
     {
@@ -57165,6 +58154,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "tag"
       ]
     },
     {
@@ -57231,6 +58223,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "tagtype"
       ]
     },
     {
@@ -57297,6 +58292,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "vm"
       ]
     },
     {
@@ -57498,6 +58496,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "oauthprovider"
       ]
     },
     {
@@ -57789,7 +58790,8 @@
             "since": ""
           }
         }
-      ]
+      ],
+      "objectNames": []
     },
     {
       "class": "org.apache.cloudstack.response.DbMetricsResponse",
@@ -57945,6 +58947,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "dbMetrics"
       ]
     },
     {
@@ -58236,7 +59241,8 @@
             "since": ""
           }
         }
-      ]
+      ],
+      "objectNames": []
     },
     {
       "class": "org.apache.cloudstack.response.InfrastructureResponse",
@@ -58452,6 +59458,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "infrastructure"
       ]
     },
     {
@@ -58803,7 +59812,8 @@
             "since": ""
           }
         }
-      ]
+      ],
+      "objectNames": []
     },
     {
       "class": "org.apache.cloudstack.response.StoragePoolMetricsResponse",
@@ -58929,7 +59939,8 @@
             "since": ""
           }
         }
-      ]
+      ],
+      "objectNames": []
     },
     {
       "class": "org.apache.cloudstack.response.UsageServerMetricsResponse",
@@ -59010,6 +60021,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "usageMetrics"
       ]
     },
     {
@@ -59121,7 +60135,8 @@
             "since": ""
           }
         }
-      ]
+      ],
+      "objectNames": []
     },
     {
       "class": "org.apache.cloudstack.response.VmMetricsStatsResponse",
@@ -59187,6 +60202,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "virtualmachine"
       ]
     },
     {
@@ -59223,7 +60241,8 @@
             "since": ""
           }
         }
-      ]
+      ],
+      "objectNames": []
     },
     {
       "class": "org.apache.cloudstack.response.VolumeMetricsStatsResponse",
@@ -59274,6 +60293,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "volume"
       ]
     },
     {
@@ -59550,7 +60572,8 @@
             "since": ""
           }
         }
-      ]
+      ],
+      "objectNames": []
     },
     {
       "class": "org.apache.cloudstack.storage.browser.DataStoreObjectResponse",
@@ -59721,6 +60744,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "datastoreobject"
       ]
     },
     {
@@ -59772,6 +60798,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "elastistorInterface"
       ]
     },
     {
@@ -59883,6 +60912,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "elastistorpool"
       ]
     },
     {
@@ -59979,6 +61011,9 @@
             "since": ""
           }
         }
+      ],
+      "objectNames": [
+        "elastistorvolume"
       ]
     }
   ]

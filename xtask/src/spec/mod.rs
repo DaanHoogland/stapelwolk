@@ -23,6 +23,7 @@ mod db;
 mod git;
 mod index;
 mod java;
+mod objnames;
 
 use std::fs;
 use std::path::{Path, PathBuf};
@@ -75,8 +76,12 @@ fn source(repo: &Path, rev: &str, out: &Path) -> Result<(), String> {
     let ix = index::Index::new(parsed);
     eprintln!("{version} ({rev}): parsed {} Java files", sources.len());
 
-    let commands = api::commands(&ix);
-    let responses = api::responses(&ix);
+    let names = objnames::collect(&ix, &sources);
+    for u in &names.unresolved {
+        eprintln!("  object name not resolved: {u}");
+    }
+    let commands = api::commands(&ix, &names);
+    let responses = api::responses(&ix, &names);
     let helper_path = format!("/{}.java", agent::GSON_HELPER.replace('.', "/"));
     let helper = sources
         .iter()
