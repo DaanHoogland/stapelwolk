@@ -1,10 +1,10 @@
 
-CREATE DATABASE /*!32312 IF NOT EXISTS*/ `cloud` /*!40100 DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci */ /*!80016 DEFAULT ENCRYPTION='N' */;
+CREATE DATABASE /*!32312 IF NOT EXISTS*/ `cloud` /*!40100 DEFAULT CHARACTER SET utf8mb4 */ /*!80016 DEFAULT ENCRYPTION='N' */;
 
 USE `cloud`;
 CREATE TABLE `account` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT,
-  `account_name` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL COMMENT 'an account name set by the creator of the account, defaults to username for single accounts',
+  `account_name` varchar(100) CHARACTER SET utf8mb4 DEFAULT NULL COMMENT 'an account name set by the creator of the account, defaults to username for single accounts',
   `uuid` varchar(40) DEFAULT NULL,
   `type` int unsigned NOT NULL,
   `role_id` bigint unsigned DEFAULT NULL COMMENT 'role id for this account',
@@ -139,10 +139,10 @@ CREATE TABLE `account_vnet_map` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
 CREATE TABLE `affinity_group` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT,
-  `name` varchar(191) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL,
+  `name` varchar(191) CHARACTER SET utf8mb4 NOT NULL,
   `type` varchar(255) NOT NULL,
   `uuid` varchar(40) DEFAULT NULL,
-  `description` varchar(4096) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL,
+  `description` varchar(4096) CHARACTER SET utf8mb4 DEFAULT NULL,
   `domain_id` bigint unsigned NOT NULL,
   `account_id` bigint unsigned NOT NULL,
   `acl_type` varchar(15) NOT NULL COMMENT 'ACL access type. can be Account/Domain',
@@ -222,7 +222,7 @@ CREATE TABLE `alert` (
 CREATE TABLE `annotations` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT,
   `uuid` varchar(40) DEFAULT NULL,
-  `annotation` text CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci,
+  `annotation` text CHARACTER SET utf8mb4,
   `entity_uuid` varchar(40) DEFAULT NULL,
   `entity_type` varchar(32) DEFAULT NULL,
   `user_uuid` varchar(40) DEFAULT NULL,
@@ -256,7 +256,7 @@ CREATE TABLE `api_keypair` (
   CONSTRAINT `fk_api_keypair__account_id` FOREIGN KEY (`account_id`) REFERENCES `account` (`id`),
   CONSTRAINT `fk_api_keypair__domain_id` FOREIGN KEY (`domain_id`) REFERENCES `domain` (`id`),
   CONSTRAINT `fk_api_keypair__user_id` FOREIGN KEY (`user_id`) REFERENCES `user` (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 CREATE TABLE `api_keypair_permissions` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT,
   `uuid` varchar(40) DEFAULT NULL,
@@ -269,7 +269,7 @@ CREATE TABLE `api_keypair_permissions` (
   UNIQUE KEY `uuid` (`uuid`),
   KEY `fk_keypair_permissions__api_keypair_id` (`api_keypair_id`),
   CONSTRAINT `fk_keypair_permissions__api_keypair_id` FOREIGN KEY (`api_keypair_id`) REFERENCES `api_keypair` (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 CREATE TABLE `as_number` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT,
   `uuid` varchar(40) DEFAULT NULL,
@@ -315,12 +315,12 @@ CREATE TABLE `async_job` (
   `instance_type` varchar(64) DEFAULT NULL COMMENT 'instance_type and instance_id work together to allow attaching an instance object to a job',
   `instance_id` bigint unsigned DEFAULT NULL,
   `job_cmd` varchar(255) DEFAULT NULL,
-  `job_cmd_info` text CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci COMMENT 'command parameter info',
+  `job_cmd_info` text CHARACTER SET utf8mb4 COMMENT 'command parameter info',
   `job_cmd_ver` int DEFAULT NULL COMMENT 'command version',
   `job_status` int DEFAULT NULL COMMENT 'general job execution status',
   `job_process_status` int DEFAULT NULL COMMENT 'job specific process status for asynchronize progress update',
   `job_result_code` int DEFAULT NULL COMMENT 'job result code, specify error code corresponding to result message',
-  `job_result` text CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci COMMENT 'job result info',
+  `job_result` text CHARACTER SET utf8mb4 COMMENT 'job result info',
   `job_init_msid` bigint DEFAULT NULL COMMENT 'the initiating msid',
   `job_complete_msid` bigint DEFAULT NULL COMMENT 'completing msid',
   `created` datetime DEFAULT NULL COMMENT 'date created',
@@ -471,7 +471,7 @@ CREATE TABLE `autoscale_vmgroup_statistics` (
   KEY `i_autoscale_vmgroup_statistics__policy_id` (`policy_id`),
   KEY `i_autoscale_vmgroup_statistics__counter_id` (`counter_id`),
   CONSTRAINT `fk_autoscale_vmgroup_statistics__vmgroup_id` FOREIGN KEY (`vmgroup_id`) REFERENCES `autoscale_vmgroups` (`id`) ON DELETE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 CREATE TABLE `autoscale_vmgroup_vm_map` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT,
   `vmgroup_id` bigint unsigned NOT NULL,
@@ -489,7 +489,7 @@ CREATE TABLE `autoscale_vmgroups` (
   `domain_id` bigint unsigned NOT NULL,
   `account_id` bigint unsigned NOT NULL,
   `load_balancer_id` bigint unsigned NOT NULL,
-  `name` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL COMMENT 'name of the autoscale vm group',
+  `name` varchar(255) CHARACTER SET utf8mb4 DEFAULT NULL COMMENT 'name of the autoscale vm group',
   `min_members` int unsigned DEFAULT '1',
   `max_members` int unsigned NOT NULL,
   `member_port` int unsigned NOT NULL,
@@ -567,8 +567,8 @@ CREATE TABLE `backup_details` (
 CREATE TABLE `backup_offering` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT,
   `uuid` varchar(40) NOT NULL,
-  `name` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT 'backup offering name',
-  `description` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT 'backup offering description',
+  `name` varchar(255) CHARACTER SET utf8mb4 NOT NULL COMMENT 'backup offering name',
+  `description` varchar(255) CHARACTER SET utf8mb4 NOT NULL COMMENT 'backup offering description',
   `external_id` varchar(255) DEFAULT NULL COMMENT 'external ID on provider side',
   `user_driven_backup` tinyint unsigned NOT NULL DEFAULT '0' COMMENT 'whether user can do adhoc backups and backup schedules allowed, default false',
   `zone_id` bigint unsigned NOT NULL COMMENT 'zone id',
@@ -593,7 +593,7 @@ CREATE TABLE `backup_offering_details` (
 CREATE TABLE `backup_repository` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT COMMENT 'id of the backup repository',
   `uuid` varchar(255) NOT NULL COMMENT 'uuid of the backup repository',
-  `name` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT 'name of the backup repository',
+  `name` varchar(255) CHARACTER SET utf8mb4 NOT NULL COMMENT 'name of the backup repository',
   `zone_id` bigint unsigned NOT NULL COMMENT 'id of zone',
   `provider` varchar(255) NOT NULL COMMENT 'backup provider name',
   `type` varchar(255) NOT NULL COMMENT 'backup repo type',
@@ -651,7 +651,7 @@ CREATE TABLE `backups` (
   `zone_id` bigint unsigned NOT NULL,
   `removed` datetime DEFAULT NULL,
   `date` datetime DEFAULT NULL,
-  `backed_volumes` text CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci COMMENT 'details of backed-up volumes',
+  `backed_volumes` text CHARACTER SET utf8mb4 COMMENT 'details of backed-up volumes',
   `backup_schedule_id` bigint unsigned DEFAULT NULL,
   `name` varchar(255) NOT NULL,
   `description` varchar(1024) DEFAULT NULL COMMENT 'description for the backup',
@@ -967,7 +967,7 @@ CREATE TABLE `console_session` (
   CONSTRAINT `fk_consolesession__host_id` FOREIGN KEY (`host_id`) REFERENCES `host` (`id`),
   CONSTRAINT `fk_consolesession__instance_id` FOREIGN KEY (`instance_id`) REFERENCES `vm_instance` (`id`),
   CONSTRAINT `fk_consolesession__user_id` FOREIGN KEY (`user_id`) REFERENCES `user` (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 CREATE TABLE `counter` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT COMMENT 'id',
   `uuid` varchar(40) DEFAULT NULL,
@@ -1182,14 +1182,14 @@ CREATE TABLE `direct_download_certificate_host_map` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
 CREATE TABLE `disk_offering` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT,
-  `name` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL,
+  `name` varchar(255) CHARACTER SET utf8mb4 NOT NULL,
   `uuid` varchar(40) DEFAULT NULL,
-  `display_text` varchar(4096) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL COMMENT 'Optional text set by the admin for display purpose only',
+  `display_text` varchar(4096) CHARACTER SET utf8mb4 DEFAULT NULL COMMENT 'Optional text set by the admin for display purpose only',
   `disk_size` bigint unsigned NOT NULL COMMENT 'disk space in byte',
   `tags` varchar(4096) DEFAULT NULL COMMENT 'comma separated tags about the disk_offering',
   `recreatable` tinyint unsigned NOT NULL DEFAULT '0' COMMENT 'The root disk is always recreatable',
   `use_local_storage` tinyint unsigned NOT NULL DEFAULT '0' COMMENT 'Indicates whether local storage pools should be used',
-  `unique_name` varchar(32) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL COMMENT 'unique name',
+  `unique_name` varchar(32) CHARACTER SET utf8mb4 DEFAULT NULL COMMENT 'unique name',
   `customized` tinyint unsigned NOT NULL DEFAULT '0' COMMENT '0 implies not customized by default',
   `removed` datetime DEFAULT NULL COMMENT 'date removed',
   `created` datetime DEFAULT NULL COMMENT 'date the disk offering was created',
@@ -1297,7 +1297,7 @@ CREATE TABLE `dns_server` (
   PRIMARY KEY (`id`),
   KEY `i_dns_server__account_id` (`account_id`),
   CONSTRAINT `fk_dns_server__account_id` FOREIGN KEY (`account_id`) REFERENCES `account` (`id`) ON DELETE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 CREATE TABLE `dns_server_details` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT COMMENT 'id',
   `dns_server_id` bigint unsigned NOT NULL COMMENT 'dns_server the detail is related to',
@@ -1308,7 +1308,7 @@ CREATE TABLE `dns_server_details` (
   UNIQUE KEY `id` (`id`),
   KEY `fk_dns_server_details__dns_server_id` (`dns_server_id`),
   CONSTRAINT `fk_dns_server_details__dns_server_id` FOREIGN KEY (`dns_server_id`) REFERENCES `dns_server` (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 /*!50001 CREATE VIEW `dns_server_view` AS SELECT 
  1 AS `id`,
  1 AS `uuid`,
@@ -1347,7 +1347,7 @@ CREATE TABLE `dns_zone` (
   CONSTRAINT `fk_dns_zone__account_id` FOREIGN KEY (`account_id`) REFERENCES `account` (`id`) ON DELETE CASCADE,
   CONSTRAINT `fk_dns_zone__dns_server_id` FOREIGN KEY (`dns_server_id`) REFERENCES `dns_server` (`id`) ON DELETE CASCADE,
   CONSTRAINT `fk_dns_zone__domain_id` FOREIGN KEY (`domain_id`) REFERENCES `domain` (`id`) ON DELETE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 CREATE TABLE `dns_zone_network_map` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT COMMENT 'id of the dns zone to network mapping',
   `uuid` varchar(40) DEFAULT NULL,
@@ -1362,7 +1362,7 @@ CREATE TABLE `dns_zone_network_map` (
   KEY `fk_dns_map__network_id` (`network_id`),
   CONSTRAINT `fk_dns_map__network_id` FOREIGN KEY (`network_id`) REFERENCES `networks` (`id`) ON DELETE CASCADE,
   CONSTRAINT `fk_dns_map__zone_id` FOREIGN KEY (`dns_zone_id`) REFERENCES `dns_zone` (`id`) ON DELETE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 /*!50001 CREATE VIEW `dns_zone_view` AS SELECT 
  1 AS `id`,
  1 AS `uuid`,
@@ -1599,7 +1599,7 @@ CREATE TABLE `event` (
   `uuid` varchar(40) DEFAULT NULL,
   `type` varchar(50) NOT NULL,
   `state` varchar(32) NOT NULL DEFAULT 'Completed',
-  `description` varchar(1024) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL,
+  `description` varchar(1024) CHARACTER SET utf8mb4 NOT NULL,
   `user_id` bigint unsigned NOT NULL,
   `account_id` bigint unsigned NOT NULL,
   `domain_id` bigint unsigned NOT NULL,
@@ -2006,7 +2006,7 @@ CREATE TABLE `gpu_card` (
   PRIMARY KEY (`id`),
   UNIQUE KEY `uuid` (`uuid`),
   UNIQUE KEY `vendor_id` (`vendor_id`,`device_id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='GPU cards supported by CloudStack';
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='GPU cards supported by CloudStack';
 CREATE TABLE `gpu_device` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT COMMENT 'id',
   `uuid` varchar(40) NOT NULL,
@@ -2032,7 +2032,7 @@ CREATE TABLE `gpu_device` (
   CONSTRAINT `fk_gpu_devices__host_id` FOREIGN KEY (`host_id`) REFERENCES `host` (`id`) ON DELETE CASCADE,
   CONSTRAINT `fk_gpu_devices__parent_gpu_device_id` FOREIGN KEY (`parent_gpu_device_id`) REFERENCES `gpu_device` (`id`) ON DELETE SET NULL,
   CONSTRAINT `fk_gpu_devices__vm_id` FOREIGN KEY (`vm_id`) REFERENCES `vm_instance` (`id`) ON DELETE SET NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='GPU devices installed on hosts';
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='GPU devices installed on hosts';
 CREATE TABLE `guest_os` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT,
   `category_id` bigint unsigned NOT NULL,
@@ -2098,7 +2098,7 @@ CREATE TABLE `gui_themes` (
   `login_base_domain` text,
   PRIMARY KEY (`id`),
   UNIQUE KEY `uuid` (`uuid`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 CREATE TABLE `gui_themes_details` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT,
   `gui_theme_id` bigint unsigned NOT NULL COMMENT 'Foreign key referencing the GUI theme on `gui_themes` table.',
@@ -2107,7 +2107,7 @@ CREATE TABLE `gui_themes_details` (
   PRIMARY KEY (`id`),
   KEY `fk_gui_themes_details__gui_theme_id` (`gui_theme_id`),
   CONSTRAINT `fk_gui_themes_details__gui_theme_id` FOREIGN KEY (`gui_theme_id`) REFERENCES `gui_themes` (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 /*!50001 CREATE VIEW `gui_themes_view` AS SELECT 
  1 AS `id`,
  1 AS `uuid`,
@@ -2153,7 +2153,7 @@ CREATE TABLE `heuristics` (
   UNIQUE KEY `uuid` (`uuid`),
   KEY `fk_heuristics__zone_id` (`zone_id`),
   CONSTRAINT `fk_heuristics__zone_id` FOREIGN KEY (`zone_id`) REFERENCES `data_center` (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 CREATE TABLE `host` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT,
   `name` varchar(255) NOT NULL,
@@ -2493,7 +2493,7 @@ CREATE TABLE `instance_boot_group` (
   KEY `fk_instance_boot_group__domain_id` (`domain_id`),
   CONSTRAINT `fk_instance_boot_group__account_id` FOREIGN KEY (`account_id`) REFERENCES `account` (`id`),
   CONSTRAINT `fk_instance_boot_group__domain_id` FOREIGN KEY (`domain_id`) REFERENCES `domain` (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 CREATE TABLE `instance_boot_group_details` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT,
   `boot_group_id` bigint unsigned NOT NULL,
@@ -2503,7 +2503,7 @@ CREATE TABLE `instance_boot_group_details` (
   PRIMARY KEY (`id`),
   KEY `fk_instance_boot_group_details__group_id` (`boot_group_id`),
   CONSTRAINT `fk_instance_boot_group_details__group_id` FOREIGN KEY (`boot_group_id`) REFERENCES `instance_boot_group` (`id`) ON DELETE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 CREATE TABLE `instance_boot_group_member` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT,
   `uuid` varchar(40) NOT NULL,
@@ -2517,7 +2517,7 @@ CREATE TABLE `instance_boot_group_member` (
   UNIQUE KEY `uq_instance_boot_group_member__member` (`member_type`,`member_id`),
   KEY `fk_instance_boot_group_member__group_id` (`boot_group_id`),
   CONSTRAINT `fk_instance_boot_group_member__group_id` FOREIGN KEY (`boot_group_id`) REFERENCES `instance_boot_group` (`id`) ON DELETE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 CREATE TABLE `instance_boot_group_readiness_check_result` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT,
   `rule_id` bigint unsigned NOT NULL,
@@ -2528,7 +2528,7 @@ CREATE TABLE `instance_boot_group_readiness_check_result` (
   PRIMARY KEY (`id`),
   UNIQUE KEY `uk_instance_boot_group_readiness_check_result__rule_vm` (`rule_id`,`vm_id`),
   CONSTRAINT `fk_instance_boot_group_readiness_check_result__rule_id` FOREIGN KEY (`rule_id`) REFERENCES `instance_boot_group_readiness_rule` (`id`) ON DELETE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 CREATE TABLE `instance_boot_group_readiness_rule` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT,
   `uuid` varchar(40) NOT NULL,
@@ -2545,7 +2545,7 @@ CREATE TABLE `instance_boot_group_readiness_rule` (
   UNIQUE KEY `uc_instance_boot_group_readiness_rule__uuid` (`uuid`),
   KEY `fk_instance_boot_group_readiness_rule__group_id` (`boot_group_id`),
   CONSTRAINT `fk_instance_boot_group_readiness_rule__group_id` FOREIGN KEY (`boot_group_id`) REFERENCES `instance_boot_group` (`id`) ON DELETE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 CREATE TABLE `instance_boot_group_readiness_rule_details` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT,
   `rule_id` bigint unsigned NOT NULL,
@@ -2555,7 +2555,7 @@ CREATE TABLE `instance_boot_group_readiness_rule_details` (
   PRIMARY KEY (`id`),
   KEY `fk_instance_boot_group_readiness_rule_details__rule_id` (`rule_id`),
   CONSTRAINT `fk_instance_boot_group_readiness_rule_details__rule_id` FOREIGN KEY (`rule_id`) REFERENCES `instance_boot_group_readiness_rule` (`id`) ON DELETE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 /*!50001 CREATE VIEW `instance_boot_group_view` AS SELECT 
  1 AS `id`,
  1 AS `uuid`,
@@ -2577,7 +2577,7 @@ CREATE TABLE `instance_boot_group_readiness_rule_details` (
 CREATE TABLE `instance_group` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT,
   `account_id` bigint unsigned NOT NULL COMMENT 'owner.  foreign key to account table',
-  `name` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL,
+  `name` varchar(255) CHARACTER SET utf8mb4 NOT NULL,
   `uuid` varchar(40) DEFAULT NULL,
   `removed` datetime DEFAULT NULL COMMENT 'date the group was removed',
   `created` datetime DEFAULT NULL COMMENT 'date the group was created',
@@ -2630,7 +2630,7 @@ CREATE TABLE `internal_backup_pool_ref` (
   CONSTRAINT `fk_internal_backup_pool_ref__backup_id` FOREIGN KEY (`backup_id`) REFERENCES `backups` (`id`),
   CONSTRAINT `fk_internal_backup_pool_ref__storage_pool_id` FOREIGN KEY (`storage_pool_id`) REFERENCES `storage_pool` (`id`),
   CONSTRAINT `fk_internal_backup_pool_ref__volume_id` FOREIGN KEY (`volume_id`) REFERENCES `volumes` (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 CREATE TABLE `internal_backup_service_job` (
   `id` bigint NOT NULL AUTO_INCREMENT,
   `backup_id` bigint unsigned NOT NULL COMMENT 'The backup ID. Foreign key that points to the backups table.',
@@ -2656,7 +2656,7 @@ CREATE TABLE `internal_backup_service_job` (
   CONSTRAINT `fk_internal_backup_service_job__host_id` FOREIGN KEY (`host_id`) REFERENCES `host` (`id`) ON DELETE CASCADE,
   CONSTRAINT `fk_internal_backup_service_job__instance_id` FOREIGN KEY (`instance_id`) REFERENCES `vm_instance` (`id`) ON DELETE CASCADE,
   CONSTRAINT `fk_internal_backup_service_job__zone_id` FOREIGN KEY (`zone_id`) REFERENCES `data_center` (`id`) ON DELETE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 CREATE TABLE `internal_backup_store_ref` (
   `id` bigint NOT NULL AUTO_INCREMENT,
   `backup_id` bigint unsigned NOT NULL COMMENT 'The backup ID. Foreign key that points to the backups table.',
@@ -2669,7 +2669,7 @@ CREATE TABLE `internal_backup_store_ref` (
   KEY `fk_internal_backup_store_ref__volume_id` (`volume_id`),
   CONSTRAINT `fk_internal_backup_store_ref__backup_id` FOREIGN KEY (`backup_id`) REFERENCES `backups` (`id`),
   CONSTRAINT `fk_internal_backup_store_ref__volume_id` FOREIGN KEY (`volume_id`) REFERENCES `volumes` (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 /*!50001 CREATE VIEW `internal_backup_view` AS SELECT 
  1 AS `id`,
  1 AS `uuid`,
@@ -2772,7 +2772,7 @@ CREATE TABLE `kms_database_kek_objects` (
   KEY `idx_key_type` (`key_type`,`removed`),
   KEY `idx_object_class` (`object_class`,`removed`),
   KEY `idx_created` (`created`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='KMS Database Provider KEK Objects - PKCS#11-like object storage for KEKs';
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='KMS Database Provider KEK Objects - PKCS#11-like object storage for KEKs';
 CREATE TABLE `kms_hsm_profile_details` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT,
   `profile_id` bigint unsigned NOT NULL COMMENT 'HSM profile ID',
@@ -2781,7 +2781,7 @@ CREATE TABLE `kms_hsm_profile_details` (
   PRIMARY KEY (`id`),
   UNIQUE KEY `uk_profile_name` (`profile_id`,`name`),
   CONSTRAINT `fk_kms_hsm_profile_details__profile_id` FOREIGN KEY (`profile_id`) REFERENCES `kms_hsm_profiles` (`id`) ON DELETE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='Details for HSM profiles (key-value configuration)';
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='Details for HSM profiles (key-value configuration)';
 CREATE TABLE `kms_hsm_profiles` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT,
   `uuid` varchar(40) NOT NULL,
@@ -2805,7 +2805,7 @@ CREATE TABLE `kms_hsm_profiles` (
   CONSTRAINT `fk_kms_hsm_profiles__account_id` FOREIGN KEY (`account_id`) REFERENCES `account` (`id`) ON DELETE CASCADE,
   CONSTRAINT `fk_kms_hsm_profiles__domain_id` FOREIGN KEY (`domain_id`) REFERENCES `domain` (`id`) ON DELETE CASCADE,
   CONSTRAINT `fk_kms_hsm_profiles__zone_id` FOREIGN KEY (`zone_id`) REFERENCES `data_center` (`id`) ON DELETE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='HSM profiles for KMS providers';
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='HSM profiles for KMS providers';
 CREATE TABLE `kms_kek_versions` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT,
   `uuid` varchar(40) NOT NULL COMMENT 'UUID',
@@ -2824,7 +2824,7 @@ CREATE TABLE `kms_kek_versions` (
   KEY `fk_kms_kek_versions__hsm_profile_id` (`hsm_profile_id`),
   CONSTRAINT `fk_kms_kek_versions__hsm_profile_id` FOREIGN KEY (`hsm_profile_id`) REFERENCES `kms_hsm_profiles` (`id`) ON DELETE CASCADE,
   CONSTRAINT `fk_kms_kek_versions__kms_key_id` FOREIGN KEY (`kms_key_id`) REFERENCES `kms_keys` (`id`) ON DELETE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='KEK versions for a KMS key - supports gradual rotation';
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='KEK versions for a KMS key - supports gradual rotation';
 CREATE TABLE `kms_keys` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT,
   `uuid` varchar(40) NOT NULL COMMENT 'UUID - user-facing identifier',
@@ -2851,7 +2851,7 @@ CREATE TABLE `kms_keys` (
   CONSTRAINT `fk_kms_keys__domain_id` FOREIGN KEY (`domain_id`) REFERENCES `domain` (`id`) ON DELETE CASCADE,
   CONSTRAINT `fk_kms_keys__hsm_profile_id` FOREIGN KEY (`hsm_profile_id`) REFERENCES `kms_hsm_profiles` (`id`) ON DELETE CASCADE,
   CONSTRAINT `fk_kms_keys__zone_id` FOREIGN KEY (`zone_id`) REFERENCES `data_center` (`id`) ON DELETE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='KMS Key (KEK) metadata - account-scoped keys for envelope encryption';
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='KMS Key (KEK) metadata - account-scoped keys for envelope encryption';
 CREATE TABLE `kms_wrapped_key` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT,
   `uuid` varchar(40) NOT NULL COMMENT 'UUID',
@@ -2869,12 +2869,12 @@ CREATE TABLE `kms_wrapped_key` (
   CONSTRAINT `fk_kms_wrapped_key__kek_version_id` FOREIGN KEY (`kek_version_id`) REFERENCES `kms_kek_versions` (`id`) ON DELETE CASCADE,
   CONSTRAINT `fk_kms_wrapped_key__kms_key_id` FOREIGN KEY (`kms_key_id`) REFERENCES `kms_keys` (`id`) ON DELETE CASCADE,
   CONSTRAINT `fk_kms_wrapped_key__zone_id` FOREIGN KEY (`zone_id`) REFERENCES `data_center` (`id`) ON DELETE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='KMS wrapped encryption keys (DEKs) - references kms_keys for KEK metadata and kek_versions for specific version';
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='KMS wrapped encryption keys (DEKs) - references kms_keys for KEK metadata and kek_versions for specific version';
 CREATE TABLE `kubernetes_cluster` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT,
   `uuid` varchar(40) DEFAULT NULL,
-  `name` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL,
-  `description` varchar(4096) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL COMMENT 'display text for this Kubernetes cluster',
+  `name` varchar(255) CHARACTER SET utf8mb4 NOT NULL,
+  `description` varchar(4096) CHARACTER SET utf8mb4 DEFAULT NULL COMMENT 'display text for this Kubernetes cluster',
   `zone_id` bigint unsigned NOT NULL COMMENT 'the ID of the zone in which this Kubernetes cluster is deployed',
   `kubernetes_version_id` bigint unsigned DEFAULT NULL COMMENT 'the ID of the Kubernetes version of this Kubernetes cluster',
   `service_offering_id` bigint unsigned DEFAULT NULL COMMENT 'service offering id for the cluster VM',
@@ -2971,7 +2971,7 @@ CREATE TABLE `kubernetes_cluster_vm_map` (
 CREATE TABLE `kubernetes_supported_version` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT,
   `uuid` varchar(40) DEFAULT NULL,
-  `name` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT 'the name of this Kubernetes version',
+  `name` varchar(255) CHARACTER SET utf8mb4 NOT NULL COMMENT 'the name of this Kubernetes version',
   `semantic_version` varchar(32) NOT NULL COMMENT 'the semantic version for this Kubernetes version',
   `iso_id` bigint unsigned NOT NULL COMMENT 'the ID of the binaries ISO for this Kubernetes version',
   `zone_id` bigint unsigned DEFAULT NULL COMMENT 'the ID of the zone for which this Kubernetes version is made available',
@@ -3038,7 +3038,7 @@ CREATE TABLE `load_balancer_cert_map` (
   KEY `fk_load_balancer_cert_map__load_balancer_id` (`load_balancer_id`),
   CONSTRAINT `fk_load_balancer_cert_map__certificate_id` FOREIGN KEY (`certificate_id`) REFERENCES `sslcerts` (`id`) ON DELETE CASCADE,
   CONSTRAINT `fk_load_balancer_cert_map__load_balancer_id` FOREIGN KEY (`load_balancer_id`) REFERENCES `load_balancing_rules` (`id`) ON DELETE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 CREATE TABLE `load_balancer_healthcheck_policies` (
   `id` bigint NOT NULL AUTO_INCREMENT,
   `uuid` varchar(40) DEFAULT NULL,
@@ -3142,7 +3142,7 @@ CREATE TABLE `monitoring_services` (
   `pidfile` varchar(255) DEFAULT NULL COMMENT 'path of the pid file of the service',
   `isDefault` tinyint(1) DEFAULT NULL COMMENT 'Default service',
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 CREATE TABLE `mshost` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT,
   `msid` bigint unsigned NOT NULL COMMENT 'management server id derived from MAC address',
@@ -3437,10 +3437,10 @@ CREATE TABLE `network_offering_details` (
  1 AS `internet_protocol`*/;
 CREATE TABLE `network_offerings` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT COMMENT 'id',
-  `name` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL COMMENT 'name of the network offering',
+  `name` varchar(64) CHARACTER SET utf8mb4 DEFAULT NULL COMMENT 'name of the network offering',
   `uuid` varchar(40) DEFAULT NULL,
-  `unique_name` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL COMMENT 'unique name of the network offering',
-  `display_text` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT 'text to display to users',
+  `unique_name` varchar(64) CHARACTER SET utf8mb4 DEFAULT NULL COMMENT 'unique name of the network offering',
+  `display_text` varchar(255) CHARACTER SET utf8mb4 NOT NULL COMMENT 'text to display to users',
   `nw_rate` int unsigned DEFAULT NULL COMMENT 'network rate throttle mbits/s',
   `mc_rate` int unsigned DEFAULT NULL COMMENT 'mcast rate throttle mbits/s',
   `traffic_type` varchar(32) NOT NULL COMMENT 'traffic type carried on this network',
@@ -3502,9 +3502,9 @@ CREATE TABLE `network_rule_config` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
 CREATE TABLE `networks` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT COMMENT 'id',
-  `name` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL COMMENT 'name for this network',
+  `name` varchar(255) CHARACTER SET utf8mb4 DEFAULT NULL COMMENT 'name for this network',
   `uuid` varchar(40) DEFAULT NULL,
-  `display_text` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL COMMENT 'display text for this network',
+  `display_text` varchar(255) CHARACTER SET utf8mb4 DEFAULT NULL COMMENT 'display text for this network',
   `traffic_type` varchar(32) NOT NULL COMMENT 'type of traffic going through this network',
   `broadcast_domain_type` varchar(32) NOT NULL COMMENT 'type of broadcast domain used',
   `broadcast_uri` varchar(255) DEFAULT NULL COMMENT 'broadcast domain specifier',
@@ -3611,7 +3611,7 @@ CREATE TABLE `nic_ip_alias` (
   `state` char(32) NOT NULL,
   PRIMARY KEY (`id`),
   UNIQUE KEY `id_UNIQUE` (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 CREATE TABLE `nic_network_map` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT,
   `uuid` varchar(40) DEFAULT NULL,
@@ -4367,7 +4367,7 @@ CREATE TABLE `project_role` (
   `uuid` varchar(255) DEFAULT NULL,
   `name` varchar(255) DEFAULT NULL COMMENT 'unique name of the dynamic project role',
   `removed` datetime DEFAULT NULL COMMENT 'date removed',
-  `description` text CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci COMMENT 'description of the project role',
+  `description` text CHARACTER SET utf8mb4 COMMENT 'description of the project role',
   `project_id` bigint unsigned DEFAULT NULL COMMENT 'Id of the project to which the role belongs',
   PRIMARY KEY (`id`),
   UNIQUE KEY `uuid` (`uuid`),
@@ -4412,9 +4412,9 @@ CREATE TABLE `project_role_permissions` (
  1 AS `domain_path`*/;
 CREATE TABLE `projects` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT,
-  `name` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL COMMENT 'project name',
+  `name` varchar(255) CHARACTER SET utf8mb4 DEFAULT NULL COMMENT 'project name',
   `uuid` varchar(40) DEFAULT NULL,
-  `display_text` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL COMMENT 'project display text',
+  `display_text` varchar(255) CHARACTER SET utf8mb4 DEFAULT NULL COMMENT 'project display text',
   `project_account_id` bigint unsigned NOT NULL,
   `domain_id` bigint unsigned NOT NULL,
   `created` datetime DEFAULT NULL COMMENT 'date created',
@@ -4446,7 +4446,7 @@ CREATE TABLE `quarantined_ips` (
   CONSTRAINT `fk_quarantined_ips__previous_owner_id` FOREIGN KEY (`previous_owner_id`) REFERENCES `account` (`id`),
   CONSTRAINT `fk_quarantined_ips__public_ip_address_id` FOREIGN KEY (`public_ip_address_id`) REFERENCES `user_ip_address` (`id`),
   CONSTRAINT `fk_quarantined_ips__remover_account_id` FOREIGN KEY (`remover_account_id`) REFERENCES `account` (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 CREATE TABLE `reconcile_commands` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT,
   `management_server_id` bigint unsigned NOT NULL COMMENT 'node id of the management server',
@@ -4670,7 +4670,7 @@ CREATE TABLE `roles` (
   `name` varchar(255) DEFAULT NULL COMMENT 'unique name of the dynamic role',
   `role_type` varchar(255) NOT NULL COMMENT 'the type of the role',
   `removed` datetime DEFAULT NULL COMMENT 'date removed',
-  `description` text CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci COMMENT 'description of the role',
+  `description` text CHARACTER SET utf8mb4 COMMENT 'description of the role',
   `is_default` tinyint(1) NOT NULL DEFAULT '0' COMMENT 'is this a default role',
   `public_role` tinyint(1) NOT NULL DEFAULT '1' COMMENT 'Indicates whether the role will be visible to all users (public) or only to root admins (private). If this parameter is not specified during the creation of the role its value will be defaulted to true (public).',
   `state` varchar(10) NOT NULL DEFAULT 'enabled' COMMENT 'role state',
@@ -4933,9 +4933,9 @@ CREATE TABLE `service_offering` (
   `deployment_planner` varchar(255) DEFAULT NULL COMMENT 'Planner heuristics used to deploy a VM of this offering; if null global config vm.deployment.planner is used',
   `dynamic_scaling_enabled` tinyint unsigned NOT NULL DEFAULT '1' COMMENT 'true(1) if VM needs to be dynamically scalable of cpu or memory',
   `uuid` varchar(40) DEFAULT NULL,
-  `name` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL,
-  `display_text` varchar(4096) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL,
-  `unique_name` varchar(32) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL COMMENT 'unique name for offerings',
+  `name` varchar(255) CHARACTER SET utf8mb4 NOT NULL,
+  `display_text` varchar(4096) CHARACTER SET utf8mb4 DEFAULT NULL,
+  `unique_name` varchar(32) CHARACTER SET utf8mb4 DEFAULT NULL COMMENT 'unique name for offerings',
   `customized` tinyint unsigned NOT NULL DEFAULT '0' COMMENT '0 implies not customized by default',
   `created` datetime DEFAULT NULL COMMENT 'date when service offering was created',
   `removed` datetime DEFAULT NULL COMMENT 'date when service offering was removed',
@@ -5272,7 +5272,7 @@ CREATE TABLE `snapshots` (
   `disk_offering_id` bigint unsigned NOT NULL COMMENT 'from original volume',
   `status` varchar(32) DEFAULT NULL COMMENT 'snapshot creation status',
   `path` varchar(255) DEFAULT NULL COMMENT 'Path',
-  `name` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT 'snapshot name',
+  `name` varchar(255) CHARACTER SET utf8mb4 NOT NULL COMMENT 'snapshot name',
   `uuid` varchar(40) DEFAULT NULL,
   `snapshot_type` int NOT NULL COMMENT 'type of snapshot, e.g. manual, recurring',
   `type_description` varchar(25) DEFAULT NULL COMMENT 'description of the type of snapshot, e.g. manual, recurring',
@@ -5303,7 +5303,7 @@ CREATE TABLE `ssh_keypairs` (
   `uuid` varchar(40) DEFAULT NULL,
   `account_id` bigint unsigned NOT NULL COMMENT 'owner, foreign key to account table',
   `domain_id` bigint unsigned NOT NULL COMMENT 'domain, foreign key to domain table',
-  `keypair_name` varchar(256) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT 'name of the key pair',
+  `keypair_name` varchar(256) CHARACTER SET utf8mb4 NOT NULL COMMENT 'name of the key pair',
   `fingerprint` varchar(128) NOT NULL COMMENT 'fingerprint for the ssh public key',
   `public_key` varchar(5120) NOT NULL COMMENT 'public key of the ssh key pair',
   PRIMARY KEY (`id`),
@@ -5331,7 +5331,7 @@ CREATE TABLE `sslcerts` (
   KEY `fk_sslcert__domain_id` (`domain_id`),
   CONSTRAINT `fk_sslcert__account_id` FOREIGN KEY (`account_id`) REFERENCES `account` (`id`) ON DELETE CASCADE,
   CONSTRAINT `fk_sslcert__domain_id` FOREIGN KEY (`domain_id`) REFERENCES `domain` (`id`) ON DELETE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 CREATE TABLE `static_routes` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT COMMENT 'id',
   `uuid` varchar(40) DEFAULT NULL,
@@ -5780,7 +5780,7 @@ CREATE TABLE `usage_event` (
   `created` datetime NOT NULL,
   `zone_id` bigint unsigned NOT NULL,
   `resource_id` bigint unsigned DEFAULT NULL,
-  `resource_name` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL,
+  `resource_name` varchar(255) CHARACTER SET utf8mb4 DEFAULT NULL,
   `offering_id` bigint unsigned DEFAULT NULL,
   `template_id` bigint unsigned DEFAULT NULL,
   `size` bigint unsigned DEFAULT NULL,
@@ -5806,8 +5806,8 @@ CREATE TABLE `user` (
   `username` varchar(255) NOT NULL,
   `password` varchar(255) NOT NULL,
   `account_id` bigint unsigned NOT NULL,
-  `firstname` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL,
-  `lastname` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL,
+  `firstname` varchar(255) CHARACTER SET utf8mb4 DEFAULT NULL,
+  `lastname` varchar(255) CHARACTER SET utf8mb4 DEFAULT NULL,
   `email` varchar(255) DEFAULT NULL,
   `state` varchar(10) NOT NULL DEFAULT 'enabled',
   `api_key_access` tinyint(1) DEFAULT NULL COMMENT 'is api key access allowed for the user',
@@ -5833,7 +5833,7 @@ CREATE TABLE `user` (
 CREATE TABLE `user_data` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT COMMENT 'id',
   `uuid` varchar(40) NOT NULL COMMENT 'UUID of the user data',
-  `name` varchar(256) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT 'name of the user data',
+  `name` varchar(256) CHARACTER SET utf8mb4 NOT NULL COMMENT 'name of the user data',
   `account_id` bigint unsigned NOT NULL COMMENT 'owner, foreign key to account table',
   `domain_id` bigint unsigned NOT NULL COMMENT 'domain, foreign key to domain table',
   `user_data` mediumtext COMMENT 'value of the userdata',
@@ -6004,7 +6004,7 @@ CREATE TABLE `user_statistics` (
 CREATE TABLE `user_vm` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT,
   `iso_id` bigint unsigned DEFAULT NULL,
-  `display_name` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL,
+  `display_name` varchar(255) CHARACTER SET utf8mb4 DEFAULT NULL,
   `user_data` mediumtext,
   `user_data_id` bigint unsigned DEFAULT NULL COMMENT 'id of the user data',
   `user_data_details` mediumtext COMMENT 'value of the comma-separated list of parameters',
@@ -6215,7 +6215,7 @@ CREATE TABLE `vgpu_profile` (
   UNIQUE KEY `name` (`name`,`card_id`),
   KEY `fk_vgpu_profile_card_id` (`card_id`),
   CONSTRAINT `fk_vgpu_profile_card_id` FOREIGN KEY (`card_id`) REFERENCES `gpu_card` (`id`) ON DELETE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='vGPU profiles supported by CloudStack';
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='vGPU profiles supported by CloudStack';
 CREATE TABLE `vgpu_types` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT,
   `gpu_group_id` bigint unsigned NOT NULL,
@@ -6359,7 +6359,7 @@ CREATE TABLE `vm_instance` (
   `hypervisor_type` char(32) DEFAULT NULL COMMENT 'hypervisor type',
   `owner` varchar(255) DEFAULT NULL,
   `host_name` varchar(255) DEFAULT NULL,
-  `display_name` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL,
+  `display_name` varchar(255) CHARACTER SET utf8mb4 DEFAULT NULL,
   `desired_state` varchar(32) DEFAULT NULL,
   `dynamically_scalable` tinyint unsigned NOT NULL DEFAULT '0' COMMENT 'true if VM contains XS/VMWare tools inorder to support dynamic scaling of VM cpu/memory',
   `display_vm` tinyint(1) NOT NULL DEFAULT '1' COMMENT 'Should vm instance be displayed to the end user',
@@ -6399,7 +6399,7 @@ CREATE TABLE `vm_instance_details` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT,
   `vm_id` bigint unsigned NOT NULL COMMENT 'vm id',
   `name` varchar(255) NOT NULL,
-  `value` varchar(5120) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL,
+  `value` varchar(5120) CHARACTER SET utf8mb4 NOT NULL,
   `display` tinyint(1) NOT NULL DEFAULT '1' COMMENT 'True if the detail can be displayed to the end user',
   PRIMARY KEY (`id`),
   KEY `i_name_vm_id` (`vm_id`,`name`),
@@ -6417,7 +6417,7 @@ CREATE TABLE `vm_iso_map` (
   KEY `fk_vm_iso_map__iso_id` (`iso_id`),
   CONSTRAINT `fk_vm_iso_map__iso_id` FOREIGN KEY (`iso_id`) REFERENCES `vm_template` (`id`),
   CONSTRAINT `fk_vm_iso_map__vm_id` FOREIGN KEY (`vm_id`) REFERENCES `user_vm` (`id`) ON DELETE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 CREATE TABLE `vm_network_map` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT COMMENT 'id',
   `vm_id` bigint unsigned NOT NULL COMMENT 'vm id',
@@ -6458,8 +6458,8 @@ CREATE TABLE `vm_snapshots` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT COMMENT 'Primary Key',
   `uuid` varchar(40) NOT NULL,
   `name` varchar(255) NOT NULL,
-  `display_name` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL,
-  `description` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL,
+  `display_name` varchar(255) CHARACTER SET utf8mb4 DEFAULT NULL,
+  `description` varchar(255) CHARACTER SET utf8mb4 DEFAULT NULL,
   `vm_id` bigint unsigned NOT NULL,
   `account_id` bigint unsigned NOT NULL,
   `domain_id` bigint unsigned NOT NULL,
@@ -6499,7 +6499,7 @@ CREATE TABLE `vm_stats` (
 CREATE TABLE `vm_template` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT,
   `unique_name` varchar(255) NOT NULL,
-  `name` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL,
+  `name` varchar(255) CHARACTER SET utf8mb4 NOT NULL,
   `uuid` varchar(40) DEFAULT NULL,
   `public` int unsigned NOT NULL,
   `featured` int unsigned NOT NULL,
@@ -6512,7 +6512,7 @@ CREATE TABLE `vm_template` (
   `removed` datetime DEFAULT NULL COMMENT 'Date removed if not null',
   `account_id` bigint unsigned NOT NULL COMMENT 'id of the account that created this template',
   `checksum` varchar(255) DEFAULT NULL COMMENT 'checksum for the template root disk',
-  `display_text` varchar(4096) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL COMMENT 'Description text set by the admin for display purpose only',
+  `display_text` varchar(4096) CHARACTER SET utf8mb4 DEFAULT NULL COMMENT 'Description text set by the admin for display purpose only',
   `enable_password` int unsigned NOT NULL DEFAULT '1' COMMENT 'true if this template supports password reset',
   `enable_sshkey` int unsigned NOT NULL DEFAULT '0' COMMENT 'true if this template supports sshkey reset',
   `guest_os_id` bigint unsigned NOT NULL COMMENT 'the OS of the template',
@@ -6698,7 +6698,7 @@ CREATE TABLE `vnf_template_details` (
   PRIMARY KEY (`id`),
   KEY `fk_vnf_template_details__template_id` (`template_id`),
   CONSTRAINT `fk_vnf_template_details__template_id` FOREIGN KEY (`template_id`) REFERENCES `vm_template` (`id`) ON DELETE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 CREATE TABLE `vnf_template_nics` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT,
   `template_id` bigint unsigned NOT NULL COMMENT 'id of the VNF template',
@@ -6711,7 +6711,7 @@ CREATE TABLE `vnf_template_nics` (
   UNIQUE KEY `uk_template_id_device_id` (`template_id`,`device_id`),
   KEY `fk_vnf_template_nics__template_id` (`template_id`),
   CONSTRAINT `fk_vnf_template_nics__template_id` FOREIGN KEY (`template_id`) REFERENCES `vm_template` (`id`) ON DELETE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 CREATE TABLE `volume_details` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT,
   `volume_id` bigint unsigned NOT NULL COMMENT 'volume id',
@@ -6878,7 +6878,7 @@ CREATE TABLE `volumes` (
   `last_pool_id` bigint unsigned DEFAULT NULL COMMENT 'last pool it belongs to.',
   `instance_id` bigint unsigned DEFAULT NULL COMMENT 'vm instance it belongs to. foreign key to vm_instance table',
   `device_id` bigint unsigned DEFAULT NULL COMMENT 'which device inside vm instance it is ',
-  `name` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL COMMENT 'A user specified name for the volume',
+  `name` varchar(255) CHARACTER SET utf8mb4 DEFAULT NULL COMMENT 'A user specified name for the volume',
   `uuid` varchar(40) DEFAULT NULL,
   `size` bigint unsigned NOT NULL COMMENT 'total size',
   `folder` varchar(255) DEFAULT NULL COMMENT 'The folder where the volume is saved',
@@ -6940,8 +6940,8 @@ CREATE TABLE `volumes` (
 CREATE TABLE `vpc` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT COMMENT 'id',
   `uuid` varchar(40) NOT NULL,
-  `name` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL COMMENT 'vpc name',
-  `display_text` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL COMMENT 'vpc display text',
+  `name` varchar(255) CHARACTER SET utf8mb4 DEFAULT NULL COMMENT 'vpc name',
+  `display_text` varchar(255) CHARACTER SET utf8mb4 DEFAULT NULL COMMENT 'vpc display text',
   `cidr` varchar(18) DEFAULT NULL COMMENT 'vpc cidr',
   `vpc_offering_id` bigint unsigned NOT NULL COMMENT 'vpc offering id that this vpc is created from',
   `zone_id` bigint unsigned NOT NULL COMMENT 'the id of the zone this Vpc belongs to',
@@ -7076,9 +7076,9 @@ CREATE TABLE `vpc_offering_service_map` (
 CREATE TABLE `vpc_offerings` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT COMMENT 'id',
   `uuid` varchar(40) NOT NULL,
-  `unique_name` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL COMMENT 'unique name of the vpc offering',
-  `name` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL COMMENT 'vpc offering name',
-  `display_text` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL COMMENT 'display text',
+  `unique_name` varchar(64) CHARACTER SET utf8mb4 DEFAULT NULL COMMENT 'unique name of the vpc offering',
+  `name` varchar(255) CHARACTER SET utf8mb4 DEFAULT NULL COMMENT 'vpc offering name',
+  `display_text` varchar(255) CHARACTER SET utf8mb4 DEFAULT NULL COMMENT 'display text',
   `state` char(32) DEFAULT NULL COMMENT 'state of the vpc offering that has Disabled value by default',
   `default` int unsigned NOT NULL DEFAULT '0' COMMENT '1 if vpc offering is default',
   `removed` datetime DEFAULT NULL COMMENT 'date removed if not null',
@@ -7206,7 +7206,7 @@ CREATE TABLE `webhook_filter` (
   PRIMARY KEY (`id`),
   KEY `i_webhook_filter__webhook_id` (`webhook_id`),
   CONSTRAINT `fk_webhook_filter__webhook_id` FOREIGN KEY (`webhook_id`) REFERENCES `webhook` (`id`) ON DELETE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 /*!50001 CREATE VIEW `webhook_view` AS SELECT 
  1 AS `id`,
  1 AS `uuid`,
@@ -7319,7 +7319,7 @@ CREATE PROCEDURE `UPDATE_NEW_AND_DELETE_OLD_CATEGORY_FOR_GUEST_OS`(IN to_categor
 BEGIN     DECLARE done INT DEFAULT 0 ;   DECLARE to_category_id BIGINT ;   SELECT id INTO to_category_id     FROM `cloud`.`guest_os_category`     WHERE `name` = to_category_name     LIMIT 1 ;   IF to_category_id IS NULL THEN         SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'ToCategory not found' ;   END IF ;   UPDATE `cloud`.`guest_os`     SET `category_id` = to_category_id     WHERE `category_id` = (SELECT `id` FROM `cloud`.`guest_os_category` WHERE `name` = from_category_name) ;   UPDATE `cloud`.`guest_os_category` SET `removed`=now() WHERE `name` = from_category_name ; END ;;
 DELIMITER ;
 
-CREATE DATABASE /*!32312 IF NOT EXISTS*/ `cloud_usage` /*!40100 DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci */ /*!80016 DEFAULT ENCRYPTION='N' */;
+CREATE DATABASE /*!32312 IF NOT EXISTS*/ `cloud_usage` /*!40100 DEFAULT CHARACTER SET utf8mb4 */ /*!80016 DEFAULT ENCRYPTION='N' */;
 
 USE `cloud_usage`;
 CREATE TABLE `account` (
@@ -7416,7 +7416,7 @@ CREATE TABLE `quota_email_configuration` (
   KEY `FK_quota_email_configuration_email_template_id` (`email_template_id`),
   CONSTRAINT `FK_quota_email_configuration_account_id` FOREIGN KEY (`account_id`) REFERENCES `quota_account` (`account_id`),
   CONSTRAINT `FK_quota_email_configuration_email_template_id` FOREIGN KEY (`email_template_id`) REFERENCES `quota_email_templates` (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 CREATE TABLE `quota_email_templates` (
   `id` bigint NOT NULL AUTO_INCREMENT,
   `template_name` varchar(64) NOT NULL,
@@ -7477,7 +7477,7 @@ CREATE TABLE `quota_tariff_usage` (
   KEY `fk_quota_tariff_usage__quota_usage_id` (`quota_usage_id`),
   CONSTRAINT `fk_quota_tariff_usage__quota_usage_id` FOREIGN KEY (`quota_usage_id`) REFERENCES `quota_usage` (`id`),
   CONSTRAINT `fk_quota_tariff_usage__tariff_id` FOREIGN KEY (`tariff_id`) REFERENCES `quota_tariff` (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 CREATE TABLE `quota_usage` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT COMMENT 'id',
   `usage_item_id` bigint unsigned NOT NULL,
@@ -7524,7 +7524,7 @@ CREATE TABLE `usage_event` (
   `created` datetime NOT NULL,
   `zone_id` bigint unsigned NOT NULL,
   `resource_id` bigint unsigned DEFAULT NULL,
-  `resource_name` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL,
+  `resource_name` varchar(255) CHARACTER SET utf8mb4 DEFAULT NULL,
   `offering_id` bigint unsigned DEFAULT NULL,
   `template_id` bigint unsigned DEFAULT NULL,
   `size` bigint unsigned DEFAULT NULL,

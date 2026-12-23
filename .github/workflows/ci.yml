@@ -65,17 +65,14 @@ jobs:
   schema:
     name: Schema spec loads on ${{ matrix.image }}
     runs-on: ubuntu-latest
-    # MariaDB is a supported variant (ADR 0003) but not yet shown to load the MySQL-made
-    # schema dump; its failures are reported without failing the build until it does.
-    continue-on-error: ${{ matrix.experimental }}
     strategy:
       fail-fast: false
       matrix:
         include:
-          - { image: "mysql:8.0", client: mysql, env: MYSQL_ALLOW_EMPTY_PASSWORD, experimental: false }
-          - { image: "mysql:8.4", client: mysql, env: MYSQL_ALLOW_EMPTY_PASSWORD, experimental: false }
-          - { image: "mariadb:10.11", client: mariadb, env: MARIADB_ALLOW_EMPTY_ROOT_PASSWORD, experimental: true }
-          - { image: "mariadb:11.4", client: mariadb, env: MARIADB_ALLOW_EMPTY_ROOT_PASSWORD, experimental: true }
+          - { image: "mysql:8.0", client: mysql, env: MYSQL_ALLOW_EMPTY_PASSWORD }
+          - { image: "mysql:8.4", client: mysql, env: MYSQL_ALLOW_EMPTY_PASSWORD }
+          - { image: "mariadb:10.11", client: mariadb, env: MARIADB_ALLOW_EMPTY_ROOT_PASSWORD }
+          - { image: "mariadb:11.4", client: mariadb, env: MARIADB_ALLOW_EMPTY_ROOT_PASSWORD }
     steps:
       - uses: actions/checkout@v4
       - name: Start ${{ matrix.image }}
@@ -119,3 +116,10 @@ jobs:
           cloud_usage ROUTINE 5
           cloud_usage VIEW 2
           EOF
+      - name: Show the collations the server chose
+        run: |
+          docker exec db ${{ matrix.client }} -uroot -h127.0.0.1 --protocol=tcp -e "
+            SELECT table_collation, COUNT(*) AS tables
+              FROM information_schema.tables
+             WHERE table_schema IN ('cloud', 'cloud_usage') AND table_type = 'BASE TABLE'
+             GROUP BY table_collation;"

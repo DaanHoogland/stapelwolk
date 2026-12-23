@@ -59,10 +59,15 @@ pub fn schema(conn: &[String]) -> Result<String, String> {
     Ok(normalise_dump(&dump))
 }
 
+/// Default collations of the reference server. CloudStack's SQL leaves collations to the
+/// server's default (it names one only where it needs it), so these are not part of the
+/// schema: a server of another version or vendor gives the same schema its own default.
+const SERVER_DEFAULT_COLLATIONS: &[&str] = &["utf8mb4_0900_ai_ci"];
+
 /// Removes what depends on the instance or the dump session: auto-increment counters, view
-/// definers, and the `SET` statements mysqldump writes around tables and routines (character
-/// sets, `sql_mode`, binary log and GTID state). `SET` statements inside routine bodies are
-/// kept. Applying it twice gives the same result.
+/// definers, the reference server's default collations, and the `SET` statements mysqldump
+/// writes around tables and routines (character sets, `sql_mode`, binary log and GTID state).
+/// `SET` statements inside routine bodies are kept. Applying it twice gives the same result.
 pub(super) fn normalise_dump(dump: &str) -> String {
     let mut out = String::new();
     let mut in_routine = false;
@@ -81,10 +86,24 @@ pub(super) fn normalise_dump(dump: &str) -> String {
         }
         let mut line = strip_between(line, " AUTO_INCREMENT=", ' ');
         line = strip_definer(&line);
+        if !in_routine {
+            line = strip_default_collations(&line);
+        }
         out.push_str(&line);
         out.push('\n');
     }
     out
+}
+
+/// Drops `COLLATE x` and `COLLATE=x` where `x` is a server default.
+fn strip_default_collations(line: &str) -> String {
+    let mut s = line.to_string();
+    for c in SERVER_DEFAULT_COLLATIONS {
+        s = s
+            .replace(&format!(" COLLATE {c}"), "")
+            .replace(&format!(" COLLATE={c}"), "");
+    }
+    s
 }
 
 /// `SET ...;` or a versioned comment `/*!50003 SET ... */ ;`.
@@ -218,5 +237,18 @@ mod tests {
                     SET @x = 1;\nEND ;;\nDELIMITER ;\n";
         assert_eq!(normalise_dump(dump), want);
         assert_eq!(normalise_dump(want), want);
+    }
+
+    #[test]
+    fn drops_server_default_collations_only() {
+        let dump = "CREATE DATABASE `cloud` /*!40100 DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci */;\n\
+                    `a` text CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci,\n\
+                    `b` varchar(10) COLLATE utf8mb3_general_ci NOT NULL,\n\
+                    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;\n";
+        let want = "CREATE DATABASE `cloud` /*!40100 DEFAULT CHARACTER SET utf8mb4 */;\n\
+                    `a` text CHARACTER SET utf8mb4,\n\
+                    `b` varchar(10) COLLATE utf8mb3_general_ci NOT NULL,\n\
+                    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;\n";
+        assert_eq!(normalise_dump(dump), want);
     }
 }

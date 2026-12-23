@@ -17,7 +17,7 @@ What the 24.0.0 schema depends on, from `spec/schema/24.0.0.sql`:
 |---|---|---|
 | `AUTO_INCREMENT` keys, `bigint unsigned` ids | 369 tables, 1595 unsigned columns | Mappable: identity columns; ids fit in `i64` in practice |
 | `tinyint(1)` booleans, `enum(...)`, `datetime` | 145 booleans, 3 enums | Mappable |
-| Case-insensitive collations (`utf8mb3_general_ci`, `utf8mb4_0900_ai_ci`) | Every table | **Semantic**: string comparisons and unique keys ignore case. Other engines need it made explicit (PostgreSQL: a nondeterministic ICU collation or `citext`) |
+| Case-insensitive collations: the server's default (`utf8mb4_0900_ai_ci` on MySQL 8; on MariaDB it depends on version and configuration), plus `utf8mb3_general_ci` where CloudStack names it | Every table | **Semantic**: string comparisons and unique keys ignore case. The exact collation differs per server, so the tests cover each supported server's default. Other engines need it made explicit (PostgreSQL: a nondeterministic ICU collation or `citext`) |
 | MySQL functions in views (`GROUP_CONCAT`, `FIND_IN_SET`, `IFNULL`) | A few views | Rewrite per engine |
 | Stored procedures | 27, all upgrade helpers such as `IDEMPOTENT_ADD_COLUMN` | Not needed at runtime |
 | `ON UPDATE CURRENT_TIMESTAMP` | 1 column | Set by the code instead |

@@ -38,8 +38,11 @@ From a database deployed at the target version. Everything after `--` goes to `m
 cargo xtask spec-extract db -- --defaults-extra-file=~/.cloudstack-ref.cnf
 ```
 
-The schema dump is normalised: auto-increment counters, definers and mysqldump's session
-`SET` statements (character sets, `sql_mode`, binary log and GTID state) are removed. After
+The schema dump is normalised: auto-increment counters, definers, the reference server's
+default collation (`utf8mb4_0900_ai_ci`) and mysqldump's session `SET` statements (character
+sets, `sql_mode`, binary log and GTID state) are removed. CloudStack's SQL leaves collations to
+the server's default, so each MySQL or MariaDB version gives the schema its own; the spec keeps
+only the collations CloudStack names itself. After
 changing the normalisation, apply it to the stored files without a database:
 
 ```sh
