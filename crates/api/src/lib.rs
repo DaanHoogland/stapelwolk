@@ -5,6 +5,7 @@
 //! like CloudStack's.
 
 pub mod dispatch;
+pub mod handlers;
 pub mod params;
 pub mod request;
 pub mod response;

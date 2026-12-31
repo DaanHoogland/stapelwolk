@@ -8,7 +8,9 @@
 //! the way `ApiServer.getCmdClass` does, parses the parameters, and calls the handler.
 
 use std::collections::HashMap;
-use std::sync::OnceLock;
+use std::future::Future;
+use std::pin::Pin;
+use std::sync::{Arc, OnceLock};
 
 use stapelwolk_core::{ApiErrorCode, CsError};
 
@@ -71,11 +73,36 @@ pub trait ApiCommand: Sized + 'static {
     fn parse(params: &Params, cx: &ParseContext<'_>) -> Result<Self, CsError>;
 }
 
-/// Who is calling.
+/// Who is calling: CloudStack's `CallContext` as far as handlers need it.
 #[derive(Debug, Clone, Copy)]
 pub struct Call {
     /// The caller's role.
     pub caller: RoleType,
+    /// The calling account's internal id, if known.
+    pub account_id: Option<i64>,
+    /// The calling account's domain, if known.
+    pub domain_id: Option<i64>,
+}
+
+impl Call {
+    /// A caller known only by role.
+    pub fn role(caller: RoleType) -> Call {
+        Call {
+            caller,
+            account_id: None,
+            domain_id: None,
+        }
+    }
+
+    /// CloudStack's system account (id 1, a root admin in ROOT), as which the integration
+    /// API runs every request.
+    pub fn system() -> Call {
+        Call {
+            caller: RoleType::Admin,
+            account_id: Some(1),
+            domain_id: Some(1),
+        }
+    }
 }
 
 /// What a handler returns.
@@ -100,12 +127,16 @@ pub enum Reply {
 }
 
 /// Handles one command.
-pub trait Handler<C: ApiCommand>: Send + Sync {
+pub trait Handler<C: ApiCommand>: Send + Sync + 'static {
     /// Runs the command.
-    fn handle(&self, call: &Call, cmd: C) -> Result<Reply, CsError>;
+    fn handle(&self, call: Call, cmd: C) -> impl Future<Output = Result<Reply, CsError>> + Send;
 }
 
-type Erased = Box<dyn Fn(&Params, &ParseContext<'_>, &Call) -> Result<Reply, CsError> + Send + Sync>;
+/// A reply in the making.
+pub type ReplyFuture = Pin<Box<dyn Future<Output = Result<Reply, CsError>> + Send>>;
+
+/// Parses synchronously, then hands back the handler's future.
+type Erased = Box<dyn Fn(&Params, &ParseContext<'_>, Call) -> Result<ReplyFuture, CsError> + Send + Sync>;
 
 /// The handlers, by command class.
 #[derive(Default)]
@@ -120,16 +151,18 @@ impl Registry {
     }
 
     /// Registers `handler` for command class `C`.
-    pub fn register<C: ApiCommand, H: Handler<C> + 'static>(&mut self, handler: H) {
-        let f = move |params: &Params, cx: &ParseContext<'_>, call: &Call| {
+    pub fn register<C: ApiCommand + Send, H: Handler<C>>(&mut self, handler: H) {
+        let handler = Arc::new(handler);
+        let f = move |params: &Params, cx: &ParseContext<'_>, call: Call| -> Result<ReplyFuture, CsError> {
             let cmd = C::parse(params, cx)?;
-            handler.handle(call, cmd)
+            let handler = Arc::clone(&handler);
+            Ok(Box::pin(async move { handler.handle(call, cmd).await }))
         };
         self.handlers.insert(C::info().class, Box::new(f));
     }
 
     /// Dispatches `command`: picks the class for the caller, parses, and runs the handler.
-    pub fn dispatch(
+    pub async fn dispatch(
         &self,
         command: &str,
         params: &Params,
@@ -142,12 +175,12 @@ impl Registry {
                 format!("Unknown API command: {command}"),
             )
         })?;
-        self.run(info, params, cx, call)
+        self.run(info, params, cx, call).await
     }
 
     /// Runs the command class `info`: its handler, or, without one, the parameter checks and
     /// then a "not implemented" error.
-    pub fn run(
+    pub async fn run(
         &self,
         info: &CommandInfo,
         params: &Params,
@@ -156,7 +189,7 @@ impl Registry {
     ) -> Result<Reply, CsError> {
         let cx = cx.with_command(info.name.to_lowercase());
         match self.handlers.get(info.class) {
-            Some(handler) => handler(params, &cx, call),
+            Some(handler) => handler(params, &cx, *call)?.await,
             None => {
                 (info.check)(params, &cx)?;
                 Err(CsError::new(

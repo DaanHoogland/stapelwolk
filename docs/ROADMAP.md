@@ -54,9 +54,11 @@ early, and earn trust before it writes anything.
 - [x] XML for successful replies, as `ApiResponseSerializer` writes it. Checked by a rendering
   test: a `listCapabilities` handler that returns the recorded values matches the reference
   in JSON, XML and the server default.
-- [ ] Real handlers for the first commands, starting with `listCapabilities`. It reads about
-  15 settings (some per account or domain) and the networks and image store tables, so it
-  needs the database layer and settings from Phase 1 first.
+- [x] The first real handler, `listCapabilities`: settings through `stapelwolk-config`, the
+  caller through `identity`, and one query each in the new `network` and `storage` crates.
+  Handlers are async. On the reference's own database it matches the recordings in JSON, XML
+  and the server default (`compare --in-process --database`).
+- [ ] The access check of `listCapabilities` when `domainid` names another domain.
 - [ ] Specs refreshed to the commit the reference server runs (now `main` at `350b3a9`).
 
 ## Phase 1: Shadow (L0)

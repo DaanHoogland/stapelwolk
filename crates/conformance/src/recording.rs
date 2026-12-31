@@ -9,7 +9,7 @@ use serde::{Deserialize, Serialize};
 use serde_json::Value;
 
 use crate::diff::{self, Difference};
-use crate::normalise::{Body, Placeholders};
+use crate::normalise::{Body, Placeholders, mask_body};
 use crate::scenario::{Scenario, Step};
 use crate::target::{Reply, Target};
 
@@ -45,11 +45,12 @@ impl RecordedReply {
     }
 
     fn body(&self) -> Body {
-        match (&self.body, self.json) {
+        let body = match (&self.body, self.json) {
             (v, true) => Body::Json(v.clone()),
             (Value::String(s), false) => Body::Text(s.clone()),
             (v, false) => Body::Text(v.to_string()),
-        }
+        };
+        mask_body(body)
     }
 }
 

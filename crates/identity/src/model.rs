@@ -37,6 +37,20 @@ impl AccountType {
         }
     }
 
+    /// `AccountManager.isRootAdmin`: `DomainChecker` grants `SystemCapability` to `ADMIN`
+    /// accounts only.
+    pub fn is_root_admin(self) -> bool {
+        self == Self::Admin
+    }
+
+    /// `AccountManager.isAdmin`: root, domain, resource domain or read-only admin.
+    pub fn is_admin(self) -> bool {
+        matches!(
+            self,
+            Self::Admin | Self::DomainAdmin | Self::ResourceDomainAdmin | Self::ReadOnlyAdmin
+        )
+    }
+
     /// The role type with this account type, as `RoleType`'s constructor pairs them. Read-only
     /// admins and projects have none: `Unknown`.
     pub fn role_type(self) -> RoleType {
@@ -98,5 +112,9 @@ mod tests {
         assert_eq!(AccountType::from_ordinal(3).role_type(), RoleType::ResourceAdmin);
         assert_eq!(AccountType::from_ordinal(0).role_type(), RoleType::User);
         assert_eq!(AccountType::from_ordinal(42), AccountType::Unknown);
+        assert!(AccountType::Admin.is_root_admin());
+        assert!(!AccountType::DomainAdmin.is_root_admin());
+        assert!(AccountType::ReadOnlyAdmin.is_admin());
+        assert!(!AccountType::Normal.is_admin() && !AccountType::Project.is_admin());
     }
 }

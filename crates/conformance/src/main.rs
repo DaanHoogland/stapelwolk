@@ -5,10 +5,12 @@
 //! ```text
 //! stapelwolk-conformance record  --url <reference API URL> [--only <scenario>]
 //! stapelwolk-conformance compare --url <target API URL>    [--only <scenario>]
-//! stapelwolk-conformance compare --in-process              [--only <scenario>]
+//! stapelwolk-conformance compare --in-process [--database <URL>] [--only <scenario>]
 //! ```
 //!
-//! `--in-process` compares Stapelwolk's API layer, called directly, with the recordings.
+//! `--in-process` compares Stapelwolk's API layer, called directly, with the recordings. With
+//! `--database` (such as `mysql://root@127.0.0.1:3306/cloud`, the reference's database) its
+//! handlers run on that database; without, only request handling and parameter errors do.
 //!
 //! Scenarios are read from `crates/conformance/scenarios`, recordings written to and read
 //! from `crates/conformance/recordings`. Requests are unauthenticated (for CloudStack's
@@ -76,12 +78,16 @@ async fn run(args: Vec<String>) -> Result<bool, String> {
             Ok(true)
         }
         Some("compare") if args.iter().any(|a| a == "--in-process") => {
-            compare(&scenarios, &InProcess::new(Registry::new())).await
+            let registry = match get("--database") {
+                Some(url) => stapelwolk_conformance::stapelwolk::registry(&url).await?,
+                None => Registry::new(),
+            };
+            compare(&scenarios, &InProcess::new(registry)).await
         }
         Some("compare") => compare(&scenarios, &remote()?).await,
         _ => Err(
-            "usage: stapelwolk-conformance record --url <API URL> | compare (--url <API URL> | --in-process) \
-                  [--only <scenario>]"
+            "usage: stapelwolk-conformance record --url <API URL> | compare (--url <API URL> | --in-process \
+                  [--database <URL>]) [--only <scenario>]"
                 .into(),
         ),
     }

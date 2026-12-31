@@ -15,8 +15,15 @@ layer = "edge"
 workspace = true
 
 [dependencies]
+stapelwolk-config.workspace = true
+stapelwolk-identity.workspace = true
+stapelwolk-network.workspace = true
+stapelwolk-storage.workspace = true
 serde_json.workspace = true
 stapelwolk-core.workspace = true
+
+[dev-dependencies]
+tokio.workspace = true
 
 [build-dependencies]
 stapelwolk-codegen.workspace = true

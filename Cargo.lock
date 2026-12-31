@@ -1823,7 +1823,12 @@ version = "0.1.0"
 dependencies = [
  "serde_json",
  "stapelwolk-codegen",
+ "stapelwolk-config",
  "stapelwolk-core",
+ "stapelwolk-identity",
+ "stapelwolk-network",
+ "stapelwolk-storage",
+ "tokio",
 ]
 
 [[package]]
@@ -1851,7 +1856,12 @@ dependencies = [
  "serde",
  "serde_json",
  "stapelwolk-api",
+ "stapelwolk-config",
  "stapelwolk-core",
+ "stapelwolk-db",
+ "stapelwolk-identity",
+ "stapelwolk-network",
+ "stapelwolk-storage",
  "tokio",
 ]
 
@@ -1894,6 +1904,14 @@ name = "stapelwolk-jobs"
 version = "0.1.0"
 
 [[package]]
+name = "stapelwolk-network"
+version = "0.1.0"
+dependencies = [
+ "sea-query",
+ "stapelwolk-db",
+]
+
+[[package]]
 name = "stapelwolk-runtime"
 version = "0.1.0"
 
@@ -1907,6 +1925,14 @@ dependencies = [
 [[package]]
 name = "stapelwolk-spi"
 version = "0.1.0"
+
+[[package]]
+name = "stapelwolk-storage"
+version = "0.1.0"
+dependencies = [
+ "sea-query",
+ "stapelwolk-db",
+]
 
 [[package]]
 name = "stringprep"

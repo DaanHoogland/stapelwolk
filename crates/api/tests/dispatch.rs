@@ -37,7 +37,7 @@ fn cx() -> ParseContext<'static> {
 struct ListZones(Mutex<Option<ListZonesCmd>>);
 
 impl Handler<ListZonesCmd> for ListZones {
-    fn handle(&self, _call: &Call, cmd: ListZonesCmd) -> Result<Reply, CsError> {
+    async fn handle(&self, _call: Call, cmd: ListZonesCmd) -> Result<Reply, CsError> {
         *self.0.lock().unwrap() = Some(cmd);
         let zone = ZoneResponse {
             id: Some(ZONE_UUID.into()),
@@ -54,7 +54,7 @@ impl Handler<ListZonesCmd> for ListZones {
 
 struct Never;
 impl Handler<DeleteZoneCmd> for Never {
-    fn handle(&self, _call: &Call, _cmd: DeleteZoneCmd) -> Result<Reply, CsError> {
+    async fn handle(&self, _call: Call, _cmd: DeleteZoneCmd) -> Result<Reply, CsError> {
         panic!("not reached");
     }
 }
@@ -83,14 +83,14 @@ fn picks_the_class_by_caller() {
     assert!(select("noSuchCommand", RoleType::User).is_none());
 }
 
-#[test]
-fn parses_and_runs_a_registered_handler() {
+#[tokio::test]
+async fn parses_and_runs_a_registered_handler() {
     let handler = std::sync::Arc::new(ListZones::default());
     let mut registry = Registry::new();
     struct Shared(std::sync::Arc<ListZones>);
     impl Handler<ListZonesCmd> for Shared {
-        fn handle(&self, call: &Call, cmd: ListZonesCmd) -> Result<Reply, CsError> {
-            self.0.handle(call, cmd)
+        async fn handle(&self, call: Call, cmd: ListZonesCmd) -> Result<Reply, CsError> {
+            self.0.handle(call, cmd).await
         }
     }
     registry.register(Shared(handler.clone()));
@@ -102,8 +102,8 @@ fn parses_and_runs_a_registered_handler() {
         ("tags[0].key", "tier"),
     ])
     .unwrap();
-    let call = Call { caller: RoleType::User };
-    let reply = registry.dispatch("listZones", &params, &cx(), &call).unwrap();
+    let call = Call::role(RoleType::User);
+    let reply = registry.dispatch("listZones", &params, &cx(), &call).await.unwrap();
 
     let cmd = handler.0.lock().unwrap().clone().unwrap();
     assert_eq!(cmd.id, Some(4));
@@ -125,27 +125,29 @@ fn parses_and_runs_a_registered_handler() {
     );
 }
 
-#[test]
-fn errors_as_cloudstack_reports_them() {
+#[tokio::test]
+async fn errors_as_cloudstack_reports_them() {
     let mut registry = Registry::new();
     registry.register(Never);
-    let call = Call {
-        caller: RoleType::Admin,
-    };
+    let call = Call::role(RoleType::Admin);
     let none = Params::unpack(Vec::<(&str, &str)>::new()).unwrap();
 
-    let err = registry.dispatch("deleteZone", &none, &cx(), &call).err().unwrap();
+    let err = registry
+        .dispatch("deleteZone", &none, &cx(), &call)
+        .await
+        .err()
+        .unwrap();
     assert_eq!(err.code, ApiErrorCode::ParamError);
     assert_eq!(
         err.text,
         "Unable to execute API command deletezone due to missing parameter id"
     );
 
-    let err = registry.dispatch("fooBar", &none, &cx(), &call).err().unwrap();
+    let err = registry.dispatch("fooBar", &none, &cx(), &call).await.err().unwrap();
     assert_eq!(err.code, ApiErrorCode::UnsupportedAction);
     assert_eq!(err.text, "Unknown API command: fooBar");
 
-    let err = registry.dispatch("listZones", &none, &cx(), &call).err().unwrap();
+    let err = registry.dispatch("listZones", &none, &cx(), &call).await.err().unwrap();
     assert_eq!(err.code, ApiErrorCode::UnsupportedAction);
 }
 

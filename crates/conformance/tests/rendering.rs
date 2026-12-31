@@ -17,7 +17,7 @@ use stapelwolk_core::CsError;
 struct RecordedCapabilities;
 
 impl Handler<ListCapabilitiesCmd> for RecordedCapabilities {
-    fn handle(&self, _call: &Call, _cmd: ListCapabilitiesCmd) -> Result<Reply, CsError> {
+    async fn handle(&self, _call: Call, _cmd: ListCapabilitiesCmd) -> Result<Reply, CsError> {
         let caps = CapabilitiesResponse {
             security_groups_enabled: false,
             dynamic_roles_enabled: true,

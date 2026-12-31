@@ -89,8 +89,8 @@ pub trait FieldWriter {
     fn write(&mut self, field: &Field, value: Value<'_>);
 }
 
-/// A CloudStack response object.
-pub trait Response {
+/// A CloudStack response object. Plain data, so it can cross threads with async handlers.
+pub trait Response: Send + Sync {
     /// The Java class this mirrors.
     fn java_class(&self) -> &'static str;
     /// Its Java superclasses, nearest first.

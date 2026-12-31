@@ -17,7 +17,12 @@ workspace = true
 [dependencies]
 cloudstack-rs.workspace = true
 stapelwolk-api.workspace = true
+stapelwolk-config.workspace = true
 stapelwolk-core.workspace = true
+stapelwolk-db.workspace = true
+stapelwolk-identity.workspace = true
+stapelwolk-network.workspace = true
+stapelwolk-storage.workspace = true
 serde.workspace = true
 serde_json = { workspace = true, features = ["preserve_order"] }
 tokio.workspace = true

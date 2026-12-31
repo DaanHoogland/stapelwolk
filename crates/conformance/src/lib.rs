@@ -15,4 +15,5 @@ pub mod diff;
 pub mod normalise;
 pub mod recording;
 pub mod scenario;
+pub mod stapelwolk;
 pub mod target;

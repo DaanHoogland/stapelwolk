@@ -105,6 +105,16 @@ Recordings are normalised: UUIDs become `<uuid-N>`, dates `<date>`, credentials
 HTTP. Scenarios it passes completely are listed in `crates/conformance/tests/in_process.rs`
 and checked by `cargo test`; add a scenario there once it passes.
 
+With `--database <URL>`, the in-process handlers run on that database. Pointed at the
+reference's own database, they must reproduce its recordings:
+
+```sh
+cargo run -p stapelwolk-conformance -- compare --in-process \
+    --database mysql://root@127.0.0.1:3306/cloud
+STAPELWOLK_REFERENCE_DATABASE_URL=mysql://root@127.0.0.1:3306/cloud \
+    cargo test -p stapelwolk-conformance --test reference_database -- --ignored
+```
+
 ## Specs
 
 `spec/` is generated. To refresh it or add a version, run `cargo xtask spec-extract`; see

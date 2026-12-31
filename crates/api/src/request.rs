@@ -50,7 +50,7 @@ pub struct Server<'a> {
 
 impl Server<'_> {
     /// Handles one request, given its parameters as sent (query string and form body).
-    pub fn handle(&self, pairs: &[(String, String)], call: &Call) -> HttpReply {
+    pub async fn handle(&self, pairs: &[(String, String)], call: &Call) -> HttpReply {
         let value = |name: &str| pairs.iter().find(|(k, _)| k == name).map(|(_, v)| v.as_str());
         let json = value("response").is_some_and(|r| r.eq_ignore_ascii_case("json"));
         let error = |wrapper: &str, e: &CsError| error_reply(wrapper, e, json);
@@ -82,7 +82,7 @@ impl Server<'_> {
             resolver: self.resolver,
             utc_offset_minutes: self.utc_offset_minutes,
         };
-        match self.registry.run(info, &params, &cx, call) {
+        match self.registry.run(info, &params, &cx, call).await {
             Err(e) => error(&wrapper, &e),
             Ok(reply) => {
                 let options = WriteOptions {

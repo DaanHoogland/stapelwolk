@@ -8,7 +8,6 @@ use cloudstack_rs::{Client, Params};
 use stapelwolk_api::dispatch::{Call, Registry};
 use stapelwolk_api::params::EntityResolver;
 use stapelwolk_api::request::Server;
-use stapelwolk_api::response::RoleType;
 
 use crate::scenario::{Format, Step};
 
@@ -78,10 +77,11 @@ impl Target for Remote {
 }
 
 /// Stapelwolk's API layer, called in process: request handling, parameter parsing and the
-/// registered handlers, without HTTP and, for now, without a database.
+/// registered handlers, without HTTP. Called as CloudStack's integration API runs requests:
+/// as the system account, a root admin.
 pub struct InProcess {
     registry: Registry,
-    caller: RoleType,
+    call: Call,
 }
 
 /// Finds no entities, like an empty database.
@@ -94,12 +94,11 @@ impl EntityResolver for NoEntities {
 }
 
 impl InProcess {
-    /// Stapelwolk with the handlers in `registry`, called as root admin (as CloudStack's
-    /// integration API runs requests).
+    /// Stapelwolk with the handlers in `registry`.
     pub fn new(registry: Registry) -> InProcess {
         InProcess {
             registry,
-            caller: RoleType::Admin,
+            call: Call::system(),
         }
     }
 }
@@ -122,7 +121,7 @@ impl Target for InProcess {
             resolver: &NoEntities,
             utc_offset_minutes: 0,
         };
-        let reply = server.handle(&pairs, &Call { caller: self.caller });
+        let reply = server.handle(&pairs, &self.call).await;
         Ok(Reply {
             status: reply.status,
             content_type: Some(reply.content_type.to_string()),

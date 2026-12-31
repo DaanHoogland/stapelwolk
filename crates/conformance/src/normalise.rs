@@ -94,8 +94,33 @@ const SECRETS: &[&str] = &[
     "token",
     "sessionkey",
 ];
-/// Fields that describe the reference's environment rather than CloudStack's behaviour.
-const ENVIRONMENT: &[&str] = &["extensionspath"];
+/// Fields that describe the reference's environment rather than CloudStack's behaviour: a
+/// local path, and the version of the reference build (Stapelwolk reports the release it
+/// targets).
+const ENVIRONMENT: &[&str] = &["extensionspath", "cloudstackversion"];
+
+/// Applies only the masks (credentials and environment) to an already normalised body, so
+/// that recordings made before a mask was added still compare.
+pub fn mask_body(body: Body) -> Body {
+    fn masked(v: Value) -> Value {
+        match v {
+            Value::Array(items) => Value::Array(items.into_iter().map(masked).collect()),
+            Value::Object(map) => Value::Object(
+                map.into_iter()
+                    .map(|(k, v)| match (mask(&k), &v) {
+                        (Some(m), Value::String(_)) => (k, Value::String(m.into())),
+                        _ => (k, masked(v)),
+                    })
+                    .collect(),
+            ),
+            other => other,
+        }
+    }
+    match body {
+        Body::Json(v) => Body::Json(masked(v)),
+        Body::Text(t) => Body::Text(mask_xml(&t)),
+    }
+}
 
 /// The placeholder for a field's value, if it must not be recorded as is.
 fn mask(field: &str) -> Option<&'static str> {

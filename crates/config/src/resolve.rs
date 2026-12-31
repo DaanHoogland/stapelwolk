@@ -88,6 +88,18 @@ impl<S: Store + Sync, H: Hierarchy + Sync> Settings<S, H> {
         }
     }
 
+    /// The `value` column alone, without the default, as `ConfigurationDao.getValue` returns
+    /// it. Some CloudStack code reads settings this way instead of through `ConfigKey`.
+    pub async fn raw(&self, name: &str) -> Result<Option<String>, ConfigError> {
+        match self.store.global(name).await? {
+            None => Ok(None),
+            Some(row) if matches!(row.category.as_str(), "Hidden" | "Secure") => {
+                Err(ConfigError::Encrypted(name.into()))
+            }
+            Some(row) => Ok(row.value),
+        }
+    }
+
     /// The value at `scope` for the entity `id`, falling back as CloudStack does.
     pub async fn in_scope(&self, name: &str, scope: Scope, id: i64) -> Result<Option<String>, ConfigError> {
         let Some(row) = self.store.global(name).await? else {
@@ -294,6 +306,7 @@ mod tests {
         assert_eq!(block(s.global("a")).unwrap().as_deref(), Some("x"));
         assert_eq!(block(s.global("b")).unwrap().as_deref(), Some("d"));
         assert_eq!(block(s.global("missing")).unwrap(), None);
+        assert_eq!(block(s.raw("b")).unwrap(), None, "raw has no default");
     }
 
     #[test]
