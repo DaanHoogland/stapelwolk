@@ -67,8 +67,10 @@ early, and earn trust before it writes anything.
   row structs generated from `spec/schema/<version>.views.json` (the view column types,
   which the dump leaves out; `spec-extract db --only views`), queried as CloudStack's join
   DAOs do (`id IN (...)` in batches, unsorted).
-- [ ] `stapelwolk-accounting`: resource limits and counts (`resource_limit`,
-  `resource_count`, the `max.*` defaults), for `listDomains` and `listAccounts`.
+- [x] `stapelwolk-accounting`: untagged resource limits of domains and accounts as
+  `ResourceLimitManagerImpl` resolves them (own limit, ancestors below ROOT, the `max.*`
+  defaults, read live; see COMPATIBILITY.md).
+- [ ] Tagged limits (host and storage tags) for `listDomains` and `listAccounts`.
 - [ ] `listDomains`, then `listAccounts` (with users, roles and groups).
 - [ ] The authenticated API on port 8080 (signatures, sessions), the registry from
   `entityType` to table for UUID parameters, and the server's time zone for dates.

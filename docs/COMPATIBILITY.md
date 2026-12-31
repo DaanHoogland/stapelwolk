@@ -98,6 +98,16 @@ captured traffic from a reference cluster.
   `stapelwolk-usage` replaces it.
 - Prometheus exporter metric names.
 
+## Deliberate differences
+
+Where Stapelwolk behaves differently from CloudStack on purpose. Each is a change no client
+should depend on, made because CloudStack's behaviour is unsafe or not wanted there either.
+
+| Where | CloudStack | Stapelwolk | Why |
+|---|---|---|---|
+| Integration API (`integration.api.port`) | Listens on every interface | Listens on `127.0.0.1` unless `--integration-bind` says otherwise | It runs every request as root admin, without authentication |
+| Default resource limits (`max.domain.*`, `max.account.*`, `max.project.*`) | Read once at start-up; a change needs a restart | Read when a limit is resolved | Operators restart after a change anyway; the restart is not wanted behaviour |
+
 ## Compatibility levels
 
 These levels are the milestones in [ROADMAP.md](ROADMAP.md).
