@@ -21,7 +21,9 @@ fn allowed(layer: &str) -> Option<&'static [&'static str]> {
         "platform" | "spi" => &["foundation", "platform"],
         "driver" => &["foundation", "platform", "spi"],
         "domain" | "edge" => &["foundation", "platform", "spi", "domain"],
-        "app" | "test" => &["foundation", "platform", "spi", "domain", "edge", "driver"],
+        "app" => &["foundation", "platform", "spi", "domain", "edge", "driver"],
+        // Test crates may drive the composed server.
+        "test" => &["foundation", "platform", "spi", "domain", "edge", "driver", "app"],
         _ => return None,
     })
 }

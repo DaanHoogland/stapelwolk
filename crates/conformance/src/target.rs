@@ -6,7 +6,7 @@ use std::future::Future;
 
 use cloudstack_rs::{Client, Params};
 use stapelwolk_api::dispatch::{Call, Registry};
-use stapelwolk_api::params::EntityResolver;
+use stapelwolk_api::params::NoEntities;
 use stapelwolk_api::request::Server;
 
 use crate::scenario::{Format, Step};
@@ -82,15 +82,6 @@ impl Target for Remote {
 pub struct InProcess {
     registry: Registry,
     call: Call,
-}
-
-/// Finds no entities, like an empty database.
-struct NoEntities;
-
-impl EntityResolver for NoEntities {
-    fn id_by_uuid(&self, _entity_type: &str, _uuid: &str) -> Option<i64> {
-        None
-    }
 }
 
 impl InProcess {

@@ -51,7 +51,8 @@ pub struct Server<'a> {
 impl Server<'_> {
     /// Handles one request, given its parameters as sent (query string and form body).
     pub async fn handle(&self, pairs: &[(String, String)], call: &Call) -> HttpReply {
-        let value = |name: &str| pairs.iter().find(|(k, _)| k == name).map(|(_, v)| v.as_str());
+        // A repeated parameter: the last value counts, as in Java's parameter map.
+        let value = |name: &str| pairs.iter().rev().find(|(k, _)| k == name).map(|(_, v)| v.as_str());
         let json = value("response").is_some_and(|r| r.eq_ignore_ascii_case("json"));
         let error = |wrapper: &str, e: &CsError| error_reply(wrapper, e, json);
 

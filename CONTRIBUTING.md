@@ -115,6 +115,19 @@ STAPELWOLK_REFERENCE_DATABASE_URL=mysql://root@127.0.0.1:3306/cloud \
     cargo test -p stapelwolk-conformance --test reference_database -- --ignored
 ```
 
+## Running the server
+
+`stapelwolk-server` reads CloudStack's `db.properties` and serves the integration API on the
+database's `integration.api.port`, on `127.0.0.1` by default:
+
+```sh
+cargo run -p stapelwolk-server -- --db-properties /etc/cloudstack/management/db.properties \
+    [--integration-port 8096] [--integration-bind 127.0.0.1]
+cargo run -p stapelwolk-conformance -- compare --url http://127.0.0.1:8096/client/api
+```
+
+Do not run it on the same port as a Java management server.
+
 ## Specs
 
 `spec/` is generated. To refresh it or add a version, run `cargo xtask spec-extract`; see

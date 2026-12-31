@@ -91,12 +91,22 @@ pub struct ParamSpec {
     pub description: &'static str,
 }
 
-/// Translates entity UUIDs to internal ids.
-pub trait EntityResolver {
+/// Translates entity UUIDs to internal ids. Shared by concurrent requests, so `Send + Sync`.
+pub trait EntityResolver: Send + Sync {
     /// The internal id of the entity of `entity_type` (a response class such as
     /// `org.apache.cloudstack.api.response.ZoneResponse`) with this UUID, including removed
     /// entities, as `EntityManager.findByUuidIncludingRemoved` does.
     fn id_by_uuid(&self, entity_type: &str, uuid: &str) -> Option<i64>;
+}
+
+/// Finds no entity, as an empty database would. A stand-in until the registry from
+/// `entityType` to table (ADR 0005) exists: every UUID parameter is then "not found".
+pub struct NoEntities;
+
+impl EntityResolver for NoEntities {
+    fn id_by_uuid(&self, _entity_type: &str, _uuid: &str) -> Option<i64> {
+        None
+    }
 }
 
 /// What a parse needs besides the parameters.

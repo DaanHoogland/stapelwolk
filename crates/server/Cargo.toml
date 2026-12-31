@@ -14,5 +14,20 @@ layer = "app"
 [lints]
 workspace = true
 
+[lib]
+path = "src/lib.rs"
+
+[[bin]]
+name = "stapelwolk-server"
+path = "src/main.rs"
+
 [dependencies]
+axum.workspace = true
+stapelwolk-api.workspace = true
+stapelwolk-config.workspace = true
 stapelwolk-core.workspace = true
+stapelwolk-db.workspace = true
+stapelwolk-identity.workspace = true
+stapelwolk-network.workspace = true
+stapelwolk-storage.workspace = true
+tokio.workspace = true

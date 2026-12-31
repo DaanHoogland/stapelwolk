@@ -59,6 +59,12 @@ early, and earn trust before it writes anything.
   Handlers are async. On the reference's own database it matches the recordings in JSON, XML
   and the server default (`compare --in-process --database`).
 - [ ] The access check of `listCapabilities` when `domainid` names another domain.
+- [x] `stapelwolk-server` serves the integration API over HTTP (`axum`): `db.properties`, the
+  version gate, `integration.api.port`, the query-string-only listener of CloudStack. It
+  binds to `127.0.0.1` by default, unlike CloudStack. Over HTTP it matches the recordings of
+  the `capabilities` and `errors` scenarios.
+- [ ] The authenticated API on port 8080 (signatures, sessions), the registry from
+  `entityType` to table for UUID parameters, and the server's time zone for dates.
 - [x] Specs refreshed to the commit the reference server runs (`main` at `350b3a9`).
 
 ## Phase 1: Shadow (L0)
