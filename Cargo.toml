@@ -24,6 +24,8 @@ stapelwolk-api = { path = "crates/api" }
 stapelwolk-codegen = { path = "crates/codegen" }
 serde_json = "1"
 serde = { version = "1", features = ["derive"] }
+sqlx = { version = "0.8.6", default-features = false, features = ["mysql", "runtime-tokio", "tls-rustls-ring-webpki", "chrono"] }
+sea-query = { version = "1.0.2", default-features = false, features = ["backend-mysql", "backend-postgres", "with-chrono"] }
 cloudstack-rs = { git = "https://github.com/DaanHoogland/cloudstack-rs", tag = "v0.2.0" }
 tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
 

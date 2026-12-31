@@ -16,9 +16,13 @@ early, and earn trust before it writes anything.
 - [x] CI: fmt, clippy, tests, `xtask check`, the minimum Rust version, a DCO sign-off check
   and `cargo-deny` ([ADR 0007](adr/0007-licence-and-trademarks.md)), and the schema spec
   loaded into MySQL 8.0 and 8.4 and MariaDB 10.11 and 11.4.
-- [ ] Sea-query identifiers generated from `spec/schema` at build time, and
+- [x] Sea-query identifiers generated from `spec/schema` at build time, and
   `xtask check-tables` for table ownership ([ADR 0003](adr/0003-data-access.md),
   [ADR 0005](adr/0005-generated-api-types.md)).
+- [x] `stapelwolk-db`: a `sqlx` MySQL pool opened from `db.properties`, the schema-version
+  gate, and `sea-query` statements run with their values bound. Tested against MySQL 8.0
+  and 8.4 and MariaDB 10.11 and 11.4 in CI.
+- [ ] Encrypted `db.cloud.password` (`ENC(...)`), with the key from `stapelwolk-crypto`.
 - [x] Response object names in the API spec, extracted from `setObjectName(...)` calls and
   `super("...")` constructors ([ADR 0005](adr/0005-generated-api-types.md)).
 - [ ] `spec/api/24.0.0/object-names.manual.json` filled in for the 75 command classes where the

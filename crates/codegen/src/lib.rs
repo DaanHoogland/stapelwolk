@@ -5,12 +5,14 @@
 //! include the output from `OUT_DIR`; nothing generated is committed.
 //!
 //! The output is plain Rust source. It refers to the runtime types of the crate that
-//! includes it, under `crate::response`, `crate::params` and `crate::dispatch`.
+//! includes it, under `crate::response`, `crate::params` and `crate::dispatch`; the table
+//! identifiers refer to `sea_query`.
 
 mod commands;
 mod responses;
 mod rust;
 mod spec;
+pub mod tables;
 
 pub use commands::commands;
 pub use responses::responses;

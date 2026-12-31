@@ -10,8 +10,18 @@ publish.workspace = true
 
 [package.metadata.stapelwolk]
 layer = "platform"
+# The schema-version gate reads `version`.
+tables = ["cloud.version"]
 
 [lints]
 workspace = true
 
 [dependencies]
+sea-query.workspace = true
+sqlx.workspace = true
+
+[build-dependencies]
+stapelwolk-codegen.workspace = true
+
+[dev-dependencies]
+tokio.workspace = true

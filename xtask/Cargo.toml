@@ -12,3 +12,4 @@ workspace = true
 
 [dependencies]
 serde_json = "1"
+stapelwolk-codegen.workspace = true

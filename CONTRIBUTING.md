@@ -22,7 +22,10 @@ the alias in `.cargo/config.toml`. It is never published.
 
 - Respect the dependency rules in [docs/MODULES.md](docs/MODULES.md). A domain crate never
   depends on another domain's implementation, and a driver never depends on a domain crate.
-- A crate only queries the tables it owns. Read models for the API are owned by `api`.
+- A crate only queries the tables it owns. Read models for the API are owned by `api`. A
+  crate declares its tables in `[package.metadata.stapelwolk]`, for example
+  `tables = ["cloud.configuration"]`, uses them through `stapelwolk_db::tables`, and
+  `cargo xtask check-tables` enforces this.
 - No hypervisor, storage or network vendor checks in core code. Add a capability to the
   `spi` trait instead.
 - A change that touches an external boundary (API, schema, agent protocol, settings) needs a
@@ -48,13 +51,26 @@ the alias in `.cargo/config.toml`. It is never published.
 cargo fmt --check
 cargo clippy --all-targets -- -D warnings
 cargo test
-cargo xtask check          # check-deps + check-headers
+cargo xtask check          # check-deps + check-headers + check-tables
 ```
 
 CI (`.github/workflows/ci.yml`) runs these, plus `cargo check` on the minimum Rust version,
 `cargo deny check` (dependency licences, advisories and sources, configured in `deny.toml`),
 the sign-off check (`.github/scripts/check-signoff.sh <base> <head>`), and a load of
 `spec/schema` into each supported database version.
+
+## Database tests
+
+`stapelwolk-db`'s tests against a real database are ignored by default. Point them at a
+MySQL or MariaDB with the CloudStack schema; they only read, unless
+`STAPELWOLK_TEST_DATABASE_WRITE=1` allows a test that inserts and deletes one row:
+
+```sh
+STAPELWOLK_TEST_DATABASE_URL=mysql://root@127.0.0.1:3306/cloud \
+    cargo test -p stapelwolk-db --test mysql -- --ignored
+```
+
+CI runs them, with writes, against every supported engine version.
 
 ## Generated code
 

@@ -51,4 +51,11 @@ unknown-git = "deny"
 allow-git = ["https://github.com/DaanHoogland/cloudstack-rs"]
 
 [advisories]
+ignore = [
+    # Marvin: a timing side channel in RSA *decryption*; rsa has no fixed release. It reaches
+    # us only through sqlx-mysql, which uses rsa to *encrypt* the password with the server's
+    # public key (caching_sha2_password over a non-TLS connection), a path the advisory does
+    # not affect. Revisit when rsa ships a fix.
+    { id = "RUSTSEC-2023-0071", reason = "rsa is only used for encryption, by sqlx-mysql" },
+]
 yanked = "deny"
