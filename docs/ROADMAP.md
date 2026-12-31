@@ -59,7 +59,7 @@ early, and earn trust before it writes anything.
   Handlers are async. On the reference's own database it matches the recordings in JSON, XML
   and the server default (`compare --in-process --database`).
 - [ ] The access check of `listCapabilities` when `domainid` names another domain.
-- [ ] Specs refreshed to the commit the reference server runs (now `main` at `350b3a9`).
+- [x] Specs refreshed to the commit the reference server runs (`main` at `350b3a9`).
 
 ## Phase 1: Shadow (L0)
 

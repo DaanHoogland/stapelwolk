@@ -68,8 +68,8 @@
     }
   ],
   "origin": {
-    "commit": "85ca17a4d700113ba9837b4a1a11ff805cd7d244",
-    "ref": "85ca17a",
+    "commit": "350b3a9383af541e2cf0f59140b650c16bab8812",
+    "ref": "350b3a9",
     "repository": "apache/cloudstack",
     "snapshot": true,
     "version": "24.0.0"

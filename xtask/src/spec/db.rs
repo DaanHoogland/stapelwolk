@@ -144,8 +144,12 @@ fn strip_definer(line: &str) -> String {
     s
 }
 
+/// Settings whose default CloudStack generates for each installation, so the default is an
+/// instance detail rather than part of the contract.
+const PER_INSTALL: &[&str] = &["custom.cs.identifier"];
+
 /// Rows of `cloud.configuration` without instance state: `value` and `updated` are dropped, and
-/// the default of hidden or secure settings is withheld.
+/// the default of hidden or secure settings, and of [`PER_INSTALL`] ones, is withheld.
 pub fn settings(conn: &[String]) -> Result<Vec<Value>, String> {
     let out = run(
         "mysql",
@@ -174,7 +178,11 @@ pub fn settings(conn: &[String]) -> Result<Vec<Value>, String> {
             };
             row.insert(col.to_string(), v);
         }
-        if matches!(row.get("category").and_then(Value::as_str), Some("Hidden" | "Secure")) {
+        let per_install = row
+            .get("name")
+            .and_then(Value::as_str)
+            .is_some_and(|n| PER_INSTALL.contains(&n));
+        if per_install || matches!(row.get("category").and_then(Value::as_str), Some("Hidden" | "Secure")) {
             row.insert("default_value".into(), Value::Null);
         }
         rows.push(Value::Object(row));

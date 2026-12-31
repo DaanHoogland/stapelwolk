@@ -93,7 +93,7 @@ tables created later in the file:
 
 | Version | api | agent | schema | settings |
 |---|---|---|---|---|
-| 24.0.0 (snapshot of `main` at `85ca17a`) | yes | yes | yes | yes |
+| 24.0.0 (snapshot of `main` at `350b3a9`) | yes | yes | yes | yes |
 
 The schema comes from a database deployed with `deploydb` from that same commit.
 
@@ -109,14 +109,20 @@ management server starts, so a database fresh from `deploydb` holds about 140 ro
    'client/target/lib/*:client/target/cloud-client-ui-<version>.jar:<conf>'
    org.apache.cloudstack.ServerDaemon`, from the repository root, with Java 11 and the
    generated `client/target/conf` (with `webapp.dir` set to
-   `client/target/classes/META-INF/webapp`).
+   `client/target/classes/META-INF/webapp`, and `access.log` and the log4j files pointed at a
+   writable directory). On Java 17 the server needs the `--add-opens` flags its packages
+   pass; Java 11 needs none.
 3. The developer prefill creates a few rows before the server does, and the server then leaves
    their descriptions empty. Those rows were deleted and the server started once more, so
    that CloudStack recreated the ones it declares. `developer` and `init` were not recreated:
-   they are not CloudStack settings.
-4. `spec-extract db --only settings`.
+   they are not CloudStack settings. For `350b3a9` this was done on a copy of the deployed
+   databases in a scratch MySQL, so that the reference database the conformance recordings
+   come from stayed as it was.
+4. `spec-extract db` (schema and settings).
 
-Result: 1084 settings, all with a description.
+Result: 1093 settings, all with a description. The default of `custom.cs.identifier`, which
+CloudStack generates for each installation, is withheld like those of hidden and secure
+settings.
 
 The 24.0.0 API spec was checked against a `listApis` dump from an older `main` build. For
 the 5296 parameters both contain, types and lengths match exactly, and no parameter in the

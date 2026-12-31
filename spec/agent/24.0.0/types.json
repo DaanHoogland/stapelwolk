@@ -1,7 +1,7 @@
 {
   "origin": {
-    "commit": "85ca17a4d700113ba9837b4a1a11ff805cd7d244",
-    "ref": "85ca17a",
+    "commit": "350b3a9383af541e2cf0f59140b650c16bab8812",
+    "ref": "350b3a9",
     "repository": "apache/cloudstack",
     "snapshot": true,
     "version": "24.0.0"
@@ -198,6 +198,14 @@
           "name": "destPoolType",
           "types": [
             "com.cloud.storage.Storage$StoragePoolType"
+          ]
+        },
+        {
+          "field": "destPoolInformation",
+          "javaType": "StoragePoolInformation",
+          "name": "destPoolInformation",
+          "types": [
+            "com.cloud.storage.StoragePoolInformation"
           ]
         }
       ],
@@ -2822,6 +2830,12 @@
           "field": "networkSegmentName",
           "javaType": "String",
           "name": "networkSegmentName",
+          "types": []
+        },
+        {
+          "field": "multiqueueNumber",
+          "javaType": "Integer",
+          "name": "multiqueueNumber",
           "types": []
         },
         {
@@ -6361,6 +6375,65 @@
       "fields": [],
       "implements": [],
       "kind": "enum",
+      "polymorphic": false
+    },
+    {
+      "class": "com.cloud.storage.StoragePoolInformation",
+      "extends": null,
+      "fields": [
+        {
+          "field": "name",
+          "javaType": "String",
+          "name": "name",
+          "types": []
+        },
+        {
+          "field": "host",
+          "javaType": "String",
+          "name": "host",
+          "types": []
+        },
+        {
+          "field": "port",
+          "javaType": "int",
+          "name": "port",
+          "types": []
+        },
+        {
+          "field": "path",
+          "javaType": "String",
+          "name": "path",
+          "types": []
+        },
+        {
+          "field": "userInfo",
+          "javaType": "String",
+          "name": "userInfo",
+          "types": []
+        },
+        {
+          "field": "type",
+          "javaType": "boolean",
+          "name": "type",
+          "types": []
+        },
+        {
+          "field": "poolType",
+          "javaType": "Storage.StoragePoolType",
+          "name": "poolType",
+          "types": [
+            "com.cloud.storage.Storage$StoragePoolType"
+          ]
+        },
+        {
+          "field": "details",
+          "javaType": "Map<String, String>",
+          "name": "details",
+          "types": []
+        }
+      ],
+      "implements": [],
+      "kind": "class",
       "polymorphic": false
     },
     {

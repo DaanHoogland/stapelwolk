@@ -109,9 +109,9 @@ jobs:
              GROUP BY routine_schema;" | sort > counts.txt
           cat counts.txt
           diff -u - counts.txt <<'EOF'
-          cloud BASE TABLE 354
+          cloud BASE TABLE 357
           cloud ROUTINE 22
-          cloud VIEW 40
+          cloud VIEW 41
           cloud_usage BASE TABLE 32
           cloud_usage ROUTINE 5
           cloud_usage VIEW 2

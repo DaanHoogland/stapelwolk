@@ -134,9 +134,11 @@ fn param_spec(p: &Value) -> Result<String, String> {
         .flatten()
         .filter_map(Value::as_str)
         .map(|v| match v {
-            "NotNullOrEmpty" | "PositiveNumber" | "UuidString" | "RFCComplianceDomainName" | "SafeCommandOptions" => {
-                Ok(format!("Validator::{v}"))
-            }
+            "NotNullOrEmpty"
+            | "PositiveNumber"
+            | "UuidString"
+            | "RFCComplianceDomainName"
+            | "SafeMountCommandOptions" => Ok(format!("Validator::{v}")),
             other => Err(format!("unknown validator `{other}`")),
         })
         .collect::<Result<_, _>>()?;

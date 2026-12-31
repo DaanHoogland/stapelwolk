@@ -59,8 +59,8 @@ pub enum Validator {
     UuidString,
     /// A valid host name label (`STRING` parameters).
     RFCComplianceDomainName,
-    /// No shell-like content (`STRING` parameters).
-    SafeCommandOptions,
+    /// A list of mount options with no shell-like content (`STRING` parameters).
+    SafeMountCommandOptions,
 }
 
 /// What the parser needs to know about a parameter: its `@Parameter` annotation.
@@ -436,8 +436,8 @@ fn validate(spec: &ParamSpec, value: &ParamValue, cx: &ParseContext<'_>) -> Resu
                 let detail = "it can contain ASCII letters 'a' through 'z', the digits '0' through '9', and the hyphen ('-'), must be between 1 and 63 characters long, and can't start or end with \"-\" and can't start with digit";
                 return Err(wrapped(cx, &invalid_arg(spec.name, detail).text));
             }
-            (Validator::SafeCommandOptions, ParamType::String) => {
-                if let Some(detail) = unsafe_command_options(&text) {
+            (Validator::SafeMountCommandOptions, ParamType::String) => {
+                if let Some(detail) = unsafe_mount_options(&text) {
                     return Err(wrapped(cx, &invalid_arg(spec.name, detail).text));
                 }
             }
@@ -516,13 +516,24 @@ fn is_host_name_label(s: &str) -> bool {
         && !s.starts_with(|c: char| c.is_ascii_digit())
 }
 
-/// `ApiArgValidator.validateSafeCommandOptions`: the detail text if the value is unsafe.
-fn unsafe_command_options(s: &str) -> Option<&'static str> {
-    if s.trim().is_empty() {
+/// `ApiArgValidator.validateSafeMountCommandOptions`: the detail text if the value is unsafe.
+/// An empty value is allowed; otherwise every comma-separated option must be `key` or
+/// `key=value`, keys from `[A-Za-z0-9_.-]` and values also from `+:/@!#%^~=`.
+fn unsafe_mount_options(s: &str) -> Option<&'static str> {
+    if s.is_empty() {
         return None;
     }
-    let allowed = |c: char| c.is_ascii_alphanumeric() || ",._=:/+-".contains(c) || c.is_whitespace();
-    if !s.chars().all(allowed) {
+    let key_char = |c: char| c.is_ascii_alphanumeric() || "_.-".contains(c);
+    let value_char = |c: char| key_char(c) || "+:/@!#%^~=".contains(c);
+    let safe_option = |o: &str| {
+        let (key, value) = match o.split_once('=') {
+            Some((k, v)) => (k, Some(v)),
+            None => (o, None),
+        };
+        !key.is_empty() && key.chars().all(key_char) && value.is_none_or(|v| v.chars().all(value_char))
+    };
+    // `split(",", -1)` keeps empty options, which do not match.
+    if !s.split(',').all(safe_option) {
         return Some("contains unsupported or unsafe characters");
     }
     let lower = s.to_lowercase();
@@ -774,11 +785,19 @@ mod tests {
         assert!(is_host_name_label("web-01"));
         assert!(!is_host_name_label("1web"));
         assert!(!is_host_name_label("-web"));
-        assert_eq!(unsafe_command_options("a=b c"), None);
+        assert_eq!(unsafe_mount_options(""), None);
         assert_eq!(
-            unsafe_command_options("a;b"),
-            Some("contains unsupported or unsafe characters")
+            unsafe_mount_options("vers=3,username=user@domain,password=p!#%^~"),
+            None
         );
+        assert_eq!(unsafe_mount_options("ro,soft"), None);
+        for bad in [" ", "a b", "a,,b", "a,", "=x", "a;b", "k=v;"] {
+            assert_eq!(
+                unsafe_mount_options(bad),
+                Some("contains unsupported or unsafe characters"),
+                "{bad}"
+            );
+        }
     }
 
     #[test]

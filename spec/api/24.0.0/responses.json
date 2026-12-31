@@ -1,7 +1,7 @@
 {
   "origin": {
-    "commit": "85ca17a4d700113ba9837b4a1a11ff805cd7d244",
-    "ref": "85ca17a",
+    "commit": "350b3a9383af541e2cf0f59140b650c16bab8812",
+    "ref": "350b3a9",
     "repository": "apache/cloudstack",
     "snapshot": true,
     "version": "24.0.0"
@@ -4667,6 +4667,21 @@
           }
         },
         {
+          "field": "cancellable",
+          "javaType": "Boolean",
+          "name": "cancellable",
+          "param": {
+            "authorized": [],
+            "description": "True if a job running this API can be cancelled with cancelAsyncJob",
+            "includeInApiDoc": true,
+            "isSensitive": false,
+            "name": "",
+            "propName": "",
+            "responseObject": "Object",
+            "since": "24.0"
+          }
+        },
+        {
           "field": "related",
           "javaType": "String",
           "name": "related",
@@ -5728,6 +5743,21 @@
       "extends": "org.apache.cloudstack.api.BaseResponse",
       "fields": [
         {
+          "field": "id",
+          "javaType": "String",
+          "name": "id",
+          "param": {
+            "authorized": [],
+            "description": "The ID of the async job",
+            "includeInApiDoc": true,
+            "isSensitive": false,
+            "name": "",
+            "propName": "",
+            "responseObject": "Object",
+            "since": "24.0"
+          }
+        },
+        {
           "field": "accountId",
           "javaType": "String",
           "name": "accountid",
@@ -5770,6 +5800,21 @@
             "propName": "",
             "responseObject": "Object",
             "since": ""
+          }
+        },
+        {
+          "field": "domain",
+          "javaType": "String",
+          "name": "domain",
+          "param": {
+            "authorized": [],
+            "description": "The domain name that executed the async command",
+            "includeInApiDoc": true,
+            "isSensitive": false,
+            "name": "",
+            "propName": "",
+            "responseObject": "Object",
+            "since": "24.0"
           }
         },
         {
@@ -5908,6 +5953,66 @@
           }
         },
         {
+          "field": "cancelRequested",
+          "javaType": "Boolean",
+          "name": "cancelrequested",
+          "param": {
+            "authorized": [],
+            "description": "True once the job's cancellation has been requested",
+            "includeInApiDoc": true,
+            "isSensitive": false,
+            "name": "",
+            "propName": "",
+            "responseObject": "Object",
+            "since": "24.0"
+          }
+        },
+        {
+          "field": "cancelReason",
+          "javaType": "String",
+          "name": "cancelreason",
+          "param": {
+            "authorized": [],
+            "description": "Who requested the job cancellation and through which management server",
+            "includeInApiDoc": true,
+            "isSensitive": false,
+            "name": "",
+            "propName": "",
+            "responseObject": "Object",
+            "since": "24.0"
+          }
+        },
+        {
+          "field": "cancellable",
+          "javaType": "Boolean",
+          "name": "cancellable",
+          "param": {
+            "authorized": [],
+            "description": "True if the job can be cancelled with cancelAsyncJob; a cancel may still be refused while the running job cannot be cancelled",
+            "includeInApiDoc": true,
+            "isSensitive": false,
+            "name": "",
+            "propName": "",
+            "responseObject": "Object",
+            "since": "24.0"
+          }
+        },
+        {
+          "field": "jobInstanceName",
+          "javaType": "String",
+          "name": "jobinstancename",
+          "param": {
+            "authorized": [],
+            "description": "The name of the Instance/entity object related to the job",
+            "includeInApiDoc": true,
+            "isSensitive": false,
+            "name": "",
+            "propName": "",
+            "responseObject": "Object",
+            "since": "24.0"
+          }
+        },
+        {
           "field": "managementServerId",
           "javaType": "String",
           "name": "managementserverid",
@@ -5935,6 +6040,51 @@
             "propName": "",
             "responseObject": "Object",
             "since": "4.21.0"
+          }
+        },
+        {
+          "field": "initManagementServerName",
+          "javaType": "String",
+          "name": "initmanagementservername",
+          "param": {
+            "authorized": [],
+            "description": "The name of the management server that initiated the job",
+            "includeInApiDoc": true,
+            "isSensitive": false,
+            "name": "",
+            "propName": "",
+            "responseObject": "Object",
+            "since": "24.0"
+          }
+        },
+        {
+          "field": "executingManagementServerName",
+          "javaType": "String",
+          "name": "executingmanagementservername",
+          "param": {
+            "authorized": [],
+            "description": "The name of the management server executing the job",
+            "includeInApiDoc": true,
+            "isSensitive": false,
+            "name": "",
+            "propName": "",
+            "responseObject": "Object",
+            "since": "24.0"
+          }
+        },
+        {
+          "field": "completeManagementServerName",
+          "javaType": "String",
+          "name": "completemanagementservername",
+          "param": {
+            "authorized": [],
+            "description": "The name of the management server that completed the job",
+            "includeInApiDoc": true,
+            "isSensitive": false,
+            "name": "",
+            "propName": "",
+            "responseObject": "Object",
+            "since": "24.0"
           }
         },
         {
@@ -15832,6 +15982,36 @@
             "propName": "",
             "responseObject": "Object",
             "since": ""
+          }
+        },
+        {
+          "field": "errorTextKey",
+          "javaType": "String",
+          "name": "errortextkey",
+          "param": {
+            "authorized": [],
+            "description": "the key for the text associated with this error",
+            "includeInApiDoc": true,
+            "isSensitive": false,
+            "name": "",
+            "propName": "",
+            "responseObject": "Object",
+            "since": "4.22.3"
+          }
+        },
+        {
+          "field": "errorMetadata",
+          "javaType": "Map<String, String>",
+          "name": "errormetadata",
+          "param": {
+            "authorized": [],
+            "description": "the metadata associated with this error",
+            "includeInApiDoc": true,
+            "isSensitive": false,
+            "name": "",
+            "propName": "",
+            "responseObject": "Object",
+            "since": "4.22.3"
           }
         }
       ],
@@ -28930,6 +29110,36 @@
             "responseObject": "Object",
             "since": ""
           }
+        },
+        {
+          "field": "publicMultiqueueNumber",
+          "javaType": "Integer",
+          "name": "publicmultiqueuenumber",
+          "param": {
+            "authorized": [],
+            "description": "Multiqueue number for the public NIC of VRs belonging to isolated networks.",
+            "includeInApiDoc": true,
+            "isSensitive": false,
+            "name": "",
+            "propName": "",
+            "responseObject": "Object",
+            "since": "24.0"
+          }
+        },
+        {
+          "field": "privateMultiqueueNumber",
+          "javaType": "Integer",
+          "name": "privatemultiqueuenumber",
+          "param": {
+            "authorized": [],
+            "description": "Multiqueue number for the private NICs of VRs belonging to isolated networks and VPC tiers.",
+            "includeInApiDoc": true,
+            "isSensitive": false,
+            "name": "",
+            "propName": "",
+            "responseObject": "Object",
+            "since": "24.0"
+          }
         }
       ],
       "objectNames": [
@@ -30161,6 +30371,21 @@
           }
         },
         {
+          "field": "networkRate",
+          "javaType": "Integer",
+          "name": "networkrate",
+          "param": {
+            "authorized": [],
+            "description": "Network rate (in Mb/s) configured for the Guest interface of this network; -1 if unlimited",
+            "includeInApiDoc": true,
+            "isSensitive": false,
+            "name": "",
+            "propName": "",
+            "responseObject": "Object",
+            "since": "24.0.0"
+          }
+        },
+        {
           "field": "ipv6Dns1",
           "javaType": "String",
           "name": "ip6dns1",
@@ -30946,6 +31171,21 @@
             "propName": "",
             "responseObject": "Object",
             "since": "4.18.0"
+          }
+        },
+        {
+          "field": "networkRate",
+          "javaType": "Integer",
+          "name": "networkrate",
+          "param": {
+            "authorized": [],
+            "description": "Network rate (in Mb/s) configured for the NIC; -1 if unlimited",
+            "includeInApiDoc": true,
+            "isSensitive": false,
+            "name": "",
+            "propName": "",
+            "responseObject": "Object",
+            "since": "24.0.0"
           }
         },
         {
@@ -32876,6 +33116,21 @@
             "propName": "",
             "responseObject": "Object",
             "since": ""
+          }
+        },
+        {
+          "field": "description",
+          "javaType": "String",
+          "name": "description",
+          "param": {
+            "authorized": [],
+            "description": "The description of the private gateway",
+            "includeInApiDoc": true,
+            "isSensitive": false,
+            "name": "",
+            "propName": "",
+            "responseObject": "Object",
+            "since": "24.0.0"
           }
         }
       ],
@@ -36295,6 +36550,504 @@
       ],
       "objectNames": [
         "<commandresponse>"
+      ]
+    },
+    {
+      "class": "org.apache.cloudstack.api.response.ResourceAlertResponse",
+      "extends": "org.apache.cloudstack.api.BaseResponse",
+      "fields": [
+        {
+          "field": "id",
+          "javaType": "String",
+          "name": "id",
+          "param": {
+            "authorized": [],
+            "description": "the ID of the fired alert",
+            "includeInApiDoc": true,
+            "isSensitive": false,
+            "name": "",
+            "propName": "",
+            "responseObject": "Object",
+            "since": ""
+          }
+        },
+        {
+          "field": "alertRuleId",
+          "javaType": "String",
+          "name": "alertruleid",
+          "param": {
+            "authorized": [],
+            "description": "the ID of the rule that triggered this alert",
+            "includeInApiDoc": true,
+            "isSensitive": false,
+            "name": "",
+            "propName": "",
+            "responseObject": "Object",
+            "since": ""
+          }
+        },
+        {
+          "field": "resourceId",
+          "javaType": "String",
+          "name": "resourceid",
+          "param": {
+            "authorized": [],
+            "description": "the ID of the resource that triggered this alert",
+            "includeInApiDoc": true,
+            "isSensitive": false,
+            "name": "",
+            "propName": "",
+            "responseObject": "Object",
+            "since": ""
+          }
+        },
+        {
+          "field": "resourceName",
+          "javaType": "String",
+          "name": "resourcename",
+          "param": {
+            "authorized": [],
+            "description": "name of the resource that triggered the alert",
+            "includeInApiDoc": true,
+            "isSensitive": false,
+            "name": "",
+            "propName": "",
+            "responseObject": "Object",
+            "since": ""
+          }
+        },
+        {
+          "field": "resourceType",
+          "javaType": "String",
+          "name": "resourcetype",
+          "param": {
+            "authorized": [],
+            "description": "type of the resource that triggered the alert",
+            "includeInApiDoc": true,
+            "isSensitive": false,
+            "name": "",
+            "propName": "",
+            "responseObject": "Object",
+            "since": ""
+          }
+        },
+        {
+          "field": "alertRuleName",
+          "javaType": "String",
+          "name": "alertrulename",
+          "param": {
+            "authorized": [],
+            "description": "name of the alert rule",
+            "includeInApiDoc": true,
+            "isSensitive": false,
+            "name": "",
+            "propName": "",
+            "responseObject": "Object",
+            "since": ""
+          }
+        },
+        {
+          "field": "metricType",
+          "javaType": "String",
+          "name": "metrictype",
+          "param": {
+            "authorized": [],
+            "description": "the metric that crossed the threshold",
+            "includeInApiDoc": true,
+            "isSensitive": false,
+            "name": "",
+            "propName": "",
+            "responseObject": "Object",
+            "since": ""
+          }
+        },
+        {
+          "field": "metricValue",
+          "javaType": "double",
+          "name": "metricvalue",
+          "param": {
+            "authorized": [],
+            "description": "the observed metric value at the time of firing",
+            "includeInApiDoc": true,
+            "isSensitive": false,
+            "name": "",
+            "propName": "",
+            "responseObject": "Object",
+            "since": ""
+          }
+        },
+        {
+          "field": "severity",
+          "javaType": "String",
+          "name": "severity",
+          "param": {
+            "authorized": [],
+            "description": "the severity of the alert",
+            "includeInApiDoc": true,
+            "isSensitive": false,
+            "name": "",
+            "propName": "",
+            "responseObject": "Object",
+            "since": ""
+          }
+        },
+        {
+          "field": "message",
+          "javaType": "String",
+          "name": "message",
+          "param": {
+            "authorized": [],
+            "description": "the alert message",
+            "includeInApiDoc": true,
+            "isSensitive": false,
+            "name": "",
+            "propName": "",
+            "responseObject": "Object",
+            "since": ""
+          }
+        },
+        {
+          "field": "alertTimestamp",
+          "javaType": "Date",
+          "name": "alerttimestamp",
+          "param": {
+            "authorized": [],
+            "description": "the time the alert was fired",
+            "includeInApiDoc": true,
+            "isSensitive": false,
+            "name": "",
+            "propName": "",
+            "responseObject": "Object",
+            "since": ""
+          }
+        }
+      ],
+      "objectNames": [
+        "resourcealert"
+      ]
+    },
+    {
+      "class": "org.apache.cloudstack.api.response.ResourceAlertRuleResponse",
+      "extends": "org.apache.cloudstack.api.BaseResponse",
+      "fields": [
+        {
+          "field": "id",
+          "javaType": "String",
+          "name": "id",
+          "param": {
+            "authorized": [],
+            "description": "the ID of the alert rule",
+            "includeInApiDoc": true,
+            "isSensitive": false,
+            "name": "",
+            "propName": "",
+            "responseObject": "Object",
+            "since": ""
+          }
+        },
+        {
+          "field": "name",
+          "javaType": "String",
+          "name": "name",
+          "param": {
+            "authorized": [],
+            "description": "the name of the alert rule",
+            "includeInApiDoc": true,
+            "isSensitive": false,
+            "name": "",
+            "propName": "",
+            "responseObject": "Object",
+            "since": ""
+          }
+        },
+        {
+          "field": "resourceType",
+          "javaType": "String",
+          "name": "resourcetype",
+          "param": {
+            "authorized": [],
+            "description": "the type of resource this rule monitors",
+            "includeInApiDoc": true,
+            "isSensitive": false,
+            "name": "",
+            "propName": "",
+            "responseObject": "Object",
+            "since": ""
+          }
+        },
+        {
+          "field": "resourceId",
+          "javaType": "String",
+          "name": "resourceid",
+          "param": {
+            "authorized": [],
+            "description": "the specific resource ID; absent for generic rules",
+            "includeInApiDoc": true,
+            "isSensitive": false,
+            "name": "",
+            "propName": "",
+            "responseObject": "Object",
+            "since": ""
+          }
+        },
+        {
+          "field": "resourceName",
+          "javaType": "String",
+          "name": "resourcename",
+          "param": {
+            "authorized": [],
+            "description": "name of the resource the rule watches",
+            "includeInApiDoc": true,
+            "isSensitive": false,
+            "name": "",
+            "propName": "",
+            "responseObject": "Object",
+            "since": ""
+          }
+        },
+        {
+          "field": "metric",
+          "javaType": "String",
+          "name": "metric",
+          "param": {
+            "authorized": [],
+            "description": "the metric being monitored",
+            "includeInApiDoc": true,
+            "isSensitive": false,
+            "name": "",
+            "propName": "",
+            "responseObject": "Object",
+            "since": ""
+          }
+        },
+        {
+          "field": "condition",
+          "javaType": "String",
+          "name": "condition",
+          "param": {
+            "authorized": [],
+            "description": "the comparison operator (GT, GTE, LT, LTE, EQ)",
+            "includeInApiDoc": true,
+            "isSensitive": false,
+            "name": "",
+            "propName": "",
+            "responseObject": "Object",
+            "since": ""
+          }
+        },
+        {
+          "field": "threshold",
+          "javaType": "double",
+          "name": "threshold",
+          "param": {
+            "authorized": [],
+            "description": "the threshold value that triggers this rule",
+            "includeInApiDoc": true,
+            "isSensitive": false,
+            "name": "",
+            "propName": "",
+            "responseObject": "Object",
+            "since": ""
+          }
+        },
+        {
+          "field": "severity",
+          "javaType": "String",
+          "name": "severity",
+          "param": {
+            "authorized": [],
+            "description": "the severity of the alert (CRITICAL, HIGH, MEDIUM, LOW)",
+            "includeInApiDoc": true,
+            "isSensitive": false,
+            "name": "",
+            "propName": "",
+            "responseObject": "Object",
+            "since": ""
+          }
+        },
+        {
+          "field": "message",
+          "javaType": "String",
+          "name": "message",
+          "param": {
+            "authorized": [],
+            "description": "the message sent with the alert",
+            "includeInApiDoc": true,
+            "isSensitive": false,
+            "name": "",
+            "propName": "",
+            "responseObject": "Object",
+            "since": ""
+          }
+        },
+        {
+          "field": "email",
+          "javaType": "boolean",
+          "name": "email",
+          "param": {
+            "authorized": [],
+            "description": "whether email notification is enabled for this rule",
+            "includeInApiDoc": true,
+            "isSensitive": false,
+            "name": "",
+            "propName": "",
+            "responseObject": "Object",
+            "since": ""
+          }
+        },
+        {
+          "field": "resetInterval",
+          "javaType": "int",
+          "name": "resetinterval",
+          "param": {
+            "authorized": [],
+            "description": "minimum seconds between repeat firings of this rule",
+            "includeInApiDoc": true,
+            "isSensitive": false,
+            "name": "",
+            "propName": "",
+            "responseObject": "Object",
+            "since": ""
+          }
+        },
+        {
+          "field": "state",
+          "javaType": "String",
+          "name": "state",
+          "param": {
+            "authorized": [],
+            "description": "Enabled or Disabled; disabled rules are not checked",
+            "includeInApiDoc": true,
+            "isSensitive": false,
+            "name": "",
+            "propName": "",
+            "responseObject": "Object",
+            "since": ""
+          }
+        },
+        {
+          "field": "webhookIds",
+          "javaType": "List<String>",
+          "name": "webhookids",
+          "param": {
+            "authorized": [],
+            "description": "UUIDs of webhooks the rule delivers alerts to",
+            "includeInApiDoc": true,
+            "isSensitive": false,
+            "name": "",
+            "propName": "",
+            "responseObject": "Object",
+            "since": ""
+          }
+        },
+        {
+          "field": "webhookNames",
+          "javaType": "List<String>",
+          "name": "webhooknames",
+          "param": {
+            "authorized": [],
+            "description": "names of webhooks the rule delivers alerts to",
+            "includeInApiDoc": true,
+            "isSensitive": false,
+            "name": "",
+            "propName": "",
+            "responseObject": "Object",
+            "since": ""
+          }
+        },
+        {
+          "field": "accountName",
+          "javaType": "String",
+          "name": "account",
+          "param": {
+            "authorized": [],
+            "description": "the account that owns this rule",
+            "includeInApiDoc": true,
+            "isSensitive": false,
+            "name": "",
+            "propName": "",
+            "responseObject": "Object",
+            "since": ""
+          }
+        },
+        {
+          "field": "domainId",
+          "javaType": "String",
+          "name": "domainid",
+          "param": {
+            "authorized": [],
+            "description": "the ID of the domain this rule belongs to",
+            "includeInApiDoc": true,
+            "isSensitive": false,
+            "name": "",
+            "propName": "",
+            "responseObject": "Object",
+            "since": ""
+          }
+        },
+        {
+          "field": "projectId",
+          "javaType": "String",
+          "name": "projectid",
+          "param": {
+            "authorized": [],
+            "description": "the project id of the rule",
+            "includeInApiDoc": true,
+            "isSensitive": false,
+            "name": "",
+            "propName": "",
+            "responseObject": "Object",
+            "since": ""
+          }
+        },
+        {
+          "field": "projectName",
+          "javaType": "String",
+          "name": "project",
+          "param": {
+            "authorized": [],
+            "description": "the project name of the rule",
+            "includeInApiDoc": true,
+            "isSensitive": false,
+            "name": "",
+            "propName": "",
+            "responseObject": "Object",
+            "since": ""
+          }
+        },
+        {
+          "field": "domainName",
+          "javaType": "String",
+          "name": "domain",
+          "param": {
+            "authorized": [],
+            "description": "the name of the domain this rule belongs to",
+            "includeInApiDoc": true,
+            "isSensitive": false,
+            "name": "",
+            "propName": "",
+            "responseObject": "Object",
+            "since": ""
+          }
+        },
+        {
+          "field": "created",
+          "javaType": "Date",
+          "name": "created",
+          "param": {
+            "authorized": [],
+            "description": "the date this rule was created",
+            "includeInApiDoc": true,
+            "isSensitive": false,
+            "name": "",
+            "propName": "",
+            "responseObject": "Object",
+            "since": ""
+          }
+        }
+      ],
+      "objectNames": [
+        "resourcealertrule"
       ]
     },
     {
@@ -46216,6 +46969,135 @@
       ]
     },
     {
+      "class": "org.apache.cloudstack.api.response.UsageJobResponse",
+      "extends": "org.apache.cloudstack.api.BaseResponse",
+      "fields": [
+        {
+          "field": "usageServer",
+          "javaType": "String",
+          "name": "usageserver",
+          "param": {
+            "authorized": [],
+            "description": "the usage server host",
+            "includeInApiDoc": true,
+            "isSensitive": false,
+            "name": "",
+            "propName": "",
+            "responseObject": "Object",
+            "since": ""
+          }
+        },
+        {
+          "field": "jobType",
+          "javaType": "Integer",
+          "name": "jobtype",
+          "param": {
+            "authorized": [],
+            "description": "the job type (0 - Recurring, 1 - Single)",
+            "includeInApiDoc": true,
+            "isSensitive": false,
+            "name": "",
+            "propName": "",
+            "responseObject": "Object",
+            "since": ""
+          }
+        },
+        {
+          "field": "scheduled",
+          "javaType": "Integer",
+          "name": "scheduled",
+          "param": {
+            "authorized": [],
+            "description": "the job is scheduled or not",
+            "includeInApiDoc": true,
+            "isSensitive": false,
+            "name": "",
+            "propName": "",
+            "responseObject": "Object",
+            "since": ""
+          }
+        },
+        {
+          "field": "startDate",
+          "javaType": "Date",
+          "name": "startdate",
+          "param": {
+            "authorized": [],
+            "description": "  the start date of the job",
+            "includeInApiDoc": true,
+            "isSensitive": false,
+            "name": "",
+            "propName": "",
+            "responseObject": "Object",
+            "since": ""
+          }
+        },
+        {
+          "field": "endDate",
+          "javaType": "Date",
+          "name": "enddate",
+          "param": {
+            "authorized": [],
+            "description": "  the end date of the job",
+            "includeInApiDoc": true,
+            "isSensitive": false,
+            "name": "",
+            "propName": "",
+            "responseObject": "Object",
+            "since": ""
+          }
+        },
+        {
+          "field": "executionTime",
+          "javaType": "Long",
+          "name": "executiontime",
+          "param": {
+            "authorized": [],
+            "description": "  the execution time of the job",
+            "includeInApiDoc": true,
+            "isSensitive": false,
+            "name": "",
+            "propName": "",
+            "responseObject": "Object",
+            "since": ""
+          }
+        },
+        {
+          "field": "success",
+          "javaType": "Boolean",
+          "name": "success",
+          "param": {
+            "authorized": [],
+            "description": "the job is success or not",
+            "includeInApiDoc": true,
+            "isSensitive": false,
+            "name": "",
+            "propName": "",
+            "responseObject": "Object",
+            "since": ""
+          }
+        },
+        {
+          "field": "heartbeat",
+          "javaType": "Date",
+          "name": "heartbeat",
+          "param": {
+            "authorized": [],
+            "description": "the job heartbeat",
+            "includeInApiDoc": true,
+            "isSensitive": false,
+            "name": "",
+            "propName": "",
+            "responseObject": "Object",
+            "since": ""
+          }
+        }
+      ],
+      "objectNames": [
+        "usagejobs"
+      ]
+    },
+    {
       "class": "org.apache.cloudstack.api.response.UsageRecordResponse",
       "extends": "org.apache.cloudstack.api.BaseResponseWithTagInformation",
       "fields": [
@@ -53880,6 +54762,51 @@
             "responseObject": "Object",
             "since": "4.23.0"
           }
+        },
+        {
+          "field": "publicNetworkRate",
+          "javaType": "Integer",
+          "name": "publicnetworkrate",
+          "param": {
+            "authorized": [],
+            "description": "Data transfer rate in megabits per second allowed for a VPC's public gateway (internet-facing network), created with this offering; -1 if unlimited. Not returned if no rate is set on the offering, in which case VPCs created with it use the zone level setting vpc.public.network.throttling.rate",
+            "includeInApiDoc": true,
+            "isSensitive": false,
+            "name": "",
+            "propName": "",
+            "responseObject": "Object",
+            "since": "24.0.0"
+          }
+        },
+        {
+          "field": "publicMultiqueueNumber",
+          "javaType": "Integer",
+          "name": "publicmultiqueuenumber",
+          "param": {
+            "authorized": [],
+            "description": "Multiqueue number for the public NIC of VRs belonging to VPCs.",
+            "includeInApiDoc": true,
+            "isSensitive": false,
+            "name": "",
+            "propName": "",
+            "responseObject": "Object",
+            "since": "24.0"
+          }
+        },
+        {
+          "field": "privateGatewayMultiqueueNumber",
+          "javaType": "Integer",
+          "name": "privategatewaymultiqueuenumber",
+          "param": {
+            "authorized": [],
+            "description": "Multiqueue number for the private gateway NIC of VRs belonging to VPCs.",
+            "includeInApiDoc": true,
+            "isSensitive": false,
+            "name": "",
+            "propName": "",
+            "responseObject": "Object",
+            "since": "24.0"
+          }
         }
       ],
       "objectNames": [
@@ -54053,6 +54980,21 @@
             "propName": "",
             "responseObject": "Object",
             "since": "4.23"
+          }
+        },
+        {
+          "field": "publicNetworkRate",
+          "javaType": "Integer",
+          "name": "publicnetworkrate",
+          "param": {
+            "authorized": [],
+            "description": "Data transfer rate in megabits per second allowed for this VPC's public gateway (internet-facing network); -1 if unlimited",
+            "includeInApiDoc": true,
+            "isSensitive": false,
+            "name": "",
+            "propName": "",
+            "responseObject": "Object",
+            "since": "24.0.0"
           }
         },
         {
