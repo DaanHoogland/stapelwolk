@@ -1836,6 +1836,12 @@ dependencies = [
 [[package]]
 name = "stapelwolk-config"
 version = "0.1.0"
+dependencies = [
+ "sea-query",
+ "sqlx",
+ "stapelwolk-db",
+ "tokio",
+]
 
 [[package]]
 name = "stapelwolk-conformance"

@@ -10,8 +10,16 @@ publish.workspace = true
 
 [package.metadata.stapelwolk]
 layer = "platform"
+# Settings: global values and the account and domain overrides.
+tables = ["cloud.configuration", "cloud.account_details", "cloud.domain_details"]
 
 [lints]
 workspace = true
 
 [dependencies]
+sea-query.workspace = true
+sqlx.workspace = true
+stapelwolk-db.workspace = true
+
+[dev-dependencies]
+tokio.workspace = true

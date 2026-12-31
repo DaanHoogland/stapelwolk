@@ -23,6 +23,12 @@ early, and earn trust before it writes anything.
   gate, and `sea-query` statements run with their values bound. Tested against MySQL 8.0
   and 8.4 and MariaDB 10.11 and 11.4 in CI.
 - [ ] Encrypted `db.cloud.password` (`ENC(...)`), with the key from `stapelwolk-crypto`.
+- [x] `stapelwolk-config`: settings resolved as `ConfigKey.value()` and `valueInScope()` do,
+  at global, account and domain scope, including the domain inheritance switches and the
+  fallback through parent scopes; typed values parsed as Java parses them.
+- [ ] Settings at zone, cluster, storage pool, image store and management server scope;
+  encrypted (`Hidden`/`Secure`) values once `stapelwolk-crypto` decrypts them; the
+  `Hierarchy` implementation in `identity`.
 - [x] Response object names in the API spec, extracted from `setObjectName(...)` calls and
   `super("...")` constructors ([ADR 0005](adr/0005-generated-api-types.md)).
 - [ ] `spec/api/24.0.0/object-names.manual.json` filled in for the 75 command classes where the

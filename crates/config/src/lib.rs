@@ -6,6 +6,19 @@
 //! `configuration` table and, for narrower scopes, from the matching `*_details` tables.
 //! Names, scopes and defaults must match the target CloudStack release, so that
 //! `listConfigurations` and `updateConfiguration` behave the same.
+//!
+//! [`Settings`] resolves values the way `ConfigKey.value()` and `valueInScope()` do (see
+//! [`resolve`]), over a [`Store`] for the tables this crate owns and a [`Hierarchy`] for the
+//! account and domain tree, which belongs to `identity`. [`DbStore`] is the `Store` on
+//! `stapelwolk-db`.
+
+mod error;
+pub mod resolve;
+mod store;
+
+pub use error::ConfigError;
+pub use resolve::{Hierarchy, Settings, Store};
+pub use store::DbStore;
 
 /// The scope a setting can be overridden at. The parent chain and bit values are the same as
 /// CloudStack's `ConfigKey.Scope`.
@@ -40,6 +53,26 @@ impl Scope {
             Self::Account => Some(Self::Domain),
         }
     }
+
+    /// The scopes in a `configuration.scope` bitmask, in CloudStack's enum order.
+    pub fn decode(bitmask: i64) -> Vec<Scope> {
+        Self::ALL
+            .into_iter()
+            .filter(|s| bitmask & i64::from(s.bit()) != 0)
+            .collect()
+    }
+
+    /// Every scope, in CloudStack's enum order.
+    pub const ALL: [Scope; 8] = [
+        Self::Global,
+        Self::Zone,
+        Self::Cluster,
+        Self::StoragePool,
+        Self::ManagementServer,
+        Self::ImageStore,
+        Self::Domain,
+        Self::Account,
+    ];
 
     /// The bit for this scope in the `configuration.scope` bitmask.
     pub const fn bit(self) -> u32 {
@@ -92,5 +125,13 @@ mod tests {
             }
             assert_eq!(s, Scope::Global);
         }
+    }
+
+    #[test]
+    fn decodes_scope_bitmasks() {
+        assert!(Scope::decode(0).is_empty());
+        assert_eq!(Scope::decode(1), [Scope::Global]);
+        assert_eq!(Scope::decode(64 | 128), [Scope::Domain, Scope::Account]);
+        assert_eq!(Scope::decode(10), [Scope::Zone, Scope::StoragePool]);
     }
 }
