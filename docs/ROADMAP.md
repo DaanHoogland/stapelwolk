@@ -71,7 +71,14 @@ early, and earn trust before it writes anything.
   `ResourceLimitManagerImpl` resolves them (own limit, ancestors below ROOT, the `max.*`
   defaults, read live; see COMPATIBILITY.md).
 - [ ] Tagged limits (host and storage tags) for `listDomains` and `listAccounts`.
-- [ ] `listDomains`, then `listAccounts` (with users, roles and groups).
+- [x] `listDomains` for root admins: the search (id, name, level, keyword, paging), the
+  response with parents, limits, details and annotations. Matches the recordings on the
+  reference database. Answered with 432 for now: other callers, the `tags` filter, domains
+  with tags, `showicon` with an icon, and tagged limits.
+- [ ] Record a `domains` scenario from the Java server (filters, paging, `details`, errors)
+  and, on a scratch copy, one with a domain tree.
+- [ ] Async UUID resolution, so `id=<uuid>` and other UUID parameters resolve over HTTP.
+- [ ] `listAccounts` (with users, roles and groups).
 - [ ] The authenticated API on port 8080 (signatures, sessions), the registry from
   `entityType` to table for UUID parameters, and the server's time zone for dates.
 - [x] Specs refreshed to the commit the reference server runs (`main` at `350b3a9`).

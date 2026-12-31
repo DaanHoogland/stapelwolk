@@ -15,8 +15,9 @@ use std::path::PathBuf;
 use stapelwolk_conformance::recording;
 use stapelwolk_conformance::target::InProcess;
 
-/// Scenarios whose every step a real handler answers.
-const SCENARIOS: &[&str] = &["capabilities", "errors"];
+/// Scenarios, each with the commands whose steps real handlers answer; an empty list means
+/// every step.
+const SCENARIOS: &[(&str, &[&str])] = &[("capabilities", &[]), ("errors", &[]), ("lists", &["listDomains"])];
 
 #[tokio::test]
 #[ignore = "needs the reference's database (STAPELWOLK_REFERENCE_DATABASE_URL)"]
@@ -25,8 +26,12 @@ async fn handlers_on_the_reference_database_match_the_recordings() {
     let target = InProcess::new(stapelwolk_conformance::stapelwolk::registry(&url).await.unwrap());
     let dir = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("recordings");
     let mut failures = Vec::new();
-    for name in SCENARIOS {
-        let rec = recording::load(&dir, name).unwrap();
+    for (name, commands) in SCENARIOS {
+        let mut rec = recording::load(&dir, name).unwrap();
+        if !commands.is_empty() {
+            rec.steps.retain(|s| commands.contains(&s.step.command.as_str()));
+            assert!(!rec.steps.is_empty(), "{name} has no steps for {commands:?}");
+        }
         for report in recording::compare(&rec, &target).await.unwrap() {
             for d in &report.differences {
                 failures.push(format!("{name}: {} {:?}: {d}", report.step.command, report.step.format));

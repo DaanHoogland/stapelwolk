@@ -21,6 +21,29 @@ impl DbStore {
     pub fn new(db: Db) -> Self {
         DbStore { db }
     }
+
+    /// Every `domain_details` row of a domain, as `(name, value)` in the order the database
+    /// returns them (`DomainDetailsDao.findDetails`, before it fills its `HashMap`). These
+    /// include the domain's setting overrides, with the values as stored.
+    pub async fn domain_details(&self, domain_id: i64) -> Result<Vec<(String, String)>, ConfigError> {
+        let query = Query::select()
+            .columns([DomainDetails::Name, DomainDetails::Value])
+            .from(DomainDetails::Table)
+            .and_where(Expr::col(DomainDetails::DomainId).eq(domain_id))
+            .to_owned();
+        let db = |e: sqlx::Error| ConfigError::Db(e.into());
+        self.db
+            .fetch_all(&query)
+            .await?
+            .iter()
+            .map(|r| {
+                Ok((
+                    r.try_get(DomainDetails::Name.name()).map_err(db)?,
+                    r.try_get(DomainDetails::Value.name()).map_err(db)?,
+                ))
+            })
+            .collect()
+    }
 }
 
 impl Store for DbStore {

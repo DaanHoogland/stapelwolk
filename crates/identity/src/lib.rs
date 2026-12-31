@@ -12,4 +12,4 @@ mod model;
 mod repo;
 
 pub use model::{Account, AccountType, Domain};
-pub use repo::Identity;
+pub use repo::{DomainSearch, Identity};

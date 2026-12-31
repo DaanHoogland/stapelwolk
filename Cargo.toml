@@ -19,6 +19,7 @@ stapelwolk-runtime = { path = "crates/runtime" }
 stapelwolk-spi = { path = "crates/spi" }
 stapelwolk-events = { path = "crates/events" }
 stapelwolk-jobs = { path = "crates/jobs" }
+stapelwolk-governance = { path = "crates/governance" }
 stapelwolk-identity = { path = "crates/identity" }
 stapelwolk-network = { path = "crates/network" }
 stapelwolk-storage = { path = "crates/storage" }

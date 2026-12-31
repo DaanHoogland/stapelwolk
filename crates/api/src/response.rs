@@ -398,7 +398,7 @@ fn civil_from_days(z: i64) -> (i64, u32, u32) {
 
 /// Java's `Double.toString`: at least one decimal, and `1.0E10` notation outside
 /// 10^-3 <= |x| < 10^7.
-fn java_double(f: f64) -> String {
+pub(crate) fn java_double(f: f64) -> String {
     java_number(f.is_finite(), f.abs(), f == 0.0, &format!("{f}"), &format!("{f:e}"))
 }
 

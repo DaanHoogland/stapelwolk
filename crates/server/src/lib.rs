@@ -6,11 +6,16 @@
 
 pub mod integration;
 
+use stapelwolk_accounting::{DbSource, Limits};
 use stapelwolk_api::dispatch::Registry;
+use stapelwolk_api::generated::commands::{ListDomainsCmd, ListDomainsCmdByAdmin};
 use stapelwolk_api::handlers::capabilities::ListCapabilities;
+use stapelwolk_api::handlers::domains::ListDomains;
+use stapelwolk_api::views::{DEFAULT_BATCH_SIZE, Views};
 use stapelwolk_config::{DbStore, Settings};
 use stapelwolk_core::TARGET_CLOUDSTACK_VERSION;
 use stapelwolk_db::Db;
+use stapelwolk_governance::Governance;
 use stapelwolk_identity::Identity;
 use stapelwolk_network::Network;
 use stapelwolk_storage::Storage;
@@ -32,5 +37,17 @@ pub fn handlers(db: &Db) -> Registry {
         version: TARGET_CLOUDSTACK_VERSION.to_string(),
         extensions_path: EXTENSIONS_PATH.to_string(),
     });
+    // One handler per command class: the restricted and the admin view.
+    let list_domains = || ListDomains {
+        identity: Identity::new(db.clone()),
+        // `detail.batch.query.size` is read per search in CloudStack; its default here.
+        views: Views::new(db.clone(), DEFAULT_BATCH_SIZE),
+        limits: Limits::new(DbSource::new(db.clone())),
+        settings: Settings::new(DbStore::new(db.clone()), Identity::new(db.clone())),
+        details: DbStore::new(db.clone()),
+        governance: Governance::new(db.clone()),
+    };
+    registry.register::<ListDomainsCmd, _>(list_domains());
+    registry.register::<ListDomainsCmdByAdmin, _>(list_domains());
     registry
 }

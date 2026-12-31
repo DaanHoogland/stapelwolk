@@ -1909,10 +1909,12 @@ dependencies = [
  "sea-query",
  "serde_json",
  "sqlx",
+ "stapelwolk-accounting",
  "stapelwolk-codegen",
  "stapelwolk-config",
  "stapelwolk-core",
  "stapelwolk-db",
+ "stapelwolk-governance",
  "stapelwolk-identity",
  "stapelwolk-network",
  "stapelwolk-storage",
@@ -1973,6 +1975,14 @@ name = "stapelwolk-events"
 version = "0.1.0"
 
 [[package]]
+name = "stapelwolk-governance"
+version = "0.1.0"
+dependencies = [
+ "sea-query",
+ "stapelwolk-db",
+]
+
+[[package]]
 name = "stapelwolk-identity"
 version = "0.1.0"
 dependencies = [
@@ -2005,10 +2015,15 @@ name = "stapelwolk-server"
 version = "0.1.0"
 dependencies = [
  "axum",
+ "sea-query",
+ "serde_json",
+ "sqlx",
+ "stapelwolk-accounting",
  "stapelwolk-api",
  "stapelwolk-config",
  "stapelwolk-core",
  "stapelwolk-db",
+ "stapelwolk-governance",
  "stapelwolk-identity",
  "stapelwolk-network",
  "stapelwolk-storage",

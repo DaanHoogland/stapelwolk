@@ -4,14 +4,60 @@
 //! response objects. The logic stays in the contexts; a handler only maps.
 
 pub mod capabilities;
+pub mod domains;
 
 use std::fmt::Display;
 
+use stapelwolk_config::{DbStore, Settings};
 use stapelwolk_core::CsError;
+use stapelwolk_identity::Identity;
 
 /// An unexpected failure, reported as Java reports an exception it did not expect: 530.
 pub(crate) fn internal(e: impl Display) -> CsError {
     CsError::internal(e.to_string())
+}
+
+/// `BaseListCmd`'s paging: the offset and the page size (`None` for all), from `page`,
+/// `pagesize` and `default.page.size` (which caps `pagesize`; -1 for no cap).
+///
+/// CloudStack reads `default.page.size` once; Stapelwolk reads it per request, as it does
+/// the default resource limits (see COMPATIBILITY.md).
+pub(crate) async fn paging(
+    settings: &Settings<DbStore, Identity>,
+    page: Option<i32>,
+    page_size: Option<i32>,
+) -> Result<(u64, Option<u64>), CsError> {
+    const UNLIMITED: i64 = -1;
+    // ConfigurationManagerImpl: NumbersUtil.parseLong(getValue(...), 500).
+    let max = settings
+        .raw("default.page.size")
+        .await
+        .map_err(internal)?
+        .and_then(|v| v.parse::<i64>().ok())
+        .unwrap_or(500);
+    if let Some(size) = page_size.map(i64::from) {
+        if max != UNLIMITED && size > max {
+            return Err(CsError::invalid_parameter_value(format!(
+                "Page size can't exceed max allowed page size value: {max}"
+            )));
+        }
+        if size == UNLIMITED && page.is_some() {
+            return Err(CsError::invalid_parameter_value(
+                "Can't specify page parameter when pagesize is -1 (Unlimited)",
+            ));
+        }
+    }
+    let size = page_size.map(i64::from).unwrap_or(max);
+    if size == UNLIMITED {
+        return Ok((0, None));
+    }
+    // A negative LIMIT is an SQL error in CloudStack.
+    let size = u64::try_from(size).map_err(|_| internal(format!("invalid page size {size}")))?;
+    let offset = match page {
+        Some(p) if p > 0 => size.wrapping_mul(u64::from(p.unsigned_abs()) - 1),
+        _ => 0,
+    };
+    Ok((offset, Some(size)))
 }
 
 /// Commons Lang's `BooleanUtils.toBoolean(String)`: true for `true`, `on`, `yes`, `y` and
@@ -35,17 +81,54 @@ fn java_hash(s: &str) -> i32 {
         .fold(0i32, |h, c| h.wrapping_mul(31).wrapping_add(i32::from(c)))
 }
 
-/// The keys of a `java.util.HashMap` in the order it iterates them, for up to 12 entries
-/// inserted in `keys` order (one table of 16 buckets; within a bucket, insertion order).
+/// The keys of a `new java.util.HashMap<>()` in the order it iterates them, with `keys` put
+/// in that order.
 pub(crate) fn java_hashmap_order<'a>(keys: &[&'a str]) -> Vec<&'a str> {
-    let bucket = |k: &str| {
-        // HashMap.hash: h ^ (h >>> 16), then the low 4 bits for 16 buckets.
-        let h = java_hash(k) as u32;
-        (h ^ (h >> 16)) & 15
+    let entries: Vec<(&str, ())> = keys.iter().map(|k| (*k, ())).collect();
+    java_hashmap_entries(entries, None)
+        .into_iter()
+        .map(|(k, ())| k)
+        .collect()
+}
+
+/// The entries of a `java.util.HashMap` in the order it iterates them, with `entries` put in
+/// that order into a map made with `new HashMap<>(initial_capacity)` (or `new HashMap<>()`
+/// for `None`). A key put again keeps its place and takes the later value.
+///
+/// The table starts at `tableSizeFor(initial_capacity)` buckets (16 without), doubles when
+/// the size passes three quarters of it, and is iterated bucket by bucket, each bucket in
+/// insertion order (a resize keeps that order). Buckets that Java turns into trees, at 8
+/// keys in one bucket of a table of 64 or more, are not modelled.
+pub(crate) fn java_hashmap_entries<K: AsRef<str>, V>(
+    entries: Vec<(K, V)>,
+    initial_capacity: Option<usize>,
+) -> Vec<(K, V)> {
+    let mut unique: Vec<(K, V)> = Vec::with_capacity(entries.len());
+    for (k, v) in entries {
+        match unique.iter_mut().find(|(u, _)| u.as_ref() == k.as_ref()) {
+            Some(slot) => slot.1 = v,
+            None => unique.push((k, v)),
+        }
+    }
+    // The table size after all puts: tableSizeFor gives the first table, and each put that
+    // takes the size past the threshold doubles it.
+    let mut capacity = match initial_capacity {
+        None => 16,
+        Some(n) => n.max(1).next_power_of_two(),
     };
-    let mut out: Vec<&str> = keys.to_vec();
-    out.sort_by_key(|k| bucket(k));
-    out
+    for size in 1..=unique.len() {
+        if size * 4 > capacity * 3 {
+            capacity *= 2;
+        }
+    }
+    let bucket = |k: &str| {
+        // HashMap.hash: h ^ (h >>> 16), then the low bits for the table.
+        let h = java_hash(k) as u32;
+        ((h ^ (h >> 16)) as usize) & (capacity - 1)
+    };
+    // A stable sort keeps insertion order within a bucket.
+    unique.sort_by_key(|(k, _)| bucket(k.as_ref()));
+    unique
 }
 
 #[cfg(test)]
@@ -64,5 +147,49 @@ mod tests {
     fn hashmap_order() {
         // Java: new HashMap<>() with "b", "a", "c" put in that order iterates a, b, c.
         assert_eq!(java_hashmap_order(&["b", "a", "c"]), ["a", "b", "c"]);
+    }
+
+    /// Orders recorded from Java 11's `HashMap` (`java_hashmap_orders.txt`: the number of
+    /// keys put, the initial capacity or `-` for none, and the keys as `keySet()` gives
+    /// them), with "Aa" and "BB" sharing a hash and enough keys to force resizes.
+    #[test]
+    fn hashmap_matches_java() {
+        let keys = [
+            "max.account.user.vms",
+            "vm.allocation.algorithm",
+            "use.system.public.ips",
+            "allow.user.expunge.recover.vm",
+            "Aa",
+            "BB",
+            "network.throttling.rate",
+            "x",
+            "domain.a",
+            "storage.overprovisioning.factor",
+            "enable.dynamic.scale.vm",
+            "kvm.ssh.to.agent",
+            "remote.access.vpn.client.iprange",
+            "umask",
+            "y",
+            "zone.vlan.capacity.notificationthreshold",
+            "secstorage.allowed.internal.sites",
+        ];
+        for line in include_str!("java_hashmap_orders.txt").lines() {
+            let mut f = line.splitn(3, ' ');
+            let n: usize = f.next().unwrap().parse().unwrap();
+            let cap = match f.next().unwrap() {
+                "-" => None,
+                c => Some(c.parse().unwrap()),
+            };
+            let want: Vec<&str> = f.next().unwrap_or("").split(',').filter(|k| !k.is_empty()).collect();
+            let entries = keys[..n].iter().map(|k| (*k, ())).collect();
+            let got: Vec<&str> = java_hashmap_entries(entries, cap)
+                .into_iter()
+                .map(|(k, ())| k)
+                .collect();
+            assert_eq!(got, want, "{line}");
+        }
+        // A key put twice keeps its first place and its last value.
+        let twice = java_hashmap_entries(vec![("a", 1), ("b", 2), ("a", 3)], None);
+        assert_eq!(twice, [("a", 3), ("b", 2)]);
     }
 }

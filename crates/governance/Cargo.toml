@@ -1,0 +1,20 @@
+[package]
+name = "stapelwolk-governance"
+description = "Resource tags, annotations and resource icons"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[package.metadata.stapelwolk]
+layer = "domain"
+tables = ["cloud.annotations", "cloud.resource_tags", "cloud.resource_icon"]
+
+[lints]
+workspace = true
+
+[dependencies]
+sea-query.workspace = true
+stapelwolk-db.workspace = true

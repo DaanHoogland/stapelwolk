@@ -107,6 +107,7 @@ should depend on, made because CloudStack's behaviour is unsafe or not wanted th
 |---|---|---|---|
 | Integration API (`integration.api.port`) | Listens on every interface | Listens on `127.0.0.1` unless `--integration-bind` says otherwise | It runs every request as root admin, without authentication |
 | Default resource limits (`max.domain.*`, `max.account.*`, `max.project.*`) | Read once at start-up; a change needs a restart | Read when a limit is resolved | Operators restart after a change anyway; the restart is not wanted behaviour |
+| Maximum page size of list commands (`default.page.size`) | Read once at start-up | Read per request | As for the resource limits |
 
 ## Compatibility levels
 

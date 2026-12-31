@@ -1,0 +1,21 @@
+0 - 
+0 0 
+0 0 
+1 - max.account.user.vms
+1 0 max.account.user.vms
+1 1 max.account.user.vms
+3 - use.system.public.ips,max.account.user.vms,vm.allocation.algorithm
+3 0 max.account.user.vms,use.system.public.ips,vm.allocation.algorithm
+3 3 max.account.user.vms,use.system.public.ips,vm.allocation.algorithm
+4 - allow.user.expunge.recover.vm,use.system.public.ips,max.account.user.vms,vm.allocation.algorithm
+4 0 allow.user.expunge.recover.vm,max.account.user.vms,use.system.public.ips,vm.allocation.algorithm
+4 4 allow.user.expunge.recover.vm,max.account.user.vms,use.system.public.ips,vm.allocation.algorithm
+7 - allow.user.expunge.recover.vm,Aa,BB,use.system.public.ips,network.throttling.rate,max.account.user.vms,vm.allocation.algorithm
+7 0 allow.user.expunge.recover.vm,Aa,BB,use.system.public.ips,network.throttling.rate,max.account.user.vms,vm.allocation.algorithm
+7 7 allow.user.expunge.recover.vm,Aa,BB,use.system.public.ips,network.throttling.rate,max.account.user.vms,vm.allocation.algorithm
+13 - allow.user.expunge.recover.vm,Aa,BB,use.system.public.ips,domain.a,kvm.ssh.to.agent,max.account.user.vms,enable.dynamic.scale.vm,network.throttling.rate,x,vm.allocation.algorithm,storage.overprovisioning.factor,remote.access.vpn.client.iprange
+13 0 allow.user.expunge.recover.vm,Aa,BB,use.system.public.ips,domain.a,kvm.ssh.to.agent,max.account.user.vms,enable.dynamic.scale.vm,network.throttling.rate,x,vm.allocation.algorithm,storage.overprovisioning.factor,remote.access.vpn.client.iprange
+13 13 allow.user.expunge.recover.vm,Aa,BB,use.system.public.ips,domain.a,kvm.ssh.to.agent,max.account.user.vms,enable.dynamic.scale.vm,network.throttling.rate,x,vm.allocation.algorithm,storage.overprovisioning.factor,remote.access.vpn.client.iprange
+17 - allow.user.expunge.recover.vm,Aa,BB,umask,use.system.public.ips,domain.a,kvm.ssh.to.agent,secstorage.allowed.internal.sites,max.account.user.vms,enable.dynamic.scale.vm,network.throttling.rate,x,y,zone.vlan.capacity.notificationthreshold,vm.allocation.algorithm,storage.overprovisioning.factor,remote.access.vpn.client.iprange
+17 0 allow.user.expunge.recover.vm,Aa,BB,umask,use.system.public.ips,domain.a,kvm.ssh.to.agent,secstorage.allowed.internal.sites,max.account.user.vms,enable.dynamic.scale.vm,network.throttling.rate,x,y,zone.vlan.capacity.notificationthreshold,vm.allocation.algorithm,storage.overprovisioning.factor,remote.access.vpn.client.iprange
+17 17 allow.user.expunge.recover.vm,Aa,BB,umask,use.system.public.ips,domain.a,kvm.ssh.to.agent,secstorage.allowed.internal.sites,max.account.user.vms,enable.dynamic.scale.vm,network.throttling.rate,x,y,zone.vlan.capacity.notificationthreshold,vm.allocation.algorithm,storage.overprovisioning.factor,remote.access.vpn.client.iprange

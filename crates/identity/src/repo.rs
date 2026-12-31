@@ -73,6 +73,72 @@ impl Identity {
         let q = Self::domains().and_where(Expr::col(D::Uuid).eq(uuid)).to_owned();
         self.db.fetch_optional(&q).await?.map(|r| domain(&r)).transpose()
     }
+
+    /// The ids of the `Active` domains that are not removed and match `search`, in id order,
+    /// and how many match in all, as `QueryManagerImpl.searchForDomainIdsAndCount` finds them
+    /// with `searchAndCount`.
+    pub async fn search_domains(&self, search: &DomainSearch) -> Result<(Vec<i64>, i64), DbError> {
+        let mut filter = Query::select();
+        filter
+            .from(D::Table)
+            .and_where(Expr::col(D::Removed).is_null())
+            .and_where(Expr::col(D::State).eq("Active"));
+        if let Some(id) = search.id {
+            filter.and_where(Expr::col(D::Id).eq(id));
+        }
+        if let Some(name) = &search.name {
+            filter.and_where(Expr::col(D::Name).eq(name.as_str()));
+        }
+        if let Some(level) = search.level {
+            filter.and_where(Expr::col(D::Level).eq(level));
+        }
+        if let Some(path) = &search.path_prefix {
+            // Java appends `%` to the path without escaping it, and so does this.
+            filter.and_where(Expr::col(D::Path).like(format!("{path}%")));
+        }
+        if let Some(keyword) = &search.keyword {
+            filter.and_where(Expr::col(D::Name).like(format!("%{keyword}%")));
+        }
+
+        let mut ids = filter.clone();
+        ids.distinct().column(D::Id).order_by(D::Id, sea_query::Order::Asc);
+        if let Some(limit) = search.limit {
+            ids.limit(limit).offset(search.offset);
+        }
+        let ids = self
+            .db
+            .fetch_all(&ids)
+            .await?
+            .iter()
+            .map(|r| r.try_get::<u64, _>(D::Id.name()).map(|v| v as i64).map_err(sql))
+            .collect::<Result<Vec<_>, _>>()?;
+
+        let count = filter.expr_as(Expr::col(D::Id).count_distinct(), "n").to_owned();
+        let count = match self.db.fetch_optional(&count).await? {
+            Some(r) => r.try_get::<i64, _>("n").map_err(sql)?,
+            None => 0,
+        };
+        Ok((ids, count))
+    }
+}
+
+/// What [`Identity::search_domains`] matches; every field narrows the search.
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub struct DomainSearch {
+    /// The domain with this id.
+    pub id: Option<i64>,
+    /// Domains with exactly this name (in the column's collation).
+    pub name: Option<String>,
+    /// Domains at this level.
+    pub level: Option<i32>,
+    /// Domains whose path starts with this, such as `/a/` for `a` and its subdomains.
+    pub path_prefix: Option<String>,
+    /// Domains whose name contains this.
+    pub keyword: Option<String>,
+    /// How many to skip, with `limit`.
+    pub offset: u64,
+    /// At most this many; all without.
+    pub limit: Option<u64>,
 }
 
 fn account(r: &Row) -> Result<Account, DbError> {
