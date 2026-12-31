@@ -22,20 +22,7 @@
 
 use std::fmt::Write;
 
-/// CloudStack's `RoleType`: the account type a field or command may be restricted to.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
-pub enum RoleType {
-    /// Root admin.
-    Admin,
-    /// Resource domain admin.
-    ResourceAdmin,
-    /// Domain admin.
-    DomainAdmin,
-    /// Normal user.
-    User,
-    /// No known role.
-    Unknown,
-}
+pub use stapelwolk_core::RoleType;
 
 /// What a writer needs to know about a field.
 #[derive(Debug)]

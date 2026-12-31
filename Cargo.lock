@@ -1880,6 +1880,14 @@ version = "0.1.0"
 [[package]]
 name = "stapelwolk-identity"
 version = "0.1.0"
+dependencies = [
+ "sea-query",
+ "sqlx",
+ "stapelwolk-config",
+ "stapelwolk-core",
+ "stapelwolk-db",
+ "tokio",
+]
 
 [[package]]
 name = "stapelwolk-jobs"

@@ -61,14 +61,15 @@ the sign-off check (`.github/scripts/check-signoff.sh <base> <head>`), and a loa
 
 ## Database tests
 
-The tests of `stapelwolk-db` and `stapelwolk-config` against a real database are ignored by
-default. Point them at a
+The tests of `stapelwolk-db`, `stapelwolk-config` and `stapelwolk-identity` against a real
+database are ignored by default. Point them at a
 MySQL or MariaDB with the CloudStack schema; they only read, unless
-`STAPELWOLK_TEST_DATABASE_WRITE=1` allows a test that inserts and deletes one row:
+`STAPELWOLK_TEST_DATABASE_WRITE=1` allows tests that insert rows (with high ids) and delete
+them again; do not allow writes against a CloudStack database in use. A read-only run:
 
 ```sh
 STAPELWOLK_TEST_DATABASE_URL=mysql://root@127.0.0.1:3306/cloud \
-    cargo test -p stapelwolk-db -p stapelwolk-config --test mysql -- --ignored
+    cargo test -p stapelwolk-db -p stapelwolk-config -p stapelwolk-identity --test mysql -- --ignored
 ```
 
 CI runs them, with writes, against every supported engine version.

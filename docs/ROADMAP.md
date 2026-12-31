@@ -27,8 +27,10 @@ early, and earn trust before it writes anything.
   at global, account and domain scope, including the domain inheritance switches and the
   fallback through parent scopes; typed values parsed as Java parses them.
 - [ ] Settings at zone, cluster, storage pool, image store and management server scope;
-  encrypted (`Hidden`/`Secure`) values once `stapelwolk-crypto` decrypts them; the
-  `Hierarchy` implementation in `identity`.
+  encrypted (`Hidden`/`Secure`) values once `stapelwolk-crypto` decrypts them.
+- [x] `stapelwolk-identity`, read side: accounts and domains by id and UUID (removed ones left
+  out), account types and their role types, and the `Hierarchy` that settings resolve
+  through. `RoleType` moved to `stapelwolk-core`.
 - [x] Response object names in the API spec, extracted from `setObjectName(...)` calls and
   `super("...")` constructors ([ADR 0005](adr/0005-generated-api-types.md)).
 - [ ] `spec/api/24.0.0/object-names.manual.json` filled in for the 75 command classes where the

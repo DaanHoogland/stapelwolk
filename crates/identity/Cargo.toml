@@ -10,8 +10,17 @@ publish.workspace = true
 
 [package.metadata.stapelwolk]
 layer = "domain"
+tables = ["cloud.account", "cloud.domain"]
 
 [lints]
 workspace = true
 
 [dependencies]
+sea-query.workspace = true
+sqlx.workspace = true
+stapelwolk-config.workspace = true
+stapelwolk-core.workspace = true
+stapelwolk-db.workspace = true
+
+[dev-dependencies]
+tokio.workspace = true
