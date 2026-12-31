@@ -13,6 +13,7 @@ CloudStack contracts for the target release (see
 | `agent/<version>/types.json` | Repository types reachable from command fields, plus every implementation of the interfaces Gson serializes by class name (`DataTO`, `DataStoreTO`) | Java sources at a git tag |
 | `agent/<version>/adapters.json` | The custom Gson type adapters registered in `GsonHelper` | Java sources at a git tag |
 | `schema/<version>.sql` | `CREATE` statements of `cloud` and `cloud_usage`, without instance details | A deployed reference database |
+| `schema/<version>.views.json` | The column types of every view, which the dump writes without types | The same database (`--only views`) |
 | `api/<version>/object-names.manual.json` | Response object names for commands where extraction leaves a run-time choice. **Hand-maintained** | Java CloudStack's behaviour, confirmed by conformance tests |
 | `settings/<version>.json` | Rows of `cloud.configuration` without `value`; hidden and secure defaults withheld | A deployed reference database |
 

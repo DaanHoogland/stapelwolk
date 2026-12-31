@@ -9,6 +9,7 @@ pub mod handlers;
 pub mod params;
 pub mod request;
 pub mod response;
+pub mod views;
 
 /// Types generated from `spec/api` at build time (see `build.rs`).
 pub mod generated {

@@ -63,6 +63,13 @@ early, and earn trust before it writes anything.
   version gate, `integration.api.port`, the query-string-only listener of CloudStack. It
   binds to `127.0.0.1` by default, unlike CloudStack. Over HTTP it matches the recordings of
   the `capabilities` and `errors` scenarios.
+- [x] Read models for `domain_view`, `account_view` and `user_view` in `stapelwolk-api`:
+  row structs generated from `spec/schema/<version>.views.json` (the view column types,
+  which the dump leaves out; `spec-extract db --only views`), queried as CloudStack's join
+  DAOs do (`id IN (...)` in batches, unsorted).
+- [ ] `stapelwolk-accounting`: resource limits and counts (`resource_limit`,
+  `resource_count`, the `max.*` defaults), for `listDomains` and `listAccounts`.
+- [ ] `listDomains`, then `listAccounts` (with users, roles and groups).
 - [ ] The authenticated API on port 8080 (signatures, sessions), the registry from
   `entityType` to table for UUID parameters, and the server's time zone for dates.
 - [x] Specs refreshed to the commit the reference server runs (`main` at `350b3a9`).

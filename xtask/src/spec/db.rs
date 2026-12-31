@@ -144,6 +144,43 @@ fn strip_definer(line: &str) -> String {
     s
 }
 
+/// The columns of every view in `cloud` and `cloud_usage`, in order, with their MySQL type and
+/// nullability. `mysqldump` writes views as stand-ins (`1 AS col`) without types, and the
+/// read models need them.
+pub fn views(conn: &[String]) -> Result<Vec<Value>, String> {
+    let out = run(
+        "mysql",
+        conn,
+        &[
+            "-N",
+            "-B",
+            "-e",
+            "SELECT c.table_schema, c.table_name, c.column_name, c.column_type, c.is_nullable \
+             FROM information_schema.columns c JOIN information_schema.views v \
+             ON v.table_schema = c.table_schema AND v.table_name = c.table_name \
+             WHERE c.table_schema IN ('cloud', 'cloud_usage') \
+             ORDER BY c.table_schema, c.table_name, c.ordinal_position",
+        ],
+    )?;
+    let mut views: Vec<Value> = Vec::new();
+    for line in out.lines() {
+        let f: Vec<&str> = line.split('\t').collect();
+        let [schema, table, column, ty, nullable] = f.as_slice() else {
+            return Err(format!("views: unexpected line {line:?}"));
+        };
+        let column = serde_json::json!({ "name": column, "type": ty, "nullable": *nullable == "YES" });
+        match views.last_mut() {
+            Some(v) if v["database"] == *schema && v["name"] == *table => {
+                if let Some(cols) = v["columns"].as_array_mut() {
+                    cols.push(column);
+                }
+            }
+            _ => views.push(serde_json::json!({ "database": schema, "name": table, "columns": [column] })),
+        }
+    }
+    Ok(views)
+}
+
 /// Settings whose default CloudStack generates for each installation, so the default is an
 /// instance detail rather than part of the contract.
 const PER_INSTALL: &[&str] = &["custom.cs.identifier"];

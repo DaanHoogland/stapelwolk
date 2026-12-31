@@ -4,14 +4,15 @@
 //!
 //! ```text
 //! spec-extract source --repo <cloudstack checkout> --ref <tag or commit> [--out <dir>]
-//! spec-extract db [--only schema|settings] [--out <dir>] -- <mysql client options>
+//! spec-extract db [--only schema|views|settings] [--out <dir>] -- <mysql client options>
 //! spec-extract renormalise [--out <dir>]
 //! ```
 //!
 //! `source` reads the Java sources at a git revision (no checkout, no build) and writes
 //! `api/<version>/{commands,responses}.json` and `agent/<version>/{commands,types,adapters}.json`.
-//! `db` reads a deployed database and writes `schema/<version>.sql` and
-//! `settings/<version>.json`. A database fresh from `deploydb` has the full schema, but most
+//! `db` reads a deployed database and writes `schema/<version>.sql`,
+//! `schema/<version>.views.json` (the column types of the views, which the dump leaves out)
+//! and `settings/<version>.json`. A database fresh from `deploydb` has the full schema, but most
 //! settings appear only after a management server has started on it.
 //!
 //! `renormalise` applies the current dump normalisation to the stored `schema/*.sql` files,
@@ -51,7 +52,7 @@ pub fn run(root: &Path, args: &[String]) -> Result<(), String> {
         Some("db") => database(passthrough, &out, get("--only").as_deref()),
         Some("renormalise") => renormalise(&out),
         _ => Err("usage: spec-extract source --repo <path> --ref <rev> [--out <dir>] | \
-                  spec-extract db [--only schema|settings] [--out <dir>] -- <mysql options> | \
+                  spec-extract db [--only schema|views|settings] [--out <dir>] -- <mysql options> | \
                   spec-extract renormalise [--out <dir>]"
             .into()),
     }
@@ -107,11 +108,12 @@ fn source(repo: &Path, rev: &str, out: &Path) -> Result<(), String> {
 }
 
 fn database(conn: &[String], out: &Path, only: Option<&str>) -> Result<(), String> {
-    let (want_schema, want_settings) = match only {
-        None => (true, true),
-        Some("schema") => (true, false),
-        Some("settings") => (false, true),
-        Some(other) => return Err(format!("--only takes `schema` or `settings`, not `{other}`")),
+    let (want_schema, want_views, want_settings) = match only {
+        None => (true, true, true),
+        Some("schema") => (true, false, false),
+        Some("views") => (false, true, false),
+        Some("settings") => (false, false, true),
+        Some(other) => return Err(format!("--only takes `schema`, `views` or `settings`, not `{other}`")),
     };
     let version = db::version(conn)?;
     if want_schema {
@@ -124,6 +126,17 @@ fn database(conn: &[String], out: &Path, only: Option<&str>) -> Result<(), Strin
             schema.lines().count(),
             path.display()
         );
+    }
+    if want_views {
+        let views = db::views(conn)?;
+        eprintln!("{version}: {} views", views.len());
+        let origin = json!({ "database": "cloud", "version": version });
+        write_json(
+            &out.join("schema").join(format!("{version}.views.json")),
+            &origin,
+            "views",
+            views,
+        )?;
     }
     if want_settings {
         let settings = db::settings(conn)?;

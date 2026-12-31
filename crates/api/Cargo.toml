@@ -10,11 +10,16 @@ publish.workspace = true
 
 [package.metadata.stapelwolk]
 layer = "edge"
+# The read models: CloudStack's *_view tables are owned by the API layer.
+tables = ["cloud.domain_view", "cloud.account_view", "cloud.user_view"]
 
 [lints]
 workspace = true
 
 [dependencies]
+sea-query.workspace = true
+sqlx.workspace = true
+stapelwolk-db.workspace = true
 stapelwolk-config.workspace = true
 stapelwolk-identity.workspace = true
 stapelwolk-network.workspace = true
