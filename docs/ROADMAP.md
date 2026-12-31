@@ -39,8 +39,12 @@ early, and earn trust before it writes anything.
 - [x] An in-process Stapelwolk target for the harness (`compare --in-process`), with
   request handling as `ApiServer` does it, CloudStack's error envelope in JSON and XML, and
   `cserrorcode` in `CsError`. The `errors` scenario passes and is checked in CI.
-- [ ] Recordings and the in-process target extended to successful replies: handlers for the
-  first commands, XML for successful replies.
+- [x] XML for successful replies, as `ApiResponseSerializer` writes it. Checked by a rendering
+  test: a `listCapabilities` handler that returns the recorded values matches the reference
+  in JSON, XML and the server default.
+- [ ] Real handlers for the first commands, starting with `listCapabilities`. It reads about
+  15 settings (some per account or domain) and the networks and image store tables, so it
+  needs the database layer and settings from Phase 1 first.
 - [ ] Specs refreshed to the commit the reference server runs (now `main` at `350b3a9`).
 
 ## Phase 1: Shadow (L0)

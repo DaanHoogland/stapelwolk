@@ -31,10 +31,10 @@ impl Response for BaseResponse {
 
     fn write_fields(&self, w: &mut dyn FieldWriter) {
         if let Some(v) = &self.job_id {
-            w.write(&Field { name: "jobid", authorized: &[], sensitive: false }, Value::Str(v));
+            w.write(&Field { name: "jobid", authorized: &[], sensitive: false, implicit_name: false }, Value::Str(v));
         }
         if let Some(v) = &self.job_status {
-            w.write(&Field { name: "jobstatus", authorized: &[], sensitive: false }, Value::Int(i64::from(*v)));
+            w.write(&Field { name: "jobstatus", authorized: &[], sensitive: false, implicit_name: false }, Value::Int(i64::from(*v)));
         }
     }
 }
@@ -101,45 +101,45 @@ impl Response for FooMetricsResponse {
 
     fn write_fields(&self, w: &mut dyn FieldWriter) {
         if let Some(v) = &self.cpu_used {
-            w.write(&Field { name: "cpuused", authorized: &[], sensitive: false }, Value::F64(*v));
+            w.write(&Field { name: "cpuused", authorized: &[], sensitive: false, implicit_name: false }, Value::F64(*v));
         }
         if let Some(v) = &self.id {
-            w.write(&Field { name: "id", authorized: &[], sensitive: false }, Value::Str(v));
+            w.write(&Field { name: "id", authorized: &[], sensitive: false, implicit_name: false }, Value::Str(v));
         }
-        w.write(&Field { name: "count", authorized: &[], sensitive: false }, Value::Int(self.count));
-        w.write(&Field { name: "ratio", authorized: &[], sensitive: false }, Value::F32(self.ratio));
+        w.write(&Field { name: "count", authorized: &[], sensitive: false, implicit_name: false }, Value::Int(self.count));
+        w.write(&Field { name: "ratio", authorized: &[], sensitive: false, implicit_name: false }, Value::F32(self.ratio));
         if let Some(v) = &self.created {
-            w.write(&Field { name: "created", authorized: &[], sensitive: false }, Value::Date(v));
+            w.write(&Field { name: "created", authorized: &[], sensitive: false, implicit_name: false }, Value::Date(v));
         }
         if let Some(v) = &self.state {
-            w.write(&Field { name: "state", authorized: &[], sensitive: false }, Value::Name(v));
+            w.write(&Field { name: "state", authorized: &[], sensitive: false, implicit_name: false }, Value::Name(v));
         }
         if let Some(v) = &self.r#type {
-            w.write(&Field { name: "type", authorized: &[], sensitive: false }, Value::Str(v));
+            w.write(&Field { name: "type", authorized: &[], sensitive: false, implicit_name: false }, Value::Str(v));
         }
         if let Some(v) = &self.tags {
-            w.write(&Field { name: "tags", authorized: &[], sensitive: false }, Value::Objects(v.iter().map(|o| o as &dyn Response).collect()));
+            w.write(&Field { name: "tags", authorized: &[], sensitive: false, implicit_name: false }, Value::Objects(v.iter().map(|o| o as &dyn Response).collect()));
         }
         if let Some(v) = &self.primary_tag {
-            w.write(&Field { name: "primarytag", authorized: &[], sensitive: false }, Value::Object(&**v));
+            w.write(&Field { name: "primarytag", authorized: &[], sensitive: false, implicit_name: false }, Value::Object(&**v));
         }
         if let Some(v) = &self.details {
-            w.write(&Field { name: "details", authorized: &[], sensitive: false }, Value::Pairs(v));
+            w.write(&Field { name: "details", authorized: &[], sensitive: false, implicit_name: false }, Value::Pairs(v));
         }
         if let Some(v) = &self.extra {
-            w.write(&Field { name: "extra", authorized: &[], sensitive: false }, Value::Json(v));
+            w.write(&Field { name: "extra", authorized: &[], sensitive: false, implicit_name: false }, Value::Json(v));
         }
         if let Some(v) = &self.password {
-            w.write(&Field { name: "password", authorized: &[], sensitive: true }, Value::Str(v));
+            w.write(&Field { name: "password", authorized: &[], sensitive: true, implicit_name: false }, Value::Str(v));
         }
         if let Some(v) = &self.instance_name {
-            w.write(&Field { name: "instancename", authorized: &[RoleType::Admin], sensitive: false }, Value::Str(v));
+            w.write(&Field { name: "instancename", authorized: &[RoleType::Admin], sensitive: false, implicit_name: false }, Value::Str(v));
         }
         if let Some(v) = &self.job_id {
-            w.write(&Field { name: "jobid", authorized: &[], sensitive: false }, Value::Str(v));
+            w.write(&Field { name: "jobid", authorized: &[], sensitive: false, implicit_name: false }, Value::Str(v));
         }
         if let Some(v) = &self.job_status {
-            w.write(&Field { name: "jobstatus", authorized: &[], sensitive: false }, Value::Int(i64::from(*v)));
+            w.write(&Field { name: "jobstatus", authorized: &[], sensitive: false, implicit_name: false }, Value::Int(i64::from(*v)));
         }
     }
 }
@@ -204,42 +204,42 @@ impl Response for FooResponse {
 
     fn write_fields(&self, w: &mut dyn FieldWriter) {
         if let Some(v) = &self.id {
-            w.write(&Field { name: "id", authorized: &[], sensitive: false }, Value::Str(v));
+            w.write(&Field { name: "id", authorized: &[], sensitive: false, implicit_name: false }, Value::Str(v));
         }
-        w.write(&Field { name: "count", authorized: &[], sensitive: false }, Value::Int(self.count));
-        w.write(&Field { name: "ratio", authorized: &[], sensitive: false }, Value::F32(self.ratio));
+        w.write(&Field { name: "count", authorized: &[], sensitive: false, implicit_name: false }, Value::Int(self.count));
+        w.write(&Field { name: "ratio", authorized: &[], sensitive: false, implicit_name: false }, Value::F32(self.ratio));
         if let Some(v) = &self.created {
-            w.write(&Field { name: "created", authorized: &[], sensitive: false }, Value::Date(v));
+            w.write(&Field { name: "created", authorized: &[], sensitive: false, implicit_name: false }, Value::Date(v));
         }
         if let Some(v) = &self.state {
-            w.write(&Field { name: "state", authorized: &[], sensitive: false }, Value::Name(v));
+            w.write(&Field { name: "state", authorized: &[], sensitive: false, implicit_name: false }, Value::Name(v));
         }
         if let Some(v) = &self.r#type {
-            w.write(&Field { name: "type", authorized: &[], sensitive: false }, Value::Str(v));
+            w.write(&Field { name: "type", authorized: &[], sensitive: false, implicit_name: false }, Value::Str(v));
         }
         if let Some(v) = &self.tags {
-            w.write(&Field { name: "tags", authorized: &[], sensitive: false }, Value::Objects(v.iter().map(|o| o as &dyn Response).collect()));
+            w.write(&Field { name: "tags", authorized: &[], sensitive: false, implicit_name: false }, Value::Objects(v.iter().map(|o| o as &dyn Response).collect()));
         }
         if let Some(v) = &self.primary_tag {
-            w.write(&Field { name: "primarytag", authorized: &[], sensitive: false }, Value::Object(&**v));
+            w.write(&Field { name: "primarytag", authorized: &[], sensitive: false, implicit_name: false }, Value::Object(&**v));
         }
         if let Some(v) = &self.details {
-            w.write(&Field { name: "details", authorized: &[], sensitive: false }, Value::Pairs(v));
+            w.write(&Field { name: "details", authorized: &[], sensitive: false, implicit_name: false }, Value::Pairs(v));
         }
         if let Some(v) = &self.extra {
-            w.write(&Field { name: "extra", authorized: &[], sensitive: false }, Value::Json(v));
+            w.write(&Field { name: "extra", authorized: &[], sensitive: false, implicit_name: false }, Value::Json(v));
         }
         if let Some(v) = &self.password {
-            w.write(&Field { name: "password", authorized: &[], sensitive: true }, Value::Str(v));
+            w.write(&Field { name: "password", authorized: &[], sensitive: true, implicit_name: false }, Value::Str(v));
         }
         if let Some(v) = &self.instance_name {
-            w.write(&Field { name: "instancename", authorized: &[RoleType::Admin], sensitive: false }, Value::Str(v));
+            w.write(&Field { name: "instancename", authorized: &[RoleType::Admin], sensitive: false, implicit_name: false }, Value::Str(v));
         }
         if let Some(v) = &self.job_id {
-            w.write(&Field { name: "jobid", authorized: &[], sensitive: false }, Value::Str(v));
+            w.write(&Field { name: "jobid", authorized: &[], sensitive: false, implicit_name: false }, Value::Str(v));
         }
         if let Some(v) = &self.job_status {
-            w.write(&Field { name: "jobstatus", authorized: &[], sensitive: false }, Value::Int(i64::from(*v)));
+            w.write(&Field { name: "jobstatus", authorized: &[], sensitive: false, implicit_name: false }, Value::Int(i64::from(*v)));
         }
     }
 }
@@ -278,13 +278,13 @@ impl Response for TagResponse {
 
     fn write_fields(&self, w: &mut dyn FieldWriter) {
         if let Some(v) = &self.key {
-            w.write(&Field { name: "key", authorized: &[], sensitive: false }, Value::Str(v));
+            w.write(&Field { name: "key", authorized: &[], sensitive: false, implicit_name: false }, Value::Str(v));
         }
         if let Some(v) = &self.job_id {
-            w.write(&Field { name: "jobid", authorized: &[], sensitive: false }, Value::Str(v));
+            w.write(&Field { name: "jobid", authorized: &[], sensitive: false, implicit_name: false }, Value::Str(v));
         }
         if let Some(v) = &self.job_status {
-            w.write(&Field { name: "jobstatus", authorized: &[], sensitive: false }, Value::Int(i64::from(*v)));
+            w.write(&Field { name: "jobstatus", authorized: &[], sensitive: false, implicit_name: false }, Value::Int(i64::from(*v)));
         }
     }
 }

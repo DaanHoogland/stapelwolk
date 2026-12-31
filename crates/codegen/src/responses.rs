@@ -132,7 +132,8 @@ fn response(
         let _ = writeln!(decl, "    /// Serialized as `{json}`; Java `{java_type} {java_field}`.");
         let _ = writeln!(decl, "    pub {ident}: {},", ty.rust());
 
-        let meta = field_meta(json, param);
+        let implicit = f.get("implicitName").and_then(Value::as_bool).unwrap_or(false);
+        let meta = field_meta(json, param, implicit);
         let value = ty.value("v");
         if ty.optional {
             let _ = writeln!(
@@ -189,7 +190,7 @@ fn response(
 
 /// `&Field { ... }` for a field: its JSON name, the roles that may see it, and whether it is
 /// left out of logs.
-fn field_meta(json: &str, param: Option<&Value>) -> String {
+fn field_meta(json: &str, param: Option<&Value>, implicit_name: bool) -> String {
     let roles: Vec<String> = param
         .and_then(|p| p.get("authorized"))
         .and_then(Value::as_array)
@@ -203,7 +204,7 @@ fn field_meta(json: &str, param: Option<&Value>) -> String {
         .and_then(Value::as_bool)
         .unwrap_or(false);
     format!(
-        "&Field {{ name: {}, authorized: &[{}], sensitive: {sensitive} }}",
+        "&Field {{ name: {}, authorized: &[{}], sensitive: {sensitive}, implicit_name: {implicit_name} }}",
         lit(json),
         roles.join(", ")
     )

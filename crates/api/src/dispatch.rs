@@ -14,7 +14,7 @@ use stapelwolk_core::{ApiErrorCode, CsError};
 
 use crate::generated::commands::COMMANDS;
 use crate::params::{ParamSpec, Params, ParseContext};
-use crate::response::{Response, RoleType, WriteOptions, to_json};
+use crate::response::{Response, RoleType, WriteOptions, to_json, to_xml};
 
 /// `@APICommand(responseView)`: which class serves an API name that has several.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -271,6 +271,50 @@ pub fn reply_to_json(info: &CommandInfo, reply: &Reply, options: &WriteOptions) 
         }
     }
     out.push('}');
+    out
+}
+
+/// A reply as `ApiResponseSerializer.toXMLSerializedString` writes it. `version` is the
+/// `cloud-stack-version` attribute of the root element, which Java adds only when
+/// `expose.cloudstack.version.api.xml.response` is on and the caller is not the system
+/// account.
+pub fn reply_to_xml(info: &CommandInfo, reply: &Reply, options: &WriteOptions, version: Option<&str>) -> String {
+    let name = info.response_name();
+    let mut out = format!(r#"<?xml version="1.0" encoding="UTF-8"?><{name}"#);
+    if let Some(v) = version {
+        out.push_str(&format!(r#" cloud-stack-version="{v}""#));
+    }
+    out.push('>');
+    match reply {
+        Reply::List {
+            count,
+            items,
+            object_name,
+        } => {
+            if let Some(c) = count.filter(|c| *c != 0) {
+                out.push_str(&format!("<count>{c}</count>"));
+            }
+            for item in items {
+                let element = object_name
+                    .clone()
+                    .unwrap_or_else(|| object_name_of(item.as_ref(), &name));
+                out.push_str(&to_xml(item.as_ref(), Some(&element), options));
+            }
+        }
+        Reply::Object { response, object_name } => {
+            let element = if is_unwrapped(response.as_ref()) {
+                None
+            } else {
+                Some(
+                    object_name
+                        .clone()
+                        .unwrap_or_else(|| object_name_of(response.as_ref(), &name)),
+                )
+            };
+            out.push_str(&to_xml(response.as_ref(), element.as_deref(), options));
+        }
+    }
+    out.push_str(&format!("</{name}>"));
     out
 }
 

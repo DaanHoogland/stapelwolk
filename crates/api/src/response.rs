@@ -13,6 +13,12 @@
 //! - dates are written as `yyyy-MM-dd'T'HH:mm:ssZ` in the server's time zone;
 //! - strings are URL-encoded when `encode.api.response` is on (enums are not);
 //! - numbers are written as Java's `toString` writes them.
+//!
+//! [`to_xml`] reproduces `ApiResponseSerializer.serializeResponseObjFieldsXML`, which differs:
+//! only fields with `@SerializedName`; every scalar written with `toString`, XML-escaped and,
+//! with `encode.api.response`, URL-encoded (enums and numbers too); dates neither; a list of
+//! strings as repeated elements, unescaped; a list of responses as one element per item,
+//! named after the field; lists of other types left out; maps as Java's `{k=v, ...}` text.
 
 use std::fmt::Write;
 
@@ -40,6 +46,9 @@ pub struct Field {
     pub authorized: &'static [RoleType],
     /// Left out of logs.
     pub sensitive: bool,
+    /// Serialized under its Java field name, without `@SerializedName`. Gson writes such
+    /// fields to JSON; the XML serializer skips them.
+    pub implicit_name: bool,
 }
 
 /// A point in time, written in the server's time zone.
@@ -215,6 +224,123 @@ impl FieldWriter for JsonWriter<'_> {
         self.out.push(':');
         self.value(value);
     }
+}
+
+/// Writes a response object's fields as XML, wrapped in `<object_name>` unless `None`.
+pub fn to_xml(response: &dyn Response, object_name: Option<&str>, options: &WriteOptions) -> String {
+    let mut w = XmlWriter {
+        out: String::new(),
+        options,
+    };
+    w.object(response, object_name);
+    w.out
+}
+
+struct XmlWriter<'o> {
+    out: String,
+    options: &'o WriteOptions,
+}
+
+impl XmlWriter<'_> {
+    fn object(&mut self, response: &dyn Response, name: Option<&str>) {
+        if let Some(n) = name {
+            let _ = write!(self.out, "<{n}>");
+        }
+        response.write_fields(self);
+        if let Some(n) = name {
+            let _ = write!(self.out, "</{n}>");
+        }
+    }
+
+    fn element(&mut self, name: &str, text: &str) {
+        let _ = write!(self.out, "<{name}>{text}</{name}>");
+    }
+
+    /// `toString`, escaped and, if configured, URL-encoded.
+    fn scalar(&mut self, name: &str, text: &str) {
+        let escaped = xml_escape(text);
+        let text = if self.options.encode {
+            url_encode(&escaped)
+        } else {
+            escaped
+        };
+        self.element(name, &text);
+    }
+}
+
+impl FieldWriter for XmlWriter<'_> {
+    fn write(&mut self, field: &Field, value: Value<'_>) {
+        if field.implicit_name || (!field.authorized.is_empty() && !field.authorized.contains(&self.options.caller)) {
+            return;
+        }
+        if self.options.log && field.sensitive {
+            return;
+        }
+        let name = field.name;
+        match value {
+            Value::Str(s) | Value::Name(s) => self.scalar(name, s),
+            Value::Int(i) => self.scalar(name, &i.to_string()),
+            Value::F64(f) => self.scalar(name, &java_double(f)),
+            Value::F32(f) => self.scalar(name, &java_float(f)),
+            Value::Bool(b) => self.scalar(name, if b { "true" } else { "false" }),
+            Value::Decimal(d) => self.scalar(name, &d.0),
+            Value::Date(t) => self.element(name, &format_date(*t, self.options.utc_offset_minutes)),
+            Value::Json(j) => self.scalar(name, &java_to_string(j)),
+            Value::Pairs(pairs) => {
+                let entries: Vec<String> = pairs.iter().map(|(k, v)| format!("{k}={v}")).collect();
+                self.scalar(name, &format!("{{{}}}", entries.join(", ")));
+            }
+            Value::Strs(items) => {
+                for s in items {
+                    self.element(name, s);
+                }
+            }
+            // Java skips collections of anything but strings and response objects.
+            Value::Ints(_) | Value::F64s(_) => {}
+            Value::Object(o) => {
+                // Java wraps a nested object in its own object name.
+                let own = o.object_names().first().copied().unwrap_or("null");
+                self.object(o, Some(own));
+            }
+            Value::Objects(items) => {
+                for o in items {
+                    self.object(o, Some(name));
+                }
+            }
+        }
+    }
+}
+
+/// Java's `toString` for a value carried as JSON: maps as `{k=v, ...}`, lists as `[a, b]`.
+fn java_to_string(v: &serde_json::Value) -> String {
+    match v {
+        serde_json::Value::Null => "null".into(),
+        serde_json::Value::String(s) => s.clone(),
+        serde_json::Value::Array(items) => {
+            format!("[{}]", items.iter().map(java_to_string).collect::<Vec<_>>().join(", "))
+        }
+        serde_json::Value::Object(m) => {
+            let entries: Vec<String> = m.iter().map(|(k, v)| format!("{k}={}", java_to_string(v))).collect();
+            format!("{{{}}}", entries.join(", "))
+        }
+        other => other.to_string(),
+    }
+}
+
+/// `ApiResponseSerializer.escapeSpecialXmlChars`.
+pub(crate) fn xml_escape(s: &str) -> String {
+    let mut out = String::with_capacity(s.len());
+    for c in s.chars() {
+        match c {
+            '"' => out.push_str("&quot;"),
+            '\'' => out.push_str("&apos;"),
+            '<' => out.push_str("&lt;"),
+            '>' => out.push_str("&gt;"),
+            '&' => out.push_str("&amp;"),
+            c => out.push(c),
+        }
+    }
+    out
 }
 
 /// A JSON string as CloudStack writes it. Gson escapes HTML characters and the like as

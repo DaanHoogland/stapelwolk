@@ -13,13 +13,14 @@
 //! Errors use CloudStack's envelope: `uuidList` (JSON only), `errorcode`, `cserrorcode` and
 //! `errortext`, with the HTTP status equal to `errorcode`.
 //!
-//! Not done yet: XML for successful replies (answered with a 530 saying so), async jobs.
+//! Not done yet: async jobs, and the `cloud-stack-version` attribute of XML replies for
+//! authenticated callers when `expose.cloudstack.version.api.xml.response` is on.
 
 use stapelwolk_core::{ApiErrorCode, CsError};
 
-use crate::dispatch::{Call, Registry, reply_to_json, select};
+use crate::dispatch::{Call, Registry, reply_to_json, reply_to_xml, select};
 use crate::params::{EntityResolver, Params, ParseContext};
-use crate::response::{WriteOptions, json_string};
+use crate::response::{WriteOptions, json_string, xml_escape};
 
 /// The HTTP reply to a request.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -83,23 +84,27 @@ impl Server<'_> {
         };
         match self.registry.run(info, &params, &cx, call) {
             Err(e) => error(&wrapper, &e),
-            Ok(reply) if json => {
+            Ok(reply) => {
                 let options = WriteOptions {
                     caller: call.caller,
                     log: false,
                     encode: false,
                     utc_offset_minutes: self.utc_offset_minutes,
                 };
-                HttpReply {
-                    status: 200,
-                    content_type: JSON,
-                    body: reply_to_json(info, &reply, &options),
+                if json {
+                    HttpReply {
+                        status: 200,
+                        content_type: JSON,
+                        body: reply_to_json(info, &reply, &options),
+                    }
+                } else {
+                    HttpReply {
+                        status: 200,
+                        content_type: XML,
+                        body: reply_to_xml(info, &reply, &options, None),
+                    }
                 }
             }
-            Ok(_) => error(
-                &wrapper,
-                &CsError::internal("XML responses are not implemented by Stapelwolk yet"),
-            ),
         }
     }
 }
@@ -129,20 +134,4 @@ pub fn error_reply(wrapper: &str, e: &CsError, json: bool) -> HttpReply {
             ),
         }
     }
-}
-
-/// Text content as `ApiResponseSerializer.escapeSpecialXmlChars` writes it.
-fn xml_escape(s: &str) -> String {
-    let mut out = String::with_capacity(s.len());
-    for c in s.chars() {
-        match c {
-            '&' => out.push_str("&amp;"),
-            '<' => out.push_str("&lt;"),
-            '>' => out.push_str("&gt;"),
-            '"' => out.push_str("&quot;"),
-            '\'' => out.push_str("&apos;"),
-            c => out.push(c),
-        }
-    }
-    out
 }
