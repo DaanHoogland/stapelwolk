@@ -10,7 +10,7 @@ publish.workspace = true
 
 [package.metadata.stapelwolk]
 layer = "domain"
-tables = ["cloud.account", "cloud.domain"]
+tables = ["cloud.account", "cloud.domain", "cloud.roles", "cloud.api_keypair"]
 
 [lints]
 workspace = true

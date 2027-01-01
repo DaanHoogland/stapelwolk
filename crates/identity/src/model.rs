@@ -83,6 +83,21 @@ pub struct Account {
     pub state: String,
 }
 
+/// A `roles` row that is not removed.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Role {
+    /// `id`
+    pub id: i64,
+    /// `uuid`
+    pub uuid: Option<String>,
+    /// `name`
+    pub name: Option<String>,
+    /// `role_type`, the name of a `RoleType`, such as `Admin`.
+    pub role_type: String,
+    /// `public_role`
+    pub public: bool,
+}
+
 /// A `domain` row that is not removed.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Domain {

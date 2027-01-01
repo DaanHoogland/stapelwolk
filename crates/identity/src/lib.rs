@@ -11,5 +11,5 @@
 mod model;
 mod repo;
 
-pub use model::{Account, AccountType, Domain};
-pub use repo::{DomainSearch, Identity};
+pub use model::{Account, AccountType, Domain, Role};
+pub use repo::{AccountSearch, DomainSearch, Identity};

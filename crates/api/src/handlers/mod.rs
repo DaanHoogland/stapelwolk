@@ -3,18 +3,84 @@
 //! Handlers: commands translated into calls on the domain contexts, and their results into
 //! response objects. The logic stays in the contexts; a handler only maps.
 
+pub mod accounts;
 pub mod capabilities;
 pub mod domains;
+pub(crate) mod limits;
 
 use std::fmt::Display;
 
 use stapelwolk_config::{DbStore, Settings};
-use stapelwolk_core::CsError;
+use stapelwolk_core::{ApiErrorCode, CsError};
 use stapelwolk_identity::Identity;
 
 /// An unexpected failure, reported as Java reports an exception it did not expect: 530.
 pub(crate) fn internal(e: impl Display) -> CsError {
     CsError::internal(e.to_string())
+}
+
+/// A feature a handler does not support yet: 432, as for a command without a handler,
+/// rather than a reply that differs from CloudStack's.
+pub(crate) fn not_yet(command: &str, what: &str) -> CsError {
+    CsError::new(
+        ApiErrorCode::UnsupportedAction,
+        format!("{command} {what} is not supported by Stapelwolk yet"),
+    )
+}
+
+/// A `DATETIME` column, which CloudStack stores in UTC, as a response date.
+pub(crate) fn timestamp(t: sqlx::types::chrono::NaiveDateTime) -> crate::response::Timestamp {
+    crate::response::Timestamp {
+        epoch_seconds: t.and_utc().timestamp(),
+    }
+}
+
+/// `ApiResponseHelper.getPrettyDomainPath`: `/a/b/` becomes `ROOT/a/b`.
+pub(crate) fn pretty_path(path: &str) -> String {
+    let mut p = format!("ROOT{path}");
+    p.pop();
+    p
+}
+
+/// The `details` parameter of `listDomains` and `listAccounts` (`ApiConstants.DomainDetails`):
+/// whether the resource limits are wanted.
+pub(crate) fn wants_resources(details: &Option<Vec<String>>) -> Result<bool, CsError> {
+    let Some(details) = details.as_ref().filter(|d| !d.is_empty()) else {
+        return Ok(true);
+    };
+    let mut resources = false;
+    for d in details {
+        match d.as_str() {
+            "all" | "resource" => resources = true,
+            "min" => {}
+            _ => {
+                return Err(CsError::invalid_parameter_value(
+                    "The details parameter contains a non permitted value. The allowed values are [all, resource, min]",
+                ));
+            }
+        }
+    }
+    Ok(resources)
+}
+
+/// Whether `ResourceLimitManagerImpl.updateTaggedResourceLimitsAndCountsForAccountsOrDomains`
+/// would add tagged limits: a host or storage tag is configured (and is `tag`, if given).
+pub(crate) async fn tagged_limits(settings: &Settings<DbStore, Identity>, tag: Option<&str>) -> Result<bool, CsError> {
+    for name in ["resource.limit.host.tags", "resource.limit.storage.tags"] {
+        let value = settings.global(name).await.map_err(internal)?.unwrap_or_default();
+        if value.is_empty() {
+            continue;
+        }
+        let mut tags = value.split(',').map(str::trim);
+        let configured = match tag.filter(|t| !t.is_empty()) {
+            Some(t) => tags.any(|x| x == t),
+            None => true,
+        };
+        if configured {
+            return Ok(true);
+        }
+    }
+    Ok(false)
 }
 
 /// `BaseListCmd`'s paging: the offset and the page size (`None` for all), from `page`,
@@ -141,6 +207,17 @@ mod tests {
         assert_eq!(java_hash("polygenelubricants"), i32::MIN);
         assert!(commons_boolean(Some("Yes")) && commons_boolean(Some("t")) && !commons_boolean(Some("1")));
         assert!(parse_boolean(Some("TRUE")) && !parse_boolean(Some("yes")) && !parse_boolean(None));
+    }
+
+    #[test]
+    fn paths_and_details() {
+        assert_eq!(pretty_path("/"), "ROOT");
+        assert_eq!(pretty_path("/a/b/"), "ROOT/a/b");
+        assert!(wants_resources(&None).unwrap());
+        assert!(wants_resources(&Some(vec![])).unwrap());
+        assert!(!wants_resources(&Some(vec!["min".into()])).unwrap());
+        assert!(wants_resources(&Some(vec!["min".into(), "resource".into()])).unwrap());
+        assert_eq!(wants_resources(&Some(vec!["ALL".into()])).unwrap_err().code.code(), 431);
     }
 
     #[test]

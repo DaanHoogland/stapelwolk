@@ -17,7 +17,11 @@ use stapelwolk_conformance::target::InProcess;
 
 /// Scenarios, each with the commands whose steps real handlers answer; an empty list means
 /// every step.
-const SCENARIOS: &[(&str, &[&str])] = &[("capabilities", &[]), ("errors", &[]), ("lists", &["listDomains"])];
+const SCENARIOS: &[(&str, &[&str])] = &[
+    ("capabilities", &[]),
+    ("errors", &[]),
+    ("lists", &["listDomains", "listAccounts"]),
+];
 
 #[tokio::test]
 #[ignore = "needs the reference's database (STAPELWOLK_REFERENCE_DATABASE_URL)"]

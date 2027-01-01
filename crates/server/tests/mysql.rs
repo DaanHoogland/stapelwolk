@@ -13,7 +13,9 @@ use stapelwolk_api::dispatch::Call;
 use stapelwolk_api::params::NoEntities;
 use stapelwolk_api::request::Server;
 use stapelwolk_db::Db;
-use stapelwolk_db::tables::cloud::{Configuration, Domain, DomainDetails, ResourceLimit};
+use stapelwolk_db::tables::cloud::{
+    Account, AccountDetails, ApiKeypair, Configuration, Domain, DomainDetails, ResourceLimit, Roles, User,
+};
 
 const PARENT: u64 = 900_301;
 const CHILD: u64 = 900_302;
@@ -51,7 +53,9 @@ async fn setting(db: &Db, name: &str) -> Option<String> {
     sqlx::Row::try_get(&row, Configuration::Value.name()).unwrap()
 }
 
-async fn list(db: &Db, params: &[(&str, &str)]) -> Value {
+/// Runs `command` as the integration API's system account: the status and the JSON inside
+/// the response element.
+async fn call(db: &Db, command: &str, params: &[(&str, &str)]) -> (u16, Value) {
     let registry = stapelwolk_server::handlers(db);
     let server = Server {
         registry: &registry,
@@ -59,14 +63,22 @@ async fn list(db: &Db, params: &[(&str, &str)]) -> Value {
         utc_offset_minutes: 0,
     };
     let mut pairs = vec![
-        ("command".to_string(), "listDomains".to_string()),
+        (String::from("command"), command.to_string()),
         ("response".into(), "json".into()),
     ];
     pairs.extend(params.iter().map(|(k, v)| (k.to_string(), v.to_string())));
     let reply = server.handle(&pairs, &Call::system()).await;
     let body: Value = serde_json::from_str(&reply.body).unwrap_or_else(|e| panic!("{e}: {}", reply.body));
-    assert_eq!(reply.status, 200, "{body}");
-    body["listdomainsresponse"].clone()
+    (
+        reply.status,
+        body[format!("{}response", command.to_lowercase())].clone(),
+    )
+}
+
+async fn list(db: &Db, params: &[(&str, &str)]) -> Value {
+    let (status, body) = call(db, "listDomains", params).await;
+    assert_eq!(status, 200, "{body}");
+    body
 }
 
 fn domain<'a>(response: &'a Value, name: &str) -> &'a Value {
@@ -194,4 +206,240 @@ async fn list_domains_on_a_tree() {
     assert_eq!(list(&db, &[("name", "no-such-domain")]).await, serde_json::json!({}));
 
     cleanup(&db).await;
+}
+
+const LA_DOMAIN: u64 = 900_311;
+const LA_ACCOUNT: u64 = 900_310;
+const LA_USER: u64 = 900_320;
+
+async fn cleanup_accounts(db: &Db) {
+    for q in [
+        Query::delete()
+            .from_table(ApiKeypair::Table)
+            .and_where(Expr::col(ApiKeypair::UserId).eq(LA_USER))
+            .to_owned(),
+        Query::delete()
+            .from_table(User::Table)
+            .and_where(Expr::col(User::Id).eq(LA_USER))
+            .to_owned(),
+        Query::delete()
+            .from_table(AccountDetails::Table)
+            .and_where(Expr::col(AccountDetails::AccountId).eq(LA_ACCOUNT))
+            .to_owned(),
+        Query::delete()
+            .from_table(ResourceLimit::Table)
+            .and_where(Expr::col(ResourceLimit::AccountId).eq(LA_ACCOUNT))
+            .to_owned(),
+        Query::delete()
+            .from_table(Account::Table)
+            .and_where(Expr::col(Account::Id).eq(LA_ACCOUNT))
+            .to_owned(),
+        Query::delete()
+            .from_table(Domain::Table)
+            .and_where(Expr::col(Domain::Id).eq(LA_DOMAIN))
+            .to_owned(),
+    ] {
+        db.execute(&q).await.unwrap();
+    }
+}
+
+async fn accounts(db: &Db, params: &[(&str, &str)]) -> Value {
+    let (status, body) = call(db, "listAccounts", params).await;
+    assert_eq!(status, 200, "{body}");
+    body
+}
+
+fn count(v: &Value) -> i64 {
+    v["count"].as_i64().unwrap_or(0)
+}
+
+#[tokio::test]
+#[ignore = "needs a database (STAPELWOLK_TEST_DATABASE_URL)"]
+async fn list_accounts_in_a_domain() {
+    if env::var("STAPELWOLK_TEST_DATABASE_WRITE").as_deref() != Ok("1") {
+        eprintln!("skipped: set STAPELWOLK_TEST_DATABASE_WRITE=1 to allow writes");
+        return;
+    }
+    let url = env::var("STAPELWOLK_TEST_DATABASE_URL").expect("set STAPELWOLK_TEST_DATABASE_URL");
+    let db = Db::connect_url(&url).await.unwrap();
+    let Some(vm_default) = setting(&db, "max.account.user.vms").await else {
+        eprintln!("skipped: not a deployed database");
+        return;
+    };
+    let role = Query::select()
+        .column(Roles::Uuid)
+        .from(Roles::Table)
+        .and_where(Expr::col(Roles::Id).eq(4))
+        .to_owned();
+    let role = db.fetch_optional(&role).await.unwrap().unwrap();
+    let user_role: Option<String> = sqlx::Row::try_get(&role, Roles::Uuid.name()).unwrap();
+    cleanup_accounts(&db).await;
+    for q in [
+        Query::insert()
+            .into_table(Domain::Table)
+            .columns([
+                Domain::Id,
+                Domain::Parent,
+                Domain::Name,
+                Domain::Uuid,
+                Domain::Owner,
+                Domain::Path,
+                Domain::Level,
+            ])
+            .values_panic([
+                Expr::val(LA_DOMAIN),
+                Expr::val(1),
+                Expr::val("sw-la"),
+                Expr::val("6f1e1d3c-0000-4000-8000-000000900311"),
+                Expr::val(2),
+                Expr::val("/sw-la/"),
+                Expr::val(1),
+            ])
+            .to_owned(),
+        Query::insert()
+            .into_table(Account::Table)
+            .columns([
+                Account::Id,
+                Account::AccountName,
+                Account::Uuid,
+                Account::Type,
+                Account::RoleId,
+                Account::DomainId,
+                Account::Created,
+            ])
+            .values_panic([
+                Expr::val(LA_ACCOUNT),
+                Expr::val("sw-la"),
+                Expr::val("6f1e1d3c-0000-4000-8000-000000900310"),
+                Expr::val(0),
+                Expr::val(4),
+                Expr::val(LA_DOMAIN),
+                Expr::cust("'2026-12-31 11:00:00'"),
+            ])
+            .to_owned(),
+        Query::insert()
+            .into_table(User::Table)
+            .columns([
+                User::Id,
+                User::Uuid,
+                User::Username,
+                User::Password,
+                User::AccountId,
+                User::Created,
+            ])
+            .values_panic([
+                Expr::val(LA_USER),
+                Expr::val("6f1e1d3c-0000-4000-8000-000000900320"),
+                Expr::val("sw-la-user"),
+                Expr::val("x"),
+                Expr::val(LA_ACCOUNT),
+                Expr::cust("'2026-12-31 11:00:01'"),
+            ])
+            .to_owned(),
+        Query::insert()
+            .into_table(ApiKeypair::Table)
+            .columns([
+                ApiKeypair::Uuid,
+                ApiKeypair::Name,
+                ApiKeypair::DomainId,
+                ApiKeypair::AccountId,
+                ApiKeypair::UserId,
+                ApiKeypair::ApiKey,
+                ApiKeypair::SecretKey,
+                ApiKeypair::Created,
+            ])
+            .values_panic([
+                Expr::val("6f1e1d3c-0000-4000-8000-000000900330"),
+                Expr::val("sw-la-key"),
+                Expr::val(LA_DOMAIN),
+                Expr::val(LA_ACCOUNT),
+                Expr::val(LA_USER),
+                Expr::val("sw-la-api-key"),
+                Expr::val("not-a-real-secret"),
+                Expr::cust("NOW()"),
+            ])
+            .to_owned(),
+        Query::insert()
+            .into_table(ResourceLimit::Table)
+            .columns([ResourceLimit::AccountId, ResourceLimit::Type, ResourceLimit::Max])
+            .values_panic([Expr::val(LA_ACCOUNT), Expr::val("vpc"), Expr::val(4)])
+            .to_owned(),
+        Query::insert()
+            .into_table(AccountDetails::Table)
+            .columns([AccountDetails::AccountId, AccountDetails::Name, AccountDetails::Value])
+            .values_panic([Expr::val(LA_ACCOUNT), Expr::val("sw.detail"), Expr::val("1")])
+            .to_owned(),
+    ] {
+        db.execute(&q).await.unwrap();
+    }
+
+    // Without listall, a root admin sees only its own account, and the system account never.
+    assert_eq!(accounts(&db, &[("keyword", "sw-la")]).await, serde_json::json!({}));
+
+    let found = accounts(&db, &[("listall", "true"), ("keyword", "sw-la")]).await;
+    assert_eq!(count(&found), 1, "{found}");
+    let a = &found["account"][0];
+    assert_eq!(a["name"], "sw-la");
+    assert_eq!(a["accounttype"], 0);
+    assert_eq!(a["roleid"].as_str(), user_role.as_deref());
+    assert_eq!(a["roletype"], "User");
+    assert_eq!(a["rolename"], "User");
+    assert_eq!(a["domain"], "sw-la");
+    assert_eq!(a["domainpath"], "ROOT/sw-la");
+    assert_eq!(a["created"], "2026-12-31T11:00:00+0000");
+    assert_eq!(a["vpclimit"], "4");
+    let vm = if vm_default.parse::<i64>().unwrap() < 0 {
+        "Unlimited".to_string()
+    } else {
+        vm_default
+    };
+    assert_eq!(a["vmlimit"], vm.as_str());
+    assert_eq!(a["vmrunning"], 0);
+    assert_eq!(a["apikeyaccess"], "INHERIT");
+    assert_eq!(a["isdefault"], false);
+    assert_eq!(a["groups"], serde_json::json!([]));
+    assert_eq!(a["accountdetails"], serde_json::json!({"sw.detail": "1"}));
+    let u = &a["user"][0];
+    assert_eq!(u["username"], "sw-la-user");
+    assert_eq!(u["usersource"], "native");
+    assert_eq!(u["apikey"], "sw-la-api-key");
+    assert!(u.get("secretkey").is_none());
+    assert_eq!(u["roletype"], "User");
+    assert_eq!(u["account"], "sw-la");
+    assert_eq!(u["iscallerchilddomain"], false);
+    assert_eq!(u["is2famandated"], false);
+    assert!(
+        u.get("apikeyaccess").is_none(),
+        "users are listed in the restricted view"
+    );
+
+    // Filters, each on top of listall and the keyword.
+    for (extra, want) in [
+        (("apikeyaccess", "Inherit"), 1),
+        (("apikeyaccess", "enabled"), 0),
+        (("accounttype", "2"), 0),
+        // An unknown type filters nothing.
+        (("accounttype", "99"), 1),
+        (("state", "disabled"), 0),
+        (("name", "sw-la"), 1),
+    ] {
+        let got = accounts(&db, &[("listall", "true"), ("keyword", "sw-la"), extra]).await;
+        assert_eq!(count(&got), want, "{extra:?}: {got}");
+    }
+    // The keyword also matches the state.
+    assert!(count(&accounts(&db, &[("listall", "true"), ("keyword", "nabl")]).await) >= 1);
+    let min = accounts(&db, &[("listall", "true"), ("keyword", "sw-la"), ("details", "min")]).await;
+    assert!(min["account"][0].get("vmlimit").is_none());
+    assert!(min["account"][0].get("vmrunning").is_none());
+
+    let bad = [("listall", "true"), ("apikeyaccess", "sometimes")];
+    let (status, err) = call(&db, "listAccounts", &bad).await;
+    assert_eq!(status, 431);
+    assert_eq!(
+        err["errortext"],
+        "ApiKeyAccess value can only be Enabled/Disabled/Inherit"
+    );
+    assert_eq!(err["cserrorcode"], 4350);
+
+    cleanup_accounts(&db).await;
 }

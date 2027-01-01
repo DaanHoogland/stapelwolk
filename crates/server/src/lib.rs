@@ -8,7 +8,10 @@ pub mod integration;
 
 use stapelwolk_accounting::{DbSource, Limits};
 use stapelwolk_api::dispatch::Registry;
-use stapelwolk_api::generated::commands::{ListDomainsCmd, ListDomainsCmdByAdmin};
+use stapelwolk_api::generated::commands::{
+    ListAccountsCmd, ListAccountsCmdByAdmin, ListDomainsCmd, ListDomainsCmdByAdmin,
+};
+use stapelwolk_api::handlers::accounts::ListAccounts;
 use stapelwolk_api::handlers::capabilities::ListCapabilities;
 use stapelwolk_api::handlers::domains::ListDomains;
 use stapelwolk_api::views::{DEFAULT_BATCH_SIZE, Views};
@@ -49,5 +52,15 @@ pub fn handlers(db: &Db) -> Registry {
     };
     registry.register::<ListDomainsCmd, _>(list_domains());
     registry.register::<ListDomainsCmdByAdmin, _>(list_domains());
+    let list_accounts = || ListAccounts {
+        identity: Identity::new(db.clone()),
+        views: Views::new(db.clone(), DEFAULT_BATCH_SIZE),
+        limits: Limits::new(DbSource::new(db.clone())),
+        settings: Settings::new(DbStore::new(db.clone()), Identity::new(db.clone())),
+        details: DbStore::new(db.clone()),
+        governance: Governance::new(db.clone()),
+    };
+    registry.register::<ListAccountsCmd, _>(list_accounts());
+    registry.register::<ListAccountsCmdByAdmin, _>(list_accounts());
     registry
 }

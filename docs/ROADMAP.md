@@ -78,7 +78,13 @@ early, and earn trust before it writes anything.
 - [ ] Record a `domains` scenario from the Java server (filters, paging, `details`, errors)
   and, on a scratch copy, one with a domain tree.
 - [ ] Async UUID resolution, so `id=<uuid>` and other UUID parameters resolve over HTTP.
-- [ ] `listAccounts` (with users, roles and groups).
+- [x] `listAccounts` for root admins: every branch of the search (listall, domainid and
+  isrecursive, id, name, type, state, keyword on name and state, apikeyaccess, paging), the
+  response with roles, limits (public IPs capped at the free addresses), users with their
+  latest API key and 2FA state, and details. Matches the recordings on the reference
+  database. Answered with 432 for now: other callers, `showicon` with an icon, tagged limits,
+  and users with API keys while `use.secret.key.in.response` is on.
+- [ ] Mask `apikeyaccess` no longer (only real credentials), and record again.
 - [ ] The authenticated API on port 8080 (signatures, sessions), the registry from
   `entityType` to table for UUID parameters, and the server's time zone for dates.
 - [x] Specs refreshed to the commit the reference server runs (`main` at `350b3a9`).

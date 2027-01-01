@@ -44,6 +44,29 @@ impl DbStore {
             })
             .collect()
     }
+
+    /// Every `account_details` row of an account, as `(name, value)` in the order the database
+    /// returns them (`AccountDetailsDao.findDetails`, before it fills its `HashMap`). These
+    /// include the account's setting overrides, with the values as stored.
+    pub async fn account_details(&self, account_id: i64) -> Result<Vec<(String, String)>, ConfigError> {
+        let query = Query::select()
+            .columns([AccountDetails::Name, AccountDetails::Value])
+            .from(AccountDetails::Table)
+            .and_where(Expr::col(AccountDetails::AccountId).eq(account_id))
+            .to_owned();
+        let db = |e: sqlx::Error| ConfigError::Db(e.into());
+        self.db
+            .fetch_all(&query)
+            .await?
+            .iter()
+            .map(|r| {
+                Ok((
+                    r.try_get(AccountDetails::Name.name()).map_err(db)?,
+                    r.try_get(AccountDetails::Value.name()).map_err(db)?,
+                ))
+            })
+            .collect()
+    }
 }
 
 impl Store for DbStore {

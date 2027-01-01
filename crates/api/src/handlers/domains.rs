@@ -12,9 +12,9 @@
 //! an icon, and tagged resource limits (`resource.limit.host.tags` or
 //! `resource.limit.storage.tags` set).
 
-use stapelwolk_accounting::{BYTES_PER_GIB, DbSource, Limits, ROOT_DOMAIN, ResourceType, UNLIMITED};
+use stapelwolk_accounting::{DbSource, Limits, ROOT_DOMAIN, ResourceType, UNLIMITED};
 use stapelwolk_config::{DbStore, Settings};
-use stapelwolk_core::{ApiErrorCode, CsError, RoleType};
+use stapelwolk_core::{CsError, RoleType};
 use stapelwolk_db::tables::cloud::DomainViewRow;
 use stapelwolk_governance::Governance;
 use stapelwolk_identity::{DomainSearch, Identity};
@@ -22,8 +22,11 @@ use stapelwolk_identity::{DomainSearch, Identity};
 use crate::dispatch::{Call, Handler, Reply};
 use crate::generated::commands::{ListDomainsCmd, ListDomainsCmdByAdmin};
 use crate::generated::responses::DomainResponse;
-use crate::handlers::{internal, java_hashmap_entries, paging};
-use crate::response::{Response, Timestamp, java_double};
+use crate::handlers::limits::{display, row_limits, set_limits};
+use crate::handlers::{
+    internal, java_hashmap_entries, not_yet, paging, pretty_path, tagged_limits, timestamp, wants_resources,
+};
+use crate::response::Response;
 use crate::views::Views;
 
 /// What `listDomains` needs from the contexts.
@@ -81,76 +84,13 @@ macro_rules! request_from {
 request_from!(ListDomainsCmd);
 request_from!(ListDomainsCmdByAdmin);
 
-fn not_yet(what: &str) -> CsError {
-    CsError::new(
-        ApiErrorCode::UnsupportedAction,
-        format!("listDomains {what} is not supported by Stapelwolk yet"),
-    )
-}
-
-/// `ApiConstants.DomainDetails`: whether the resource limits are wanted.
-fn wants_resources(details: &Option<Vec<String>>) -> Result<bool, CsError> {
-    let Some(details) = details.as_ref().filter(|d| !d.is_empty()) else {
-        return Ok(true);
-    };
-    let mut resources = false;
-    for d in details {
-        match d.as_str() {
-            "all" | "resource" => resources = true,
-            "min" => {}
-            _ => {
-                return Err(CsError::invalid_parameter_value(
-                    "The details parameter contains a non permitted value. The allowed values are [all, resource, min]",
-                ));
-            }
-        }
-    }
-    Ok(resources)
-}
-
-/// `ApiResponseHelper.getPrettyDomainPath`: `/a/b/` becomes `ROOT/a/b`.
-fn pretty_path(path: &str) -> String {
-    let mut p = format!("ROOT{path}");
-    p.pop();
-    p
-}
-
-/// The limit, total and available amount of one resource type, as `setResourceLimits` shows
-/// them.
-struct Shown {
-    limit: String,
-    total: i64,
-    available: String,
-}
-
-fn show(limit: i64, total: Option<i64>, ty: ResourceType, full_view: bool) -> Shown {
-    let unlimited = full_view || limit == UNLIMITED;
-    let (limit, total) = if ty.is_storage() {
-        (limit / BYTES_PER_GIB, total.unwrap_or(0) / BYTES_PER_GIB)
-    } else {
-        (limit, total.unwrap_or(0))
-    };
-    let shown = |v: i64| {
-        if unlimited {
-            "Unlimited".to_string()
-        } else {
-            v.to_string()
-        }
-    };
-    Shown {
-        limit: shown(limit),
-        total,
-        available: shown(limit - total),
-    }
-}
-
 impl ListDomains {
     async fn list(&self, call: Call, req: Request, full: bool) -> Result<Reply, CsError> {
         if call.caller != RoleType::Admin {
-            return Err(not_yet("for callers other than root admins"));
+            return Err(not_yet("listDomains", "for callers other than root admins"));
         }
         if req.tags {
-            return Err(not_yet("with the tags parameter"));
+            return Err(not_yet("listDomains", "with the tags parameter"));
         }
         // searchForDomainIdsAndCount. A root admin sees every domain, so `listall` and the
         // access check on `id` change nothing.
@@ -185,8 +125,9 @@ impl ListDomains {
         let rows = self.views.domains(&ids).await.map_err(internal)?;
 
         // updateDomainResponse: tagged limits and icons, which this does not render yet.
-        if resources && self.tagged_limits(req.tag.as_deref()).await? {
+        if resources && tagged_limits(&self.settings, req.tag.as_deref()).await? {
             return Err(not_yet(
+                "listDomains",
                 "with tagged resource limits (resource.limit.host.tags or resource.limit.storage.tags)",
             ));
         }
@@ -195,10 +136,10 @@ impl ListDomains {
         for row in &rows {
             let uuid = row.uuid.clone().unwrap_or_default();
             if self.governance.has_tags("Domain", &uuid).await.map_err(internal)? {
-                return Err(not_yet("for domains with resource tags"));
+                return Err(not_yet("listDomains", "for domains with resource tags"));
             }
             if req.show_icon && self.governance.has_icon("Domain", &uuid).await.map_err(internal)? {
-                return Err(not_yet("with showicon for domains with an icon"));
+                return Err(not_yet("listDomains", "with showicon for domains with an icon"));
             }
             items.push(Box::new(self.response(row, &rows, full, resources, &call).await?));
         }
@@ -207,26 +148,6 @@ impl ListDomains {
             items,
             object_name: None,
         })
-    }
-
-    /// Whether `ResourceLimitManagerImpl.updateTaggedResourceLimitsAndCountsForAccountsOrDomains`
-    /// would add tagged limits: a host or storage tag is configured (and is `tag`, if given).
-    async fn tagged_limits(&self, tag: Option<&str>) -> Result<bool, CsError> {
-        for name in ["resource.limit.host.tags", "resource.limit.storage.tags"] {
-            let value = self.settings.global(name).await.map_err(internal)?.unwrap_or_default();
-            if value.is_empty() {
-                continue;
-            }
-            let mut tags = value.split(',').map(str::trim);
-            let configured = match tag.filter(|t| !t.is_empty()) {
-                Some(t) => tags.any(|x| x == t),
-                None => true,
-            };
-            if configured {
-                return Ok(true);
-            }
-        }
-        Ok(false)
     }
 
     /// `DomainJoinDaoImpl.newDomainResponse`, after `createDomainResponse` found the parent.
@@ -257,9 +178,7 @@ impl ListDomains {
             network_domain: row.network_domain.clone(),
             path: Some(pretty_path(&row.path)),
             state: Some(row.state.clone()),
-            created: row.created.map(|c| Timestamp {
-                epoch_seconds: c.and_utc().timestamp(),
-            }),
+            created: row.created.map(timestamp),
             has_annotation: Some(
                 self.governance
                     .has_annotations("DOMAIN", &uuid, call.caller == RoleType::Admin)
@@ -282,161 +201,22 @@ impl ListDomains {
     /// `DomainJoinDaoImpl.setResourceLimits` and the project limits after it.
     async fn set_limits(&self, r: &mut DomainResponse, row: &DomainViewRow, full_view: bool) -> Result<(), CsError> {
         let id = row.id as i64;
-        let limit = |own: Option<i64>, ty: ResourceType| async move {
-            self.limits.domain_or(own, id, ty).await.map_err(internal)
-        };
-        // The instance limit alone takes the full view as "is ROOT"; the others check the id.
-        let vm = if full_view {
-            UNLIMITED
-        } else {
-            match row.vm_limit {
-                Some(own) => own,
-                None => self.limits.domain(id, ResourceType::UserVm).await.map_err(internal)?,
-            }
-        };
-        let s = show(vm, row.vm_total, ResourceType::UserVm, full_view);
-        (r.vm_limit, r.vm_total, r.vm_available) = (Some(s.limit), Some(s.total), Some(s.available));
-        macro_rules! set {
-            ($own:ident, $total:ident, $ty:expr, $l:ident, $t:ident, $a:ident) => {{
-                let s = show(limit(row.$own, $ty).await?, row.$total, $ty, full_view);
-                (r.$l, r.$t, r.$a) = (Some(s.limit), Some(s.total), Some(s.available));
-            }};
+        let (own, totals) = row_limits!(row);
+        let mut limits = [UNLIMITED; 17];
+        for (i, ty) in ResourceType::ALL.into_iter().enumerate() {
+            limits[i] = if ty == ResourceType::UserVm {
+                // The instance limit alone takes the full view as "is ROOT"; the others check
+                // the id.
+                match (full_view, own[i]) {
+                    (true, _) => UNLIMITED,
+                    (false, Some(max)) => max,
+                    (false, None) => self.limits.domain(id, ty).await.map_err(internal)?,
+                }
+            } else {
+                self.limits.domain_or(own[i], id, ty).await.map_err(internal)?
+            };
         }
-        set!(
-            ip_limit,
-            ip_total,
-            ResourceType::PublicIp,
-            ip_limit,
-            ip_total,
-            ip_available
-        );
-        set!(
-            volume_limit,
-            volume_total,
-            ResourceType::Volume,
-            volume_limit,
-            volume_total,
-            volume_available
-        );
-        set!(
-            snapshot_limit,
-            snapshot_total,
-            ResourceType::Snapshot,
-            snapshot_limit,
-            snapshot_total,
-            snapshot_available
-        );
-        set!(
-            template_limit,
-            template_total,
-            ResourceType::Template,
-            template_limit,
-            template_total,
-            template_available
-        );
-        set!(
-            network_limit,
-            network_total,
-            ResourceType::Network,
-            network_limit,
-            network_total,
-            network_available
-        );
-        set!(
-            vpc_limit,
-            vpc_total,
-            ResourceType::Vpc,
-            vpc_limit,
-            vpc_total,
-            vpc_available
-        );
-        set!(
-            cpu_limit,
-            cpu_total,
-            ResourceType::Cpu,
-            cpu_limit,
-            cpu_total,
-            cpu_available
-        );
-        set!(
-            memory_limit,
-            memory_total,
-            ResourceType::Memory,
-            memory_limit,
-            memory_total,
-            memory_available
-        );
-        set!(
-            gpu_limit,
-            gpu_total,
-            ResourceType::Gpu,
-            gpu_limit,
-            gpu_total,
-            gpu_available
-        );
-        set!(
-            primary_storage_limit,
-            primary_storage_total,
-            ResourceType::PrimaryStorage,
-            primary_storage_limit,
-            primary_storage_total,
-            primary_storage_available
-        );
-        // Secondary storage: the total is a float in GiB, the available amount a double.
-        let secondary = limit(row.secondary_storage_limit, ResourceType::SecondaryStorage).await?;
-        let total = row.secondary_storage_total.unwrap_or(0) as f32 / BYTES_PER_GIB as f32;
-        let unlimited = full_view || secondary == UNLIMITED;
-        r.secondary_storage_limit = Some(if unlimited {
-            "Unlimited".into()
-        } else {
-            (secondary / BYTES_PER_GIB).to_string()
-        });
-        r.secondary_storage_total = total;
-        r.secondary_storage_available = Some(if unlimited {
-            "Unlimited".into()
-        } else {
-            java_double(secondary as f64 / BYTES_PER_GIB as f64 - f64::from(total))
-        });
-        set!(
-            backup_limit,
-            backup_total,
-            ResourceType::Backup,
-            backup_limit,
-            backup_total,
-            backup_available
-        );
-        set!(
-            backup_storage_limit,
-            backup_storage_total,
-            ResourceType::BackupStorage,
-            backup_storage_limit,
-            backup_storage_total,
-            backup_storage_available
-        );
-        set!(
-            bucket_limit,
-            bucket_total,
-            ResourceType::Bucket,
-            bucket_limit,
-            bucket_total,
-            bucket_available
-        );
-        set!(
-            object_storage_limit,
-            object_storage_total,
-            ResourceType::ObjectStorage,
-            object_storage_limit,
-            object_storage_total,
-            object_storage_available
-        );
-        set!(
-            project_limit,
-            project_total,
-            ResourceType::Project,
-            project_limit,
-            project_total,
-            project_available
-        );
+        set_limits!(*r, display(&limits, &totals, full_view, None));
         Ok(())
     }
 }
@@ -450,37 +230,5 @@ impl Handler<ListDomainsCmd> for ListDomains {
 impl Handler<ListDomainsCmdByAdmin> for ListDomains {
     async fn handle(&self, call: Call, cmd: ListDomainsCmdByAdmin) -> Result<Reply, CsError> {
         self.list(call, cmd.into(), true).await
-    }
-}
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn paths_and_details() {
-        assert_eq!(pretty_path("/"), "ROOT");
-        assert_eq!(pretty_path("/a/b/"), "ROOT/a/b");
-        assert!(wants_resources(&None).unwrap());
-        assert!(wants_resources(&Some(vec![])).unwrap());
-        assert!(!wants_resources(&Some(vec!["min".into()])).unwrap());
-        assert!(wants_resources(&Some(vec!["min".into(), "resource".into()])).unwrap());
-        assert_eq!(wants_resources(&Some(vec!["ALL".into()])).unwrap_err().code.code(), 431);
-    }
-
-    #[test]
-    fn shown_limits() {
-        let s = show(10, Some(3), ResourceType::Volume, false);
-        assert_eq!((s.limit.as_str(), s.total, s.available.as_str()), ("10", 3, "7"));
-        let s = show(UNLIMITED, None, ResourceType::Volume, false);
-        assert_eq!(
-            (s.limit.as_str(), s.total, s.available.as_str()),
-            ("Unlimited", 0, "Unlimited")
-        );
-        let s = show(10, Some(3), ResourceType::Volume, true);
-        assert_eq!(s.limit, "Unlimited");
-        let gib = BYTES_PER_GIB;
-        let s = show(5 * gib, Some(gib + 1), ResourceType::PrimaryStorage, false);
-        assert_eq!((s.limit.as_str(), s.total, s.available.as_str()), ("5", 1, "4"));
     }
 }
