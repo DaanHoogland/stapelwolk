@@ -1,0 +1,1498 @@
+{
+  "scenario": "accounts",
+  "reference": "http://127.0.0.1:8096/client/api (24.0.0-SNAPSHOT)",
+  "steps": [
+    {
+      "step": {
+        "command": "listAccounts",
+        "params": [],
+        "format": "json"
+      },
+      "reply": {
+        "status": 200,
+        "content_type": "application/json; charset=UTF-8",
+        "body": {
+          "listaccountsresponse": {}
+        },
+        "json": true
+      }
+    },
+    {
+      "step": {
+        "command": "listAccounts",
+        "params": [],
+        "format": "xml"
+      },
+      "reply": {
+        "status": 200,
+        "content_type": "text/xml",
+        "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><listaccountsresponse></listaccountsresponse>",
+        "json": false
+      }
+    },
+    {
+      "step": {
+        "command": "listAccounts",
+        "params": [
+          [
+            "listall",
+            "true"
+          ]
+        ],
+        "format": "xml"
+      },
+      "reply": {
+        "status": 200,
+        "content_type": "text/xml",
+        "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><listaccountsresponse><count>2</count><account><id><uuid-1></id><name>admin</name><accounttype>1</accounttype><roleid><uuid-2></roleid><roletype>Admin</roletype><rolename>Root Admin</rolename><domainid><uuid-3></domainid><domain>ROOT</domain><domainpath>ROOT</domainpath><vmlimit>Unlimited</vmlimit><vmtotal>0</vmtotal><vmavailable>Unlimited</vmavailable><iplimit>Unlimited</iplimit><iptotal>0</iptotal><ipavailable>Unlimited</ipavailable><volumelimit>Unlimited</volumelimit><volumetotal>0</volumetotal><volumeavailable>Unlimited</volumeavailable><snapshotlimit>Unlimited</snapshotlimit><snapshottotal>0</snapshottotal><snapshotavailable>Unlimited</snapshotavailable><backuplimit>Unlimited</backuplimit><backuptotal>0</backuptotal><backupavailable>Unlimited</backupavailable><backupstoragelimit>Unlimited</backupstoragelimit><backupstoragetotal>0</backupstoragetotal><backupstorageavailable>Unlimited</backupstorageavailable><templatelimit>Unlimited</templatelimit><templatetotal>0</templatetotal><templateavailable>Unlimited</templateavailable><vmstopped>0</vmstopped><vmrunning>0</vmrunning><projectlimit>Unlimited</projectlimit><projecttotal>0</projecttotal><projectavailable>Unlimited</projectavailable><networklimit>Unlimited</networklimit><networktotal>0</networktotal><networkavailable>Unlimited</networkavailable><vpclimit>Unlimited</vpclimit><vpctotal>0</vpctotal><vpcavailable>Unlimited</vpcavailable><cpulimit>Unlimited</cpulimit><cputotal>0</cputotal><cpuavailable>Unlimited</cpuavailable><memorylimit>Unlimited</memorylimit><memorytotal>0</memorytotal><memoryavailable>Unlimited</memoryavailable><gpulimit>Unlimited</gpulimit><gputotal>0</gputotal><gpuavailable>Unlimited</gpuavailable><primarystoragelimit>Unlimited</primarystoragelimit><primarystoragetotal>0</primarystoragetotal><primarystorageavailable>Unlimited</primarystorageavailable><secondarystoragelimit>Unlimited</secondarystoragelimit><secondarystoragetotal>0.0</secondarystoragetotal><secondarystorageavailable>Unlimited</secondarystorageavailable><bucketlimit>Unlimited</bucketlimit><buckettotal>0</buckettotal><bucketavailable>Unlimited</bucketavailable><objectstoragelimit>Unlimited</objectstoragelimit><objectstoragetotal>0</objectstoragetotal><objectstorageavailable>Unlimited</objectstorageavailable><state>enabled</state><user><id><uuid-4></id><username>admin</username><firstname>Admin</firstname><lastname>User</lastname><email>admin@mailprovider.com</email><created><date></created><state>enabled</state><account>admin</account><accounttype>1</accounttype><usersource>native</usersource><roleid><uuid-2></roleid><roletype>Admin</roletype><rolename>Root Admin</rolename><domainid><uuid-3></domainid><domain>ROOT</domain><accountid><uuid-1></accountid><iscallerchilddomain>false</iscallerchilddomain><isdefault>true</isdefault><is2faenabled>false</is2faenabled><is2famandated>false</is2famandated></user><isdefault>true</isdefault><apikeyaccess>INHERIT</apikeyaccess></account><account><id><uuid-5></id><name>baremetal-system-account</name><accounttype>0</accounttype><roleid><uuid-6></roleid><roletype>User</roletype><rolename>User</rolename><domainid><uuid-3></domainid><domain>ROOT</domain><domainpath>ROOT</domainpath><vmlimit>20</vmlimit><vmtotal>0</vmtotal><vmavailable>20</vmavailable><iplimit>20</iplimit><iptotal>0</iptotal><ipavailable>0</ipavailable><volumelimit>20</volumelimit><volumetotal>0</volumetotal><volumeavailable>20</volumeavailable><snapshotlimit>20</snapshotlimit><snapshottotal>0</snapshottotal><snapshotavailable>20</snapshotavailable><backuplimit>20</backuplimit><backuptotal>0</backuptotal><backupavailable>20</backupavailable><backupstoragelimit>400</backupstoragelimit><backupstoragetotal>0</backupstoragetotal><backupstorageavailable>400</backupstorageavailable><templatelimit>20</templatelimit><templatetotal>0</templatetotal><templateavailable>20</templateavailable><vmstopped>0</vmstopped><vmrunning>0</vmrunning><projectlimit>10</projectlimit><projecttotal>0</projecttotal><projectavailable>10</projectavailable><networklimit>20</networklimit><networktotal>0</networktotal><networkavailable>20</networkavailable><vpclimit>20</vpclimit><vpctotal>0</vpctotal><vpcavailable>20</vpcavailable><cpulimit>40</cpulimit><cputotal>0</cputotal><cpuavailable>40</cpuavailable><memorylimit>40960</memorylimit><memorytotal>0</memorytotal><memoryavailable>40960</memoryavailable><gpulimit>20</gpulimit><gputotal>0</gputotal><gpuavailable>20</gpuavailable><primarystoragelimit>200</primarystoragelimit><primarystoragetotal>0</primarystoragetotal><primarystorageavailable>200</primarystorageavailable><secondarystoragelimit>400</secondarystoragelimit><secondarystoragetotal>0.0</secondarystoragetotal><secondarystorageavailable>400.0</secondarystorageavailable><bucketlimit>20</bucketlimit><buckettotal>0</buckettotal><bucketavailable>20</bucketavailable><objectstoragelimit>400</objectstoragelimit><objectstoragetotal>0</objectstoragetotal><objectstorageavailable>400</objectstorageavailable><state>enabled</state><created><date></created><user><id><uuid-7></id><username>baremetal-system-account</username><firstname>baremetal-system-account</firstname><lastname>baremetal-system-account</lastname><created><date></created><state>enabled</state><account>baremetal-system-account</account><accounttype>0</accounttype><usersource>native</usersource><roleid><uuid-6></roleid><roletype>User</roletype><rolename>User</rolename><domainid><uuid-3></domainid><domain>ROOT</domain><apikey><redacted></apikey><accountid><uuid-5></accountid><iscallerchilddomain>false</iscallerchilddomain><isdefault>false</isdefault><is2faenabled>false</is2faenabled><is2famandated>false</is2famandated></user><isdefault>false</isdefault><apikeyaccess>INHERIT</apikeyaccess></account></listaccountsresponse>",
+        "json": false
+      }
+    },
+    {
+      "step": {
+        "command": "listAccounts",
+        "params": [
+          [
+            "isrecursive",
+            "true"
+          ]
+        ],
+        "format": "json"
+      },
+      "reply": {
+        "status": 200,
+        "content_type": "application/json; charset=UTF-8",
+        "body": {
+          "listaccountsresponse": {}
+        },
+        "json": true
+      }
+    },
+    {
+      "step": {
+        "command": "listAccounts",
+        "params": [
+          [
+            "listall",
+            "true"
+          ],
+          [
+            "name",
+            "admin"
+          ]
+        ],
+        "format": "json"
+      },
+      "reply": {
+        "status": 200,
+        "content_type": "application/json; charset=UTF-8",
+        "body": {
+          "listaccountsresponse": {
+            "count": 1,
+            "account": [
+              {
+                "id": "<uuid-1>",
+                "name": "admin",
+                "accounttype": 1,
+                "roleid": "<uuid-2>",
+                "roletype": "Admin",
+                "rolename": "Root Admin",
+                "domainid": "<uuid-3>",
+                "domain": "ROOT",
+                "domainpath": "ROOT",
+                "vmlimit": "Unlimited",
+                "vmtotal": 0,
+                "vmavailable": "Unlimited",
+                "iplimit": "Unlimited",
+                "iptotal": 0,
+                "ipavailable": "Unlimited",
+                "volumelimit": "Unlimited",
+                "volumetotal": 0,
+                "volumeavailable": "Unlimited",
+                "snapshotlimit": "Unlimited",
+                "snapshottotal": 0,
+                "snapshotavailable": "Unlimited",
+                "backuplimit": "Unlimited",
+                "backuptotal": 0,
+                "backupavailable": "Unlimited",
+                "backupstoragelimit": "Unlimited",
+                "backupstoragetotal": 0,
+                "backupstorageavailable": "Unlimited",
+                "templatelimit": "Unlimited",
+                "templatetotal": 0,
+                "templateavailable": "Unlimited",
+                "vmstopped": 0,
+                "vmrunning": 0,
+                "projectlimit": "Unlimited",
+                "projecttotal": 0,
+                "projectavailable": "Unlimited",
+                "networklimit": "Unlimited",
+                "networktotal": 0,
+                "networkavailable": "Unlimited",
+                "vpclimit": "Unlimited",
+                "vpctotal": 0,
+                "vpcavailable": "Unlimited",
+                "cpulimit": "Unlimited",
+                "cputotal": 0,
+                "cpuavailable": "Unlimited",
+                "memorylimit": "Unlimited",
+                "memorytotal": 0,
+                "memoryavailable": "Unlimited",
+                "gpulimit": "Unlimited",
+                "gputotal": 0,
+                "gpuavailable": "Unlimited",
+                "primarystoragelimit": "Unlimited",
+                "primarystoragetotal": 0,
+                "primarystorageavailable": "Unlimited",
+                "secondarystoragelimit": "Unlimited",
+                "secondarystoragetotal": 0.0,
+                "secondarystorageavailable": "Unlimited",
+                "bucketlimit": "Unlimited",
+                "buckettotal": 0,
+                "bucketavailable": "Unlimited",
+                "objectstoragelimit": "Unlimited",
+                "objectstoragetotal": 0,
+                "objectstorageavailable": "Unlimited",
+                "state": "enabled",
+                "user": [
+                  {
+                    "id": "<uuid-4>",
+                    "username": "admin",
+                    "firstname": "Admin",
+                    "lastname": "User",
+                    "email": "admin@mailprovider.com",
+                    "created": "<date>",
+                    "state": "enabled",
+                    "account": "admin",
+                    "accounttype": 1,
+                    "usersource": "native",
+                    "roleid": "<uuid-2>",
+                    "roletype": "Admin",
+                    "rolename": "Root Admin",
+                    "domainid": "<uuid-3>",
+                    "domain": "ROOT",
+                    "accountid": "<uuid-1>",
+                    "iscallerchilddomain": false,
+                    "isdefault": true,
+                    "is2faenabled": false,
+                    "is2famandated": false
+                  }
+                ],
+                "isdefault": true,
+                "groups": [],
+                "apikeyaccess": "INHERIT"
+              }
+            ]
+          }
+        },
+        "json": true
+      }
+    },
+    {
+      "step": {
+        "command": "listAccounts",
+        "params": [
+          [
+            "listall",
+            "true"
+          ],
+          [
+            "accounttype",
+            "1"
+          ]
+        ],
+        "format": "json"
+      },
+      "reply": {
+        "status": 200,
+        "content_type": "application/json; charset=UTF-8",
+        "body": {
+          "listaccountsresponse": {
+            "count": 1,
+            "account": [
+              {
+                "id": "<uuid-1>",
+                "name": "admin",
+                "accounttype": 1,
+                "roleid": "<uuid-2>",
+                "roletype": "Admin",
+                "rolename": "Root Admin",
+                "domainid": "<uuid-3>",
+                "domain": "ROOT",
+                "domainpath": "ROOT",
+                "vmlimit": "Unlimited",
+                "vmtotal": 0,
+                "vmavailable": "Unlimited",
+                "iplimit": "Unlimited",
+                "iptotal": 0,
+                "ipavailable": "Unlimited",
+                "volumelimit": "Unlimited",
+                "volumetotal": 0,
+                "volumeavailable": "Unlimited",
+                "snapshotlimit": "Unlimited",
+                "snapshottotal": 0,
+                "snapshotavailable": "Unlimited",
+                "backuplimit": "Unlimited",
+                "backuptotal": 0,
+                "backupavailable": "Unlimited",
+                "backupstoragelimit": "Unlimited",
+                "backupstoragetotal": 0,
+                "backupstorageavailable": "Unlimited",
+                "templatelimit": "Unlimited",
+                "templatetotal": 0,
+                "templateavailable": "Unlimited",
+                "vmstopped": 0,
+                "vmrunning": 0,
+                "projectlimit": "Unlimited",
+                "projecttotal": 0,
+                "projectavailable": "Unlimited",
+                "networklimit": "Unlimited",
+                "networktotal": 0,
+                "networkavailable": "Unlimited",
+                "vpclimit": "Unlimited",
+                "vpctotal": 0,
+                "vpcavailable": "Unlimited",
+                "cpulimit": "Unlimited",
+                "cputotal": 0,
+                "cpuavailable": "Unlimited",
+                "memorylimit": "Unlimited",
+                "memorytotal": 0,
+                "memoryavailable": "Unlimited",
+                "gpulimit": "Unlimited",
+                "gputotal": 0,
+                "gpuavailable": "Unlimited",
+                "primarystoragelimit": "Unlimited",
+                "primarystoragetotal": 0,
+                "primarystorageavailable": "Unlimited",
+                "secondarystoragelimit": "Unlimited",
+                "secondarystoragetotal": 0.0,
+                "secondarystorageavailable": "Unlimited",
+                "bucketlimit": "Unlimited",
+                "buckettotal": 0,
+                "bucketavailable": "Unlimited",
+                "objectstoragelimit": "Unlimited",
+                "objectstoragetotal": 0,
+                "objectstorageavailable": "Unlimited",
+                "state": "enabled",
+                "user": [
+                  {
+                    "id": "<uuid-4>",
+                    "username": "admin",
+                    "firstname": "Admin",
+                    "lastname": "User",
+                    "email": "admin@mailprovider.com",
+                    "created": "<date>",
+                    "state": "enabled",
+                    "account": "admin",
+                    "accounttype": 1,
+                    "usersource": "native",
+                    "roleid": "<uuid-2>",
+                    "roletype": "Admin",
+                    "rolename": "Root Admin",
+                    "domainid": "<uuid-3>",
+                    "domain": "ROOT",
+                    "accountid": "<uuid-1>",
+                    "iscallerchilddomain": false,
+                    "isdefault": true,
+                    "is2faenabled": false,
+                    "is2famandated": false
+                  }
+                ],
+                "isdefault": true,
+                "groups": [],
+                "apikeyaccess": "INHERIT"
+              }
+            ]
+          }
+        },
+        "json": true
+      }
+    },
+    {
+      "step": {
+        "command": "listAccounts",
+        "params": [
+          [
+            "listall",
+            "true"
+          ],
+          [
+            "accounttype",
+            "99"
+          ]
+        ],
+        "format": "json"
+      },
+      "reply": {
+        "status": 200,
+        "content_type": "application/json; charset=UTF-8",
+        "body": {
+          "listaccountsresponse": {
+            "count": 2,
+            "account": [
+              {
+                "id": "<uuid-1>",
+                "name": "admin",
+                "accounttype": 1,
+                "roleid": "<uuid-2>",
+                "roletype": "Admin",
+                "rolename": "Root Admin",
+                "domainid": "<uuid-3>",
+                "domain": "ROOT",
+                "domainpath": "ROOT",
+                "vmlimit": "Unlimited",
+                "vmtotal": 0,
+                "vmavailable": "Unlimited",
+                "iplimit": "Unlimited",
+                "iptotal": 0,
+                "ipavailable": "Unlimited",
+                "volumelimit": "Unlimited",
+                "volumetotal": 0,
+                "volumeavailable": "Unlimited",
+                "snapshotlimit": "Unlimited",
+                "snapshottotal": 0,
+                "snapshotavailable": "Unlimited",
+                "backuplimit": "Unlimited",
+                "backuptotal": 0,
+                "backupavailable": "Unlimited",
+                "backupstoragelimit": "Unlimited",
+                "backupstoragetotal": 0,
+                "backupstorageavailable": "Unlimited",
+                "templatelimit": "Unlimited",
+                "templatetotal": 0,
+                "templateavailable": "Unlimited",
+                "vmstopped": 0,
+                "vmrunning": 0,
+                "projectlimit": "Unlimited",
+                "projecttotal": 0,
+                "projectavailable": "Unlimited",
+                "networklimit": "Unlimited",
+                "networktotal": 0,
+                "networkavailable": "Unlimited",
+                "vpclimit": "Unlimited",
+                "vpctotal": 0,
+                "vpcavailable": "Unlimited",
+                "cpulimit": "Unlimited",
+                "cputotal": 0,
+                "cpuavailable": "Unlimited",
+                "memorylimit": "Unlimited",
+                "memorytotal": 0,
+                "memoryavailable": "Unlimited",
+                "gpulimit": "Unlimited",
+                "gputotal": 0,
+                "gpuavailable": "Unlimited",
+                "primarystoragelimit": "Unlimited",
+                "primarystoragetotal": 0,
+                "primarystorageavailable": "Unlimited",
+                "secondarystoragelimit": "Unlimited",
+                "secondarystoragetotal": 0.0,
+                "secondarystorageavailable": "Unlimited",
+                "bucketlimit": "Unlimited",
+                "buckettotal": 0,
+                "bucketavailable": "Unlimited",
+                "objectstoragelimit": "Unlimited",
+                "objectstoragetotal": 0,
+                "objectstorageavailable": "Unlimited",
+                "state": "enabled",
+                "user": [
+                  {
+                    "id": "<uuid-4>",
+                    "username": "admin",
+                    "firstname": "Admin",
+                    "lastname": "User",
+                    "email": "admin@mailprovider.com",
+                    "created": "<date>",
+                    "state": "enabled",
+                    "account": "admin",
+                    "accounttype": 1,
+                    "usersource": "native",
+                    "roleid": "<uuid-2>",
+                    "roletype": "Admin",
+                    "rolename": "Root Admin",
+                    "domainid": "<uuid-3>",
+                    "domain": "ROOT",
+                    "accountid": "<uuid-1>",
+                    "iscallerchilddomain": false,
+                    "isdefault": true,
+                    "is2faenabled": false,
+                    "is2famandated": false
+                  }
+                ],
+                "isdefault": true,
+                "groups": [],
+                "apikeyaccess": "INHERIT"
+              },
+              {
+                "id": "<uuid-5>",
+                "name": "baremetal-system-account",
+                "accounttype": 0,
+                "roleid": "<uuid-6>",
+                "roletype": "User",
+                "rolename": "User",
+                "domainid": "<uuid-3>",
+                "domain": "ROOT",
+                "domainpath": "ROOT",
+                "vmlimit": "20",
+                "vmtotal": 0,
+                "vmavailable": "20",
+                "iplimit": "20",
+                "iptotal": 0,
+                "ipavailable": "0",
+                "volumelimit": "20",
+                "volumetotal": 0,
+                "volumeavailable": "20",
+                "snapshotlimit": "20",
+                "snapshottotal": 0,
+                "snapshotavailable": "20",
+                "backuplimit": "20",
+                "backuptotal": 0,
+                "backupavailable": "20",
+                "backupstoragelimit": "400",
+                "backupstoragetotal": 0,
+                "backupstorageavailable": "400",
+                "templatelimit": "20",
+                "templatetotal": 0,
+                "templateavailable": "20",
+                "vmstopped": 0,
+                "vmrunning": 0,
+                "projectlimit": "10",
+                "projecttotal": 0,
+                "projectavailable": "10",
+                "networklimit": "20",
+                "networktotal": 0,
+                "networkavailable": "20",
+                "vpclimit": "20",
+                "vpctotal": 0,
+                "vpcavailable": "20",
+                "cpulimit": "40",
+                "cputotal": 0,
+                "cpuavailable": "40",
+                "memorylimit": "40960",
+                "memorytotal": 0,
+                "memoryavailable": "40960",
+                "gpulimit": "20",
+                "gputotal": 0,
+                "gpuavailable": "20",
+                "primarystoragelimit": "200",
+                "primarystoragetotal": 0,
+                "primarystorageavailable": "200",
+                "secondarystoragelimit": "400",
+                "secondarystoragetotal": 0.0,
+                "secondarystorageavailable": "400.0",
+                "bucketlimit": "20",
+                "buckettotal": 0,
+                "bucketavailable": "20",
+                "objectstoragelimit": "400",
+                "objectstoragetotal": 0,
+                "objectstorageavailable": "400",
+                "state": "enabled",
+                "created": "<date>",
+                "user": [
+                  {
+                    "id": "<uuid-7>",
+                    "username": "baremetal-system-account",
+                    "firstname": "baremetal-system-account",
+                    "lastname": "baremetal-system-account",
+                    "created": "<date>",
+                    "state": "enabled",
+                    "account": "baremetal-system-account",
+                    "accounttype": 0,
+                    "usersource": "native",
+                    "roleid": "<uuid-6>",
+                    "roletype": "User",
+                    "rolename": "User",
+                    "domainid": "<uuid-3>",
+                    "domain": "ROOT",
+                    "apikey": "<redacted>",
+                    "accountid": "<uuid-5>",
+                    "iscallerchilddomain": false,
+                    "isdefault": false,
+                    "is2faenabled": false,
+                    "is2famandated": false
+                  }
+                ],
+                "isdefault": false,
+                "groups": [],
+                "apikeyaccess": "INHERIT"
+              }
+            ]
+          }
+        },
+        "json": true
+      }
+    },
+    {
+      "step": {
+        "command": "listAccounts",
+        "params": [
+          [
+            "listall",
+            "true"
+          ],
+          [
+            "state",
+            "disabled"
+          ]
+        ],
+        "format": "json"
+      },
+      "reply": {
+        "status": 200,
+        "content_type": "application/json; charset=UTF-8",
+        "body": {
+          "listaccountsresponse": {}
+        },
+        "json": true
+      }
+    },
+    {
+      "step": {
+        "command": "listAccounts",
+        "params": [
+          [
+            "listall",
+            "true"
+          ],
+          [
+            "iscleanuprequired",
+            "true"
+          ]
+        ],
+        "format": "json"
+      },
+      "reply": {
+        "status": 200,
+        "content_type": "application/json; charset=UTF-8",
+        "body": {
+          "listaccountsresponse": {}
+        },
+        "json": true
+      }
+    },
+    {
+      "step": {
+        "command": "listAccounts",
+        "params": [
+          [
+            "listall",
+            "true"
+          ],
+          [
+            "keyword",
+            "enab"
+          ]
+        ],
+        "format": "json"
+      },
+      "reply": {
+        "status": 200,
+        "content_type": "application/json; charset=UTF-8",
+        "body": {
+          "listaccountsresponse": {
+            "count": 2,
+            "account": [
+              {
+                "id": "<uuid-1>",
+                "name": "admin",
+                "accounttype": 1,
+                "roleid": "<uuid-2>",
+                "roletype": "Admin",
+                "rolename": "Root Admin",
+                "domainid": "<uuid-3>",
+                "domain": "ROOT",
+                "domainpath": "ROOT",
+                "vmlimit": "Unlimited",
+                "vmtotal": 0,
+                "vmavailable": "Unlimited",
+                "iplimit": "Unlimited",
+                "iptotal": 0,
+                "ipavailable": "Unlimited",
+                "volumelimit": "Unlimited",
+                "volumetotal": 0,
+                "volumeavailable": "Unlimited",
+                "snapshotlimit": "Unlimited",
+                "snapshottotal": 0,
+                "snapshotavailable": "Unlimited",
+                "backuplimit": "Unlimited",
+                "backuptotal": 0,
+                "backupavailable": "Unlimited",
+                "backupstoragelimit": "Unlimited",
+                "backupstoragetotal": 0,
+                "backupstorageavailable": "Unlimited",
+                "templatelimit": "Unlimited",
+                "templatetotal": 0,
+                "templateavailable": "Unlimited",
+                "vmstopped": 0,
+                "vmrunning": 0,
+                "projectlimit": "Unlimited",
+                "projecttotal": 0,
+                "projectavailable": "Unlimited",
+                "networklimit": "Unlimited",
+                "networktotal": 0,
+                "networkavailable": "Unlimited",
+                "vpclimit": "Unlimited",
+                "vpctotal": 0,
+                "vpcavailable": "Unlimited",
+                "cpulimit": "Unlimited",
+                "cputotal": 0,
+                "cpuavailable": "Unlimited",
+                "memorylimit": "Unlimited",
+                "memorytotal": 0,
+                "memoryavailable": "Unlimited",
+                "gpulimit": "Unlimited",
+                "gputotal": 0,
+                "gpuavailable": "Unlimited",
+                "primarystoragelimit": "Unlimited",
+                "primarystoragetotal": 0,
+                "primarystorageavailable": "Unlimited",
+                "secondarystoragelimit": "Unlimited",
+                "secondarystoragetotal": 0.0,
+                "secondarystorageavailable": "Unlimited",
+                "bucketlimit": "Unlimited",
+                "buckettotal": 0,
+                "bucketavailable": "Unlimited",
+                "objectstoragelimit": "Unlimited",
+                "objectstoragetotal": 0,
+                "objectstorageavailable": "Unlimited",
+                "state": "enabled",
+                "user": [
+                  {
+                    "id": "<uuid-4>",
+                    "username": "admin",
+                    "firstname": "Admin",
+                    "lastname": "User",
+                    "email": "admin@mailprovider.com",
+                    "created": "<date>",
+                    "state": "enabled",
+                    "account": "admin",
+                    "accounttype": 1,
+                    "usersource": "native",
+                    "roleid": "<uuid-2>",
+                    "roletype": "Admin",
+                    "rolename": "Root Admin",
+                    "domainid": "<uuid-3>",
+                    "domain": "ROOT",
+                    "accountid": "<uuid-1>",
+                    "iscallerchilddomain": false,
+                    "isdefault": true,
+                    "is2faenabled": false,
+                    "is2famandated": false
+                  }
+                ],
+                "isdefault": true,
+                "groups": [],
+                "apikeyaccess": "INHERIT"
+              },
+              {
+                "id": "<uuid-5>",
+                "name": "baremetal-system-account",
+                "accounttype": 0,
+                "roleid": "<uuid-6>",
+                "roletype": "User",
+                "rolename": "User",
+                "domainid": "<uuid-3>",
+                "domain": "ROOT",
+                "domainpath": "ROOT",
+                "vmlimit": "20",
+                "vmtotal": 0,
+                "vmavailable": "20",
+                "iplimit": "20",
+                "iptotal": 0,
+                "ipavailable": "0",
+                "volumelimit": "20",
+                "volumetotal": 0,
+                "volumeavailable": "20",
+                "snapshotlimit": "20",
+                "snapshottotal": 0,
+                "snapshotavailable": "20",
+                "backuplimit": "20",
+                "backuptotal": 0,
+                "backupavailable": "20",
+                "backupstoragelimit": "400",
+                "backupstoragetotal": 0,
+                "backupstorageavailable": "400",
+                "templatelimit": "20",
+                "templatetotal": 0,
+                "templateavailable": "20",
+                "vmstopped": 0,
+                "vmrunning": 0,
+                "projectlimit": "10",
+                "projecttotal": 0,
+                "projectavailable": "10",
+                "networklimit": "20",
+                "networktotal": 0,
+                "networkavailable": "20",
+                "vpclimit": "20",
+                "vpctotal": 0,
+                "vpcavailable": "20",
+                "cpulimit": "40",
+                "cputotal": 0,
+                "cpuavailable": "40",
+                "memorylimit": "40960",
+                "memorytotal": 0,
+                "memoryavailable": "40960",
+                "gpulimit": "20",
+                "gputotal": 0,
+                "gpuavailable": "20",
+                "primarystoragelimit": "200",
+                "primarystoragetotal": 0,
+                "primarystorageavailable": "200",
+                "secondarystoragelimit": "400",
+                "secondarystoragetotal": 0.0,
+                "secondarystorageavailable": "400.0",
+                "bucketlimit": "20",
+                "buckettotal": 0,
+                "bucketavailable": "20",
+                "objectstoragelimit": "400",
+                "objectstoragetotal": 0,
+                "objectstorageavailable": "400",
+                "state": "enabled",
+                "created": "<date>",
+                "user": [
+                  {
+                    "id": "<uuid-7>",
+                    "username": "baremetal-system-account",
+                    "firstname": "baremetal-system-account",
+                    "lastname": "baremetal-system-account",
+                    "created": "<date>",
+                    "state": "enabled",
+                    "account": "baremetal-system-account",
+                    "accounttype": 0,
+                    "usersource": "native",
+                    "roleid": "<uuid-6>",
+                    "roletype": "User",
+                    "rolename": "User",
+                    "domainid": "<uuid-3>",
+                    "domain": "ROOT",
+                    "apikey": "<redacted>",
+                    "accountid": "<uuid-5>",
+                    "iscallerchilddomain": false,
+                    "isdefault": false,
+                    "is2faenabled": false,
+                    "is2famandated": false
+                  }
+                ],
+                "isdefault": false,
+                "groups": [],
+                "apikeyaccess": "INHERIT"
+              }
+            ]
+          }
+        },
+        "json": true
+      }
+    },
+    {
+      "step": {
+        "command": "listAccounts",
+        "params": [
+          [
+            "listall",
+            "true"
+          ],
+          [
+            "keyword",
+            "bare"
+          ]
+        ],
+        "format": "json"
+      },
+      "reply": {
+        "status": 200,
+        "content_type": "application/json; charset=UTF-8",
+        "body": {
+          "listaccountsresponse": {
+            "count": 1,
+            "account": [
+              {
+                "id": "<uuid-5>",
+                "name": "baremetal-system-account",
+                "accounttype": 0,
+                "roleid": "<uuid-6>",
+                "roletype": "User",
+                "rolename": "User",
+                "domainid": "<uuid-3>",
+                "domain": "ROOT",
+                "domainpath": "ROOT",
+                "vmlimit": "20",
+                "vmtotal": 0,
+                "vmavailable": "20",
+                "iplimit": "20",
+                "iptotal": 0,
+                "ipavailable": "0",
+                "volumelimit": "20",
+                "volumetotal": 0,
+                "volumeavailable": "20",
+                "snapshotlimit": "20",
+                "snapshottotal": 0,
+                "snapshotavailable": "20",
+                "backuplimit": "20",
+                "backuptotal": 0,
+                "backupavailable": "20",
+                "backupstoragelimit": "400",
+                "backupstoragetotal": 0,
+                "backupstorageavailable": "400",
+                "templatelimit": "20",
+                "templatetotal": 0,
+                "templateavailable": "20",
+                "vmstopped": 0,
+                "vmrunning": 0,
+                "projectlimit": "10",
+                "projecttotal": 0,
+                "projectavailable": "10",
+                "networklimit": "20",
+                "networktotal": 0,
+                "networkavailable": "20",
+                "vpclimit": "20",
+                "vpctotal": 0,
+                "vpcavailable": "20",
+                "cpulimit": "40",
+                "cputotal": 0,
+                "cpuavailable": "40",
+                "memorylimit": "40960",
+                "memorytotal": 0,
+                "memoryavailable": "40960",
+                "gpulimit": "20",
+                "gputotal": 0,
+                "gpuavailable": "20",
+                "primarystoragelimit": "200",
+                "primarystoragetotal": 0,
+                "primarystorageavailable": "200",
+                "secondarystoragelimit": "400",
+                "secondarystoragetotal": 0.0,
+                "secondarystorageavailable": "400.0",
+                "bucketlimit": "20",
+                "buckettotal": 0,
+                "bucketavailable": "20",
+                "objectstoragelimit": "400",
+                "objectstoragetotal": 0,
+                "objectstorageavailable": "400",
+                "state": "enabled",
+                "created": "<date>",
+                "user": [
+                  {
+                    "id": "<uuid-7>",
+                    "username": "baremetal-system-account",
+                    "firstname": "baremetal-system-account",
+                    "lastname": "baremetal-system-account",
+                    "created": "<date>",
+                    "state": "enabled",
+                    "account": "baremetal-system-account",
+                    "accounttype": 0,
+                    "usersource": "native",
+                    "roleid": "<uuid-6>",
+                    "roletype": "User",
+                    "rolename": "User",
+                    "domainid": "<uuid-3>",
+                    "domain": "ROOT",
+                    "apikey": "<redacted>",
+                    "accountid": "<uuid-5>",
+                    "iscallerchilddomain": false,
+                    "isdefault": false,
+                    "is2faenabled": false,
+                    "is2famandated": false
+                  }
+                ],
+                "isdefault": false,
+                "groups": [],
+                "apikeyaccess": "INHERIT"
+              }
+            ]
+          }
+        },
+        "json": true
+      }
+    },
+    {
+      "step": {
+        "command": "listAccounts",
+        "params": [
+          [
+            "listall",
+            "true"
+          ],
+          [
+            "apikeyaccess",
+            "Inherit"
+          ]
+        ],
+        "format": "json"
+      },
+      "reply": {
+        "status": 200,
+        "content_type": "application/json; charset=UTF-8",
+        "body": {
+          "listaccountsresponse": {
+            "count": 2,
+            "account": [
+              {
+                "id": "<uuid-1>",
+                "name": "admin",
+                "accounttype": 1,
+                "roleid": "<uuid-2>",
+                "roletype": "Admin",
+                "rolename": "Root Admin",
+                "domainid": "<uuid-3>",
+                "domain": "ROOT",
+                "domainpath": "ROOT",
+                "vmlimit": "Unlimited",
+                "vmtotal": 0,
+                "vmavailable": "Unlimited",
+                "iplimit": "Unlimited",
+                "iptotal": 0,
+                "ipavailable": "Unlimited",
+                "volumelimit": "Unlimited",
+                "volumetotal": 0,
+                "volumeavailable": "Unlimited",
+                "snapshotlimit": "Unlimited",
+                "snapshottotal": 0,
+                "snapshotavailable": "Unlimited",
+                "backuplimit": "Unlimited",
+                "backuptotal": 0,
+                "backupavailable": "Unlimited",
+                "backupstoragelimit": "Unlimited",
+                "backupstoragetotal": 0,
+                "backupstorageavailable": "Unlimited",
+                "templatelimit": "Unlimited",
+                "templatetotal": 0,
+                "templateavailable": "Unlimited",
+                "vmstopped": 0,
+                "vmrunning": 0,
+                "projectlimit": "Unlimited",
+                "projecttotal": 0,
+                "projectavailable": "Unlimited",
+                "networklimit": "Unlimited",
+                "networktotal": 0,
+                "networkavailable": "Unlimited",
+                "vpclimit": "Unlimited",
+                "vpctotal": 0,
+                "vpcavailable": "Unlimited",
+                "cpulimit": "Unlimited",
+                "cputotal": 0,
+                "cpuavailable": "Unlimited",
+                "memorylimit": "Unlimited",
+                "memorytotal": 0,
+                "memoryavailable": "Unlimited",
+                "gpulimit": "Unlimited",
+                "gputotal": 0,
+                "gpuavailable": "Unlimited",
+                "primarystoragelimit": "Unlimited",
+                "primarystoragetotal": 0,
+                "primarystorageavailable": "Unlimited",
+                "secondarystoragelimit": "Unlimited",
+                "secondarystoragetotal": 0.0,
+                "secondarystorageavailable": "Unlimited",
+                "bucketlimit": "Unlimited",
+                "buckettotal": 0,
+                "bucketavailable": "Unlimited",
+                "objectstoragelimit": "Unlimited",
+                "objectstoragetotal": 0,
+                "objectstorageavailable": "Unlimited",
+                "state": "enabled",
+                "user": [
+                  {
+                    "id": "<uuid-4>",
+                    "username": "admin",
+                    "firstname": "Admin",
+                    "lastname": "User",
+                    "email": "admin@mailprovider.com",
+                    "created": "<date>",
+                    "state": "enabled",
+                    "account": "admin",
+                    "accounttype": 1,
+                    "usersource": "native",
+                    "roleid": "<uuid-2>",
+                    "roletype": "Admin",
+                    "rolename": "Root Admin",
+                    "domainid": "<uuid-3>",
+                    "domain": "ROOT",
+                    "accountid": "<uuid-1>",
+                    "iscallerchilddomain": false,
+                    "isdefault": true,
+                    "is2faenabled": false,
+                    "is2famandated": false
+                  }
+                ],
+                "isdefault": true,
+                "groups": [],
+                "apikeyaccess": "INHERIT"
+              },
+              {
+                "id": "<uuid-5>",
+                "name": "baremetal-system-account",
+                "accounttype": 0,
+                "roleid": "<uuid-6>",
+                "roletype": "User",
+                "rolename": "User",
+                "domainid": "<uuid-3>",
+                "domain": "ROOT",
+                "domainpath": "ROOT",
+                "vmlimit": "20",
+                "vmtotal": 0,
+                "vmavailable": "20",
+                "iplimit": "20",
+                "iptotal": 0,
+                "ipavailable": "0",
+                "volumelimit": "20",
+                "volumetotal": 0,
+                "volumeavailable": "20",
+                "snapshotlimit": "20",
+                "snapshottotal": 0,
+                "snapshotavailable": "20",
+                "backuplimit": "20",
+                "backuptotal": 0,
+                "backupavailable": "20",
+                "backupstoragelimit": "400",
+                "backupstoragetotal": 0,
+                "backupstorageavailable": "400",
+                "templatelimit": "20",
+                "templatetotal": 0,
+                "templateavailable": "20",
+                "vmstopped": 0,
+                "vmrunning": 0,
+                "projectlimit": "10",
+                "projecttotal": 0,
+                "projectavailable": "10",
+                "networklimit": "20",
+                "networktotal": 0,
+                "networkavailable": "20",
+                "vpclimit": "20",
+                "vpctotal": 0,
+                "vpcavailable": "20",
+                "cpulimit": "40",
+                "cputotal": 0,
+                "cpuavailable": "40",
+                "memorylimit": "40960",
+                "memorytotal": 0,
+                "memoryavailable": "40960",
+                "gpulimit": "20",
+                "gputotal": 0,
+                "gpuavailable": "20",
+                "primarystoragelimit": "200",
+                "primarystoragetotal": 0,
+                "primarystorageavailable": "200",
+                "secondarystoragelimit": "400",
+                "secondarystoragetotal": 0.0,
+                "secondarystorageavailable": "400.0",
+                "bucketlimit": "20",
+                "buckettotal": 0,
+                "bucketavailable": "20",
+                "objectstoragelimit": "400",
+                "objectstoragetotal": 0,
+                "objectstorageavailable": "400",
+                "state": "enabled",
+                "created": "<date>",
+                "user": [
+                  {
+                    "id": "<uuid-7>",
+                    "username": "baremetal-system-account",
+                    "firstname": "baremetal-system-account",
+                    "lastname": "baremetal-system-account",
+                    "created": "<date>",
+                    "state": "enabled",
+                    "account": "baremetal-system-account",
+                    "accounttype": 0,
+                    "usersource": "native",
+                    "roleid": "<uuid-6>",
+                    "roletype": "User",
+                    "rolename": "User",
+                    "domainid": "<uuid-3>",
+                    "domain": "ROOT",
+                    "apikey": "<redacted>",
+                    "accountid": "<uuid-5>",
+                    "iscallerchilddomain": false,
+                    "isdefault": false,
+                    "is2faenabled": false,
+                    "is2famandated": false
+                  }
+                ],
+                "isdefault": false,
+                "groups": [],
+                "apikeyaccess": "INHERIT"
+              }
+            ]
+          }
+        },
+        "json": true
+      }
+    },
+    {
+      "step": {
+        "command": "listAccounts",
+        "params": [
+          [
+            "listall",
+            "true"
+          ],
+          [
+            "apikeyaccess",
+            "Enabled"
+          ]
+        ],
+        "format": "json"
+      },
+      "reply": {
+        "status": 200,
+        "content_type": "application/json; charset=UTF-8",
+        "body": {
+          "listaccountsresponse": {}
+        },
+        "json": true
+      }
+    },
+    {
+      "step": {
+        "command": "listAccounts",
+        "params": [
+          [
+            "listall",
+            "true"
+          ],
+          [
+            "apikeyaccess",
+            "sometimes"
+          ]
+        ],
+        "format": "json"
+      },
+      "reply": {
+        "status": 431,
+        "content_type": "application/json; charset=UTF-8",
+        "body": {
+          "listaccountsresponse": {
+            "uuidList": [],
+            "errorcode": 431,
+            "cserrorcode": 4350,
+            "errortext": "ApiKeyAccess value can only be Enabled/Disabled/Inherit"
+          }
+        },
+        "json": true
+      }
+    },
+    {
+      "step": {
+        "command": "listAccounts",
+        "params": [
+          [
+            "listall",
+            "true"
+          ],
+          [
+            "details",
+            "min"
+          ]
+        ],
+        "format": "json"
+      },
+      "reply": {
+        "status": 200,
+        "content_type": "application/json; charset=UTF-8",
+        "body": {
+          "listaccountsresponse": {
+            "count": 2,
+            "account": [
+              {
+                "id": "<uuid-1>",
+                "name": "admin",
+                "accounttype": 1,
+                "roleid": "<uuid-2>",
+                "roletype": "Admin",
+                "rolename": "Root Admin",
+                "domainid": "<uuid-3>",
+                "domain": "ROOT",
+                "domainpath": "ROOT",
+                "secondarystoragetotal": 0.0,
+                "state": "enabled",
+                "user": [
+                  {
+                    "id": "<uuid-4>",
+                    "username": "admin",
+                    "firstname": "Admin",
+                    "lastname": "User",
+                    "email": "admin@mailprovider.com",
+                    "created": "<date>",
+                    "state": "enabled",
+                    "account": "admin",
+                    "accounttype": 1,
+                    "usersource": "native",
+                    "roleid": "<uuid-2>",
+                    "roletype": "Admin",
+                    "rolename": "Root Admin",
+                    "domainid": "<uuid-3>",
+                    "domain": "ROOT",
+                    "accountid": "<uuid-1>",
+                    "iscallerchilddomain": false,
+                    "isdefault": true,
+                    "is2faenabled": false,
+                    "is2famandated": false
+                  }
+                ],
+                "isdefault": true,
+                "groups": [],
+                "apikeyaccess": "INHERIT"
+              },
+              {
+                "id": "<uuid-5>",
+                "name": "baremetal-system-account",
+                "accounttype": 0,
+                "roleid": "<uuid-6>",
+                "roletype": "User",
+                "rolename": "User",
+                "domainid": "<uuid-3>",
+                "domain": "ROOT",
+                "domainpath": "ROOT",
+                "secondarystoragetotal": 0.0,
+                "state": "enabled",
+                "created": "<date>",
+                "user": [
+                  {
+                    "id": "<uuid-7>",
+                    "username": "baremetal-system-account",
+                    "firstname": "baremetal-system-account",
+                    "lastname": "baremetal-system-account",
+                    "created": "<date>",
+                    "state": "enabled",
+                    "account": "baremetal-system-account",
+                    "accounttype": 0,
+                    "usersource": "native",
+                    "roleid": "<uuid-6>",
+                    "roletype": "User",
+                    "rolename": "User",
+                    "domainid": "<uuid-3>",
+                    "domain": "ROOT",
+                    "apikey": "<redacted>",
+                    "accountid": "<uuid-5>",
+                    "iscallerchilddomain": false,
+                    "isdefault": false,
+                    "is2faenabled": false,
+                    "is2famandated": false
+                  }
+                ],
+                "isdefault": false,
+                "groups": [],
+                "apikeyaccess": "INHERIT"
+              }
+            ]
+          }
+        },
+        "json": true
+      }
+    },
+    {
+      "step": {
+        "command": "listAccounts",
+        "params": [
+          [
+            "listall",
+            "true"
+          ],
+          [
+            "details",
+            "bogus"
+          ]
+        ],
+        "format": "json"
+      },
+      "reply": {
+        "status": 431,
+        "content_type": "application/json; charset=UTF-8",
+        "body": {
+          "listaccountsresponse": {
+            "uuidList": [],
+            "errorcode": 431,
+            "cserrorcode": 4350,
+            "errortext": "The details parameter contains a non permitted value. The allowed values are [all, resource, min]"
+          }
+        },
+        "json": true
+      }
+    },
+    {
+      "step": {
+        "command": "listAccounts",
+        "params": [
+          [
+            "listall",
+            "true"
+          ],
+          [
+            "page",
+            "2"
+          ],
+          [
+            "pagesize",
+            "1"
+          ]
+        ],
+        "format": "json"
+      },
+      "reply": {
+        "status": 200,
+        "content_type": "application/json; charset=UTF-8",
+        "body": {
+          "listaccountsresponse": {
+            "count": 2,
+            "account": [
+              {
+                "id": "<uuid-5>",
+                "name": "baremetal-system-account",
+                "accounttype": 0,
+                "roleid": "<uuid-6>",
+                "roletype": "User",
+                "rolename": "User",
+                "domainid": "<uuid-3>",
+                "domain": "ROOT",
+                "domainpath": "ROOT",
+                "vmlimit": "20",
+                "vmtotal": 0,
+                "vmavailable": "20",
+                "iplimit": "20",
+                "iptotal": 0,
+                "ipavailable": "0",
+                "volumelimit": "20",
+                "volumetotal": 0,
+                "volumeavailable": "20",
+                "snapshotlimit": "20",
+                "snapshottotal": 0,
+                "snapshotavailable": "20",
+                "backuplimit": "20",
+                "backuptotal": 0,
+                "backupavailable": "20",
+                "backupstoragelimit": "400",
+                "backupstoragetotal": 0,
+                "backupstorageavailable": "400",
+                "templatelimit": "20",
+                "templatetotal": 0,
+                "templateavailable": "20",
+                "vmstopped": 0,
+                "vmrunning": 0,
+                "projectlimit": "10",
+                "projecttotal": 0,
+                "projectavailable": "10",
+                "networklimit": "20",
+                "networktotal": 0,
+                "networkavailable": "20",
+                "vpclimit": "20",
+                "vpctotal": 0,
+                "vpcavailable": "20",
+                "cpulimit": "40",
+                "cputotal": 0,
+                "cpuavailable": "40",
+                "memorylimit": "40960",
+                "memorytotal": 0,
+                "memoryavailable": "40960",
+                "gpulimit": "20",
+                "gputotal": 0,
+                "gpuavailable": "20",
+                "primarystoragelimit": "200",
+                "primarystoragetotal": 0,
+                "primarystorageavailable": "200",
+                "secondarystoragelimit": "400",
+                "secondarystoragetotal": 0.0,
+                "secondarystorageavailable": "400.0",
+                "bucketlimit": "20",
+                "buckettotal": 0,
+                "bucketavailable": "20",
+                "objectstoragelimit": "400",
+                "objectstoragetotal": 0,
+                "objectstorageavailable": "400",
+                "state": "enabled",
+                "created": "<date>",
+                "user": [
+                  {
+                    "id": "<uuid-7>",
+                    "username": "baremetal-system-account",
+                    "firstname": "baremetal-system-account",
+                    "lastname": "baremetal-system-account",
+                    "created": "<date>",
+                    "state": "enabled",
+                    "account": "baremetal-system-account",
+                    "accounttype": 0,
+                    "usersource": "native",
+                    "roleid": "<uuid-6>",
+                    "roletype": "User",
+                    "rolename": "User",
+                    "domainid": "<uuid-3>",
+                    "domain": "ROOT",
+                    "apikey": "<redacted>",
+                    "accountid": "<uuid-5>",
+                    "iscallerchilddomain": false,
+                    "isdefault": false,
+                    "is2faenabled": false,
+                    "is2famandated": false
+                  }
+                ],
+                "isdefault": false,
+                "groups": [],
+                "apikeyaccess": "INHERIT"
+              }
+            ]
+          }
+        },
+        "json": true
+      }
+    },
+    {
+      "step": {
+        "command": "listAccounts",
+        "params": [
+          [
+            "listall",
+            "true"
+          ],
+          [
+            "pagesize",
+            "501"
+          ]
+        ],
+        "format": "json"
+      },
+      "reply": {
+        "status": 431,
+        "content_type": "application/json; charset=UTF-8",
+        "body": {
+          "listaccountsresponse": {
+            "uuidList": [],
+            "errorcode": 431,
+            "cserrorcode": 9999,
+            "errortext": "\"page\" parameter is required when \"pagesize\" is specified"
+          }
+        },
+        "json": true
+      }
+    },
+    {
+      "step": {
+        "command": "listAccounts",
+        "params": [
+          [
+            "listall",
+            "true"
+          ],
+          [
+            "page",
+            "1"
+          ],
+          [
+            "pagesize",
+            "-1"
+          ]
+        ],
+        "format": "json"
+      },
+      "reply": {
+        "status": 431,
+        "content_type": "application/json; charset=UTF-8",
+        "body": {
+          "listaccountsresponse": {
+            "uuidList": [],
+            "errorcode": 431,
+            "cserrorcode": 4350,
+            "errortext": "Can't specify page parameter when pagesize is -1 (Unlimited)"
+          }
+        },
+        "json": true
+      }
+    }
+  ]
+}

@@ -333,6 +333,8 @@ CREATE TABLE `async_job` (
   `job_dispatcher` varchar(64) DEFAULT NULL,
   `job_executing_msid` bigint DEFAULT NULL,
   `job_pending_signals` int NOT NULL DEFAULT '0',
+  `cancel_requested` tinyint unsigned NOT NULL DEFAULT '0' COMMENT 'Cancel requested flag',
+  `cancel_delivered` tinyint unsigned NOT NULL DEFAULT '0' COMMENT 'Set once the cancel stopped or refused a command of the job, on any management server',
   PRIMARY KEY (`id`),
   UNIQUE KEY `uc_async__uuid` (`uuid`),
   KEY `i_async_job__removed` (`removed`),
@@ -394,6 +396,7 @@ CREATE TABLE `async_job_journal` (
  1 AS `user_uuid`,
  1 AS `id`,
  1 AS `uuid`,
+ 1 AS `related`,
  1 AS `job_cmd`,
  1 AS `job_status`,
  1 AS `job_process_status`,
@@ -403,8 +406,12 @@ CREATE TABLE `async_job_journal` (
  1 AS `removed`,
  1 AS `instance_type`,
  1 AS `instance_id`,
+ 1 AS `job_init_msid`,
  1 AS `job_executing_msid`,
- 1 AS `instance_uuid`*/;
+ 1 AS `job_complete_msid`,
+ 1 AS `cancel_requested`,
+ 1 AS `instance_uuid`,
+ 1 AS `instance_name`*/;
 CREATE TABLE `autoscale_policies` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT,
   `uuid` varchar(40) DEFAULT NULL,
@@ -1612,6 +1619,7 @@ CREATE TABLE `event` (
   `parameters` varchar(1024) DEFAULT NULL,
   `archived` tinyint unsigned NOT NULL DEFAULT '0',
   `display` tinyint(1) NOT NULL DEFAULT '1' COMMENT 'True if the detail can be displayed to the end user',
+  `async_job_id` bigint unsigned DEFAULT NULL COMMENT 'The async job that raised this event',
   PRIMARY KEY (`id`),
   UNIQUE KEY `uc_event__uuid` (`uuid`),
   KEY `i_event__created` (`created`),
@@ -1619,6 +1627,7 @@ CREATE TABLE `event` (
   KEY `i_event__level_id` (`level`),
   KEY `i_event__type_id` (`type`),
   KEY `state` (`state`),
+  KEY `i_event__async_job_id` (`async_job_id`),
   KEY `i_event__archived__created` (`archived`,`created`),
   KEY `i_event__account_id__archived__created` (`account_id`,`archived`,`created`),
   KEY `i_event__domain_id__archived__created` (`domain_id`,`archived`,`created`),
@@ -1637,6 +1646,8 @@ CREATE TABLE `event` (
  1 AS `parameters`,
  1 AS `start_id`,
  1 AS `start_uuid`,
+ 1 AS `async_job_id`,
+ 1 AS `async_job_uuid`,
  1 AS `user_id`,
  1 AS `archived`,
  1 AS `display`,
@@ -2862,6 +2873,8 @@ CREATE TABLE `kms_wrapped_key` (
   `wrapped_blob` varbinary(4096) NOT NULL COMMENT 'Encrypted DEK material',
   `created` datetime NOT NULL COMMENT 'Creation timestamp',
   `removed` datetime DEFAULT NULL COMMENT 'Removal timestamp for soft delete',
+  `wrap_algorithm` varchar(64) NOT NULL DEFAULT 'AES/CBC/PKCS5Padding' COMMENT 'Algorithm the key was wrapped with',
+  `format_check_pending` tinyint(1) NOT NULL DEFAULT '0' COMMENT '1 if the key still has to be checked for a legacy passphrase wrapped as its base64 text',
   PRIMARY KEY (`id`),
   UNIQUE KEY `uk_uuid` (`uuid`),
   KEY `idx_kms_key_id` (`kms_key_id`,`removed`),
@@ -7100,6 +7113,7 @@ CREATE TABLE `vpc_gateways` (
   `removed` datetime DEFAULT NULL COMMENT 'date removed if not null',
   `source_nat` tinyint(1) DEFAULT '0',
   `network_acl_id` bigint unsigned NOT NULL DEFAULT '1',
+  `description` varchar(255) DEFAULT NULL COMMENT 'Description of the gateway',
   PRIMARY KEY (`id`),
   UNIQUE KEY `uc_vpc_gateways__uuid` (`uuid`),
   KEY `fk_vpc_gateways__network_id` (`network_id`),
@@ -7965,7 +7979,7 @@ USE `cloud`;
 /*!50001 DROP VIEW IF EXISTS `async_job_view`*/;
 /*!50001 CREATE ALGORITHM=UNDEFINED */
 /*!50013 SQL SECURITY DEFINER */
-/*!50001 VIEW `async_job_view` AS select `account`.`id` AS `account_id`,`account`.`uuid` AS `account_uuid`,`account`.`account_name` AS `account_name`,`account`.`type` AS `account_type`,`domain`.`id` AS `domain_id`,`domain`.`uuid` AS `domain_uuid`,`domain`.`name` AS `domain_name`,`domain`.`path` AS `domain_path`,`user`.`id` AS `user_id`,`user`.`uuid` AS `user_uuid`,`async_job`.`id` AS `id`,`async_job`.`uuid` AS `uuid`,`async_job`.`job_cmd` AS `job_cmd`,`async_job`.`job_status` AS `job_status`,`async_job`.`job_process_status` AS `job_process_status`,`async_job`.`job_result_code` AS `job_result_code`,`async_job`.`job_result` AS `job_result`,`async_job`.`created` AS `created`,`async_job`.`removed` AS `removed`,`async_job`.`instance_type` AS `instance_type`,`async_job`.`instance_id` AS `instance_id`,`async_job`.`job_executing_msid` AS `job_executing_msid`,(case when (`async_job`.`instance_type` = 'Volume') then `volumes`.`uuid` when ((`async_job`.`instance_type` = 'Template') or (`async_job`.`instance_type` = 'Iso')) then `vm_template`.`uuid` when ((`async_job`.`instance_type` = 'VirtualMachine') or (`async_job`.`instance_type` = 'ConsoleProxy') or (`async_job`.`instance_type` = 'SystemVm') or (`async_job`.`instance_type` = 'DomainRouter')) then `vm_instance`.`uuid` when (`async_job`.`instance_type` = 'Snapshot') then `snapshots`.`uuid` when (`async_job`.`instance_type` = 'Host') then `host`.`uuid` when (`async_job`.`instance_type` = 'StoragePool') then `storage_pool`.`uuid` when (`async_job`.`instance_type` = 'IpAddress') then `user_ip_address`.`uuid` when (`async_job`.`instance_type` = 'SecurityGroup') then `security_group`.`uuid` when (`async_job`.`instance_type` = 'PhysicalNetwork') then `physical_network`.`uuid` when (`async_job`.`instance_type` = 'TrafficType') then `physical_network_traffic_types`.`uuid` when (`async_job`.`instance_type` = 'PhysicalNetworkServiceProvider') then `physical_network_service_providers`.`uuid` when (`async_job`.`instance_type` = 'FirewallRule') then `firewall_rules`.`uuid` when (`async_job`.`instance_type` = 'Account') then `acct`.`uuid` when (`async_job`.`instance_type` = 'User') then `us`.`uuid` when (`async_job`.`instance_type` = 'StaticRoute') then `static_routes`.`uuid` when (`async_job`.`instance_type` = 'PrivateGateway') then `vpc_gateways`.`uuid` when (`async_job`.`instance_type` = 'Counter') then `counter`.`uuid` when (`async_job`.`instance_type` = 'Condition') then `conditions`.`uuid` when (`async_job`.`instance_type` = 'AutoScalePolicy') then `autoscale_policies`.`uuid` when (`async_job`.`instance_type` = 'AutoScaleVmProfile') then `autoscale_vmprofiles`.`uuid` when (`async_job`.`instance_type` = 'AutoScaleVmGroup') then `autoscale_vmgroups`.`uuid` else NULL end) AS `instance_uuid` from ((((((((((((((((((((((((`async_job` left join `account` on((`async_job`.`account_id` = `account`.`id`))) left join `domain` on((`domain`.`id` = `account`.`domain_id`))) left join `user` on((`async_job`.`user_id` = `user`.`id`))) left join `volumes` on((`async_job`.`instance_id` = `volumes`.`id`))) left join `vm_template` on((`async_job`.`instance_id` = `vm_template`.`id`))) left join `vm_instance` on((`async_job`.`instance_id` = `vm_instance`.`id`))) left join `snapshots` on((`async_job`.`instance_id` = `snapshots`.`id`))) left join `host` on((`async_job`.`instance_id` = `host`.`id`))) left join `storage_pool` on((`async_job`.`instance_id` = `storage_pool`.`id`))) left join `user_ip_address` on((`async_job`.`instance_id` = `user_ip_address`.`id`))) left join `security_group` on((`async_job`.`instance_id` = `security_group`.`id`))) left join `physical_network` on((`async_job`.`instance_id` = `physical_network`.`id`))) left join `physical_network_traffic_types` on((`async_job`.`instance_id` = `physical_network_traffic_types`.`id`))) left join `physical_network_service_providers` on((`async_job`.`instance_id` = `physical_network_service_providers`.`id`))) left join `firewall_rules` on((`async_job`.`instance_id` = `firewall_rules`.`id`))) left join `account` `acct` on((`async_job`.`instance_id` = `acct`.`id`))) left join `user` `us` on((`async_job`.`instance_id` = `us`.`id`))) left join `static_routes` on((`async_job`.`instance_id` = `static_routes`.`id`))) left join `vpc_gateways` on((`async_job`.`instance_id` = `vpc_gateways`.`id`))) left join `counter` on((`async_job`.`instance_id` = `counter`.`id`))) left join `conditions` on((`async_job`.`instance_id` = `conditions`.`id`))) left join `autoscale_policies` on((`async_job`.`instance_id` = `autoscale_policies`.`id`))) left join `autoscale_vmprofiles` on((`async_job`.`instance_id` = `autoscale_vmprofiles`.`id`))) left join `autoscale_vmgroups` on((`async_job`.`instance_id` = `autoscale_vmgroups`.`id`))) */;
+/*!50001 VIEW `async_job_view` AS select `account`.`id` AS `account_id`,`account`.`uuid` AS `account_uuid`,`account`.`account_name` AS `account_name`,`account`.`type` AS `account_type`,`domain`.`id` AS `domain_id`,`domain`.`uuid` AS `domain_uuid`,`domain`.`name` AS `domain_name`,`domain`.`path` AS `domain_path`,`user`.`id` AS `user_id`,`user`.`uuid` AS `user_uuid`,`async_job`.`id` AS `id`,`async_job`.`uuid` AS `uuid`,`async_job`.`related` AS `related`,`async_job`.`job_cmd` AS `job_cmd`,`async_job`.`job_status` AS `job_status`,`async_job`.`job_process_status` AS `job_process_status`,`async_job`.`job_result_code` AS `job_result_code`,`async_job`.`job_result` AS `job_result`,`async_job`.`created` AS `created`,`async_job`.`removed` AS `removed`,`async_job`.`instance_type` AS `instance_type`,`async_job`.`instance_id` AS `instance_id`,`async_job`.`job_init_msid` AS `job_init_msid`,`async_job`.`job_executing_msid` AS `job_executing_msid`,`async_job`.`job_complete_msid` AS `job_complete_msid`,`async_job`.`cancel_requested` AS `cancel_requested`,coalesce(`volumes`.`uuid`,`vm_template`.`uuid`,`vm_instance`.`uuid`,`snapshots`.`uuid`,`host`.`uuid`,`storage_pool`.`uuid`,`user_ip_address`.`uuid`,`security_group`.`uuid`,`physical_network`.`uuid`,`physical_network_traffic_types`.`uuid`,`physical_network_service_providers`.`uuid`,`firewall_rules`.`uuid`,`acct`.`uuid`,`us`.`uuid`,`static_routes`.`uuid`,`vpc_gateways`.`uuid`,`counter`.`uuid`,`conditions`.`uuid`,`autoscale_policies`.`uuid`,`autoscale_vmprofiles`.`uuid`,`autoscale_vmgroups`.`uuid`) AS `instance_uuid`,coalesce(`volumes`.`name`,`vm_template`.`name`,`vm_instance`.`name`,`snapshots`.`name`,`host`.`name`,`storage_pool`.`name`,`user_ip_address`.`public_ip_address`,`security_group`.`name`,`physical_network`.`name`,`physical_network_traffic_types`.`traffic_type`,`physical_network_service_providers`.`provider_name`,`acct`.`account_name`,`us`.`username`,`static_routes`.`cidr`,`vpc_gateways`.`ip4_address`,`counter`.`name`,`autoscale_policies`.`name`,`autoscale_vmgroups`.`name`) AS `instance_name` from ((((((((((((((((((((((((`async_job` left join `account` on((`async_job`.`account_id` = `account`.`id`))) left join `domain` on((`domain`.`id` = `account`.`domain_id`))) left join `user` on((`async_job`.`user_id` = `user`.`id`))) left join `volumes` on(((`async_job`.`instance_type` = 'Volume') and (`async_job`.`instance_id` = `volumes`.`id`)))) left join `vm_template` on(((`async_job`.`instance_type` in ('Template','Iso')) and (`async_job`.`instance_id` = `vm_template`.`id`)))) left join `vm_instance` on(((`async_job`.`instance_type` in ('VirtualMachine','ConsoleProxy','SystemVm','DomainRouter')) and (`async_job`.`instance_id` = `vm_instance`.`id`)))) left join `snapshots` on(((`async_job`.`instance_type` = 'Snapshot') and (`async_job`.`instance_id` = `snapshots`.`id`)))) left join `host` on(((`async_job`.`instance_type` = 'Host') and (`async_job`.`instance_id` = `host`.`id`)))) left join `storage_pool` on(((`async_job`.`instance_type` = 'StoragePool') and (`async_job`.`instance_id` = `storage_pool`.`id`)))) left join `user_ip_address` on(((`async_job`.`instance_type` = 'IpAddress') and (`async_job`.`instance_id` = `user_ip_address`.`id`)))) left join `security_group` on(((`async_job`.`instance_type` = 'SecurityGroup') and (`async_job`.`instance_id` = `security_group`.`id`)))) left join `physical_network` on(((`async_job`.`instance_type` = 'PhysicalNetwork') and (`async_job`.`instance_id` = `physical_network`.`id`)))) left join `physical_network_traffic_types` on(((`async_job`.`instance_type` = 'TrafficType') and (`async_job`.`instance_id` = `physical_network_traffic_types`.`id`)))) left join `physical_network_service_providers` on(((`async_job`.`instance_type` = 'PhysicalNetworkServiceProvider') and (`async_job`.`instance_id` = `physical_network_service_providers`.`id`)))) left join `firewall_rules` on(((`async_job`.`instance_type` = 'FirewallRule') and (`async_job`.`instance_id` = `firewall_rules`.`id`)))) left join `account` `acct` on(((`async_job`.`instance_type` = 'Account') and (`async_job`.`instance_id` = `acct`.`id`)))) left join `user` `us` on(((`async_job`.`instance_type` = 'User') and (`async_job`.`instance_id` = `us`.`id`)))) left join `static_routes` on(((`async_job`.`instance_type` = 'StaticRoute') and (`async_job`.`instance_id` = `static_routes`.`id`)))) left join `vpc_gateways` on(((`async_job`.`instance_type` = 'PrivateGateway') and (`async_job`.`instance_id` = `vpc_gateways`.`id`)))) left join `counter` on(((`async_job`.`instance_type` = 'Counter') and (`async_job`.`instance_id` = `counter`.`id`)))) left join `conditions` on(((`async_job`.`instance_type` = 'Condition') and (`async_job`.`instance_id` = `conditions`.`id`)))) left join `autoscale_policies` on(((`async_job`.`instance_type` = 'AutoScalePolicy') and (`async_job`.`instance_id` = `autoscale_policies`.`id`)))) left join `autoscale_vmprofiles` on(((`async_job`.`instance_type` = 'AutoScaleVmProfile') and (`async_job`.`instance_id` = `autoscale_vmprofiles`.`id`)))) left join `autoscale_vmgroups` on(((`async_job`.`instance_type` = 'AutoScaleVmGroup') and (`async_job`.`instance_id` = `autoscale_vmgroups`.`id`)))) */;
 /*!50001 DROP VIEW IF EXISTS `data_center_view`*/;
 /*!50001 CREATE ALGORITHM=UNDEFINED */
 /*!50013 SQL SECURITY DEFINER */
@@ -7993,7 +8007,7 @@ USE `cloud`;
 /*!50001 DROP VIEW IF EXISTS `event_view`*/;
 /*!50001 CREATE ALGORITHM=UNDEFINED */
 /*!50013 SQL SECURITY DEFINER */
-/*!50001 VIEW `event_view` AS select `event`.`id` AS `id`,`event`.`uuid` AS `uuid`,`event`.`type` AS `type`,`event`.`state` AS `state`,`event`.`description` AS `description`,`event`.`resource_id` AS `resource_id`,`event`.`resource_type` AS `resource_type`,`event`.`created` AS `created`,`event`.`level` AS `level`,`event`.`parameters` AS `parameters`,`event`.`start_id` AS `start_id`,`eve`.`uuid` AS `start_uuid`,`event`.`user_id` AS `user_id`,`event`.`archived` AS `archived`,`event`.`display` AS `display`,`user`.`username` AS `user_name`,`account`.`id` AS `account_id`,`account`.`uuid` AS `account_uuid`,`account`.`account_name` AS `account_name`,`account`.`type` AS `account_type`,`domain`.`id` AS `domain_id`,`domain`.`uuid` AS `domain_uuid`,`domain`.`name` AS `domain_name`,`domain`.`path` AS `domain_path`,`projects`.`id` AS `project_id`,`projects`.`uuid` AS `project_uuid`,`projects`.`name` AS `project_name` from (((((`event` join `account` on((`event`.`account_id` = `account`.`id`))) join `domain` on((`event`.`domain_id` = `domain`.`id`))) join `user` on((`event`.`user_id` = `user`.`id`))) left join `projects` on((`projects`.`project_account_id` = `event`.`account_id`))) left join `event` `eve` on((`event`.`start_id` = `eve`.`id`))) */;
+/*!50001 VIEW `event_view` AS select `event`.`id` AS `id`,`event`.`uuid` AS `uuid`,`event`.`type` AS `type`,`event`.`state` AS `state`,`event`.`description` AS `description`,`event`.`resource_id` AS `resource_id`,`event`.`resource_type` AS `resource_type`,`event`.`created` AS `created`,`event`.`level` AS `level`,`event`.`parameters` AS `parameters`,`event`.`start_id` AS `start_id`,`eve`.`uuid` AS `start_uuid`,`event`.`async_job_id` AS `async_job_id`,`async_job`.`uuid` AS `async_job_uuid`,`event`.`user_id` AS `user_id`,`event`.`archived` AS `archived`,`event`.`display` AS `display`,`user`.`username` AS `user_name`,`account`.`id` AS `account_id`,`account`.`uuid` AS `account_uuid`,`account`.`account_name` AS `account_name`,`account`.`type` AS `account_type`,`domain`.`id` AS `domain_id`,`domain`.`uuid` AS `domain_uuid`,`domain`.`name` AS `domain_name`,`domain`.`path` AS `domain_path`,`projects`.`id` AS `project_id`,`projects`.`uuid` AS `project_uuid`,`projects`.`name` AS `project_name` from ((((((`event` join `account` on((`event`.`account_id` = `account`.`id`))) join `domain` on((`event`.`domain_id` = `domain`.`id`))) join `user` on((`event`.`user_id` = `user`.`id`))) left join `projects` on((`projects`.`project_account_id` = `event`.`account_id`))) left join `event` `eve` on((`event`.`start_id` = `eve`.`id`))) left join `async_job` on((`event`.`async_job_id` = `async_job`.`id`))) */;
 /*!50001 DROP VIEW IF EXISTS `free_ip_view`*/;
 /*!50001 CREATE ALGORITHM=UNDEFINED */
 /*!50013 SQL SECURITY DEFINER */

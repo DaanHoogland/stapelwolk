@@ -1,0 +1,894 @@
+{
+  "scenario": "domains",
+  "reference": "http://127.0.0.1:8096/client/api (24.0.0-SNAPSHOT)",
+  "steps": [
+    {
+      "step": {
+        "command": "listDomains",
+        "params": [
+          [
+            "listall",
+            "true"
+          ]
+        ],
+        "format": "json"
+      },
+      "reply": {
+        "status": 200,
+        "content_type": "application/json; charset=UTF-8",
+        "body": {
+          "listdomainsresponse": {
+            "count": 1,
+            "domain": [
+              {
+                "id": "<uuid-1>",
+                "name": "ROOT",
+                "level": 0,
+                "haschild": false,
+                "path": "ROOT",
+                "state": "Active",
+                "vmlimit": "Unlimited",
+                "vmtotal": 0,
+                "vmavailable": "Unlimited",
+                "iplimit": "Unlimited",
+                "iptotal": 0,
+                "ipavailable": "Unlimited",
+                "volumelimit": "Unlimited",
+                "volumetotal": 0,
+                "volumeavailable": "Unlimited",
+                "snapshotlimit": "Unlimited",
+                "snapshottotal": 0,
+                "snapshotavailable": "Unlimited",
+                "backuplimit": "Unlimited",
+                "backuptotal": 0,
+                "backupavailable": "Unlimited",
+                "backupstoragelimit": "Unlimited",
+                "backupstoragetotal": 0,
+                "backupstorageavailable": "Unlimited",
+                "templatelimit": "Unlimited",
+                "templatetotal": 0,
+                "templateavailable": "Unlimited",
+                "projectlimit": "Unlimited",
+                "projecttotal": 0,
+                "projectavailable": "Unlimited",
+                "networklimit": "Unlimited",
+                "networktotal": 0,
+                "networkavailable": "Unlimited",
+                "vpclimit": "Unlimited",
+                "vpctotal": 0,
+                "vpcavailable": "Unlimited",
+                "cpulimit": "Unlimited",
+                "cputotal": 0,
+                "cpuavailable": "Unlimited",
+                "memorylimit": "Unlimited",
+                "memorytotal": 0,
+                "memoryavailable": "Unlimited",
+                "gpulimit": "Unlimited",
+                "gputotal": 0,
+                "gpuavailable": "Unlimited",
+                "primarystoragelimit": "Unlimited",
+                "primarystoragetotal": 0,
+                "primarystorageavailable": "Unlimited",
+                "secondarystoragelimit": "Unlimited",
+                "secondarystoragetotal": 0.0,
+                "secondarystorageavailable": "Unlimited",
+                "bucketlimit": "Unlimited",
+                "buckettotal": 0,
+                "bucketavailable": "Unlimited",
+                "objectstoragelimit": "Unlimited",
+                "objectstoragetotal": 0,
+                "objectstorageavailable": "Unlimited",
+                "hasannotations": false
+              }
+            ]
+          }
+        },
+        "json": true
+      }
+    },
+    {
+      "step": {
+        "command": "listDomains",
+        "params": [
+          [
+            "name",
+            "ROOT"
+          ]
+        ],
+        "format": "json"
+      },
+      "reply": {
+        "status": 200,
+        "content_type": "application/json; charset=UTF-8",
+        "body": {
+          "listdomainsresponse": {
+            "count": 1,
+            "domain": [
+              {
+                "id": "<uuid-1>",
+                "name": "ROOT",
+                "level": 0,
+                "haschild": false,
+                "path": "ROOT",
+                "state": "Active",
+                "vmlimit": "Unlimited",
+                "vmtotal": 0,
+                "vmavailable": "Unlimited",
+                "iplimit": "Unlimited",
+                "iptotal": 0,
+                "ipavailable": "Unlimited",
+                "volumelimit": "Unlimited",
+                "volumetotal": 0,
+                "volumeavailable": "Unlimited",
+                "snapshotlimit": "Unlimited",
+                "snapshottotal": 0,
+                "snapshotavailable": "Unlimited",
+                "backuplimit": "Unlimited",
+                "backuptotal": 0,
+                "backupavailable": "Unlimited",
+                "backupstoragelimit": "Unlimited",
+                "backupstoragetotal": 0,
+                "backupstorageavailable": "Unlimited",
+                "templatelimit": "Unlimited",
+                "templatetotal": 0,
+                "templateavailable": "Unlimited",
+                "projectlimit": "Unlimited",
+                "projecttotal": 0,
+                "projectavailable": "Unlimited",
+                "networklimit": "Unlimited",
+                "networktotal": 0,
+                "networkavailable": "Unlimited",
+                "vpclimit": "Unlimited",
+                "vpctotal": 0,
+                "vpcavailable": "Unlimited",
+                "cpulimit": "Unlimited",
+                "cputotal": 0,
+                "cpuavailable": "Unlimited",
+                "memorylimit": "Unlimited",
+                "memorytotal": 0,
+                "memoryavailable": "Unlimited",
+                "gpulimit": "Unlimited",
+                "gputotal": 0,
+                "gpuavailable": "Unlimited",
+                "primarystoragelimit": "Unlimited",
+                "primarystoragetotal": 0,
+                "primarystorageavailable": "Unlimited",
+                "secondarystoragelimit": "Unlimited",
+                "secondarystoragetotal": 0.0,
+                "secondarystorageavailable": "Unlimited",
+                "bucketlimit": "Unlimited",
+                "buckettotal": 0,
+                "bucketavailable": "Unlimited",
+                "objectstoragelimit": "Unlimited",
+                "objectstoragetotal": 0,
+                "objectstorageavailable": "Unlimited",
+                "hasannotations": false
+              }
+            ]
+          }
+        },
+        "json": true
+      }
+    },
+    {
+      "step": {
+        "command": "listDomains",
+        "params": [
+          [
+            "name",
+            "nowhere"
+          ]
+        ],
+        "format": "json"
+      },
+      "reply": {
+        "status": 200,
+        "content_type": "application/json; charset=UTF-8",
+        "body": {
+          "listdomainsresponse": {}
+        },
+        "json": true
+      }
+    },
+    {
+      "step": {
+        "command": "listDomains",
+        "params": [
+          [
+            "level",
+            "0"
+          ]
+        ],
+        "format": "json"
+      },
+      "reply": {
+        "status": 200,
+        "content_type": "application/json; charset=UTF-8",
+        "body": {
+          "listdomainsresponse": {
+            "count": 1,
+            "domain": [
+              {
+                "id": "<uuid-1>",
+                "name": "ROOT",
+                "level": 0,
+                "haschild": false,
+                "path": "ROOT",
+                "state": "Active",
+                "vmlimit": "Unlimited",
+                "vmtotal": 0,
+                "vmavailable": "Unlimited",
+                "iplimit": "Unlimited",
+                "iptotal": 0,
+                "ipavailable": "Unlimited",
+                "volumelimit": "Unlimited",
+                "volumetotal": 0,
+                "volumeavailable": "Unlimited",
+                "snapshotlimit": "Unlimited",
+                "snapshottotal": 0,
+                "snapshotavailable": "Unlimited",
+                "backuplimit": "Unlimited",
+                "backuptotal": 0,
+                "backupavailable": "Unlimited",
+                "backupstoragelimit": "Unlimited",
+                "backupstoragetotal": 0,
+                "backupstorageavailable": "Unlimited",
+                "templatelimit": "Unlimited",
+                "templatetotal": 0,
+                "templateavailable": "Unlimited",
+                "projectlimit": "Unlimited",
+                "projecttotal": 0,
+                "projectavailable": "Unlimited",
+                "networklimit": "Unlimited",
+                "networktotal": 0,
+                "networkavailable": "Unlimited",
+                "vpclimit": "Unlimited",
+                "vpctotal": 0,
+                "vpcavailable": "Unlimited",
+                "cpulimit": "Unlimited",
+                "cputotal": 0,
+                "cpuavailable": "Unlimited",
+                "memorylimit": "Unlimited",
+                "memorytotal": 0,
+                "memoryavailable": "Unlimited",
+                "gpulimit": "Unlimited",
+                "gputotal": 0,
+                "gpuavailable": "Unlimited",
+                "primarystoragelimit": "Unlimited",
+                "primarystoragetotal": 0,
+                "primarystorageavailable": "Unlimited",
+                "secondarystoragelimit": "Unlimited",
+                "secondarystoragetotal": 0.0,
+                "secondarystorageavailable": "Unlimited",
+                "bucketlimit": "Unlimited",
+                "buckettotal": 0,
+                "bucketavailable": "Unlimited",
+                "objectstoragelimit": "Unlimited",
+                "objectstoragetotal": 0,
+                "objectstorageavailable": "Unlimited",
+                "hasannotations": false
+              }
+            ]
+          }
+        },
+        "json": true
+      }
+    },
+    {
+      "step": {
+        "command": "listDomains",
+        "params": [
+          [
+            "level",
+            "1"
+          ]
+        ],
+        "format": "xml"
+      },
+      "reply": {
+        "status": 200,
+        "content_type": "text/xml",
+        "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><listdomainsresponse></listdomainsresponse>",
+        "json": false
+      }
+    },
+    {
+      "step": {
+        "command": "listDomains",
+        "params": [
+          [
+            "keyword",
+            "OO"
+          ]
+        ],
+        "format": "json"
+      },
+      "reply": {
+        "status": 200,
+        "content_type": "application/json; charset=UTF-8",
+        "body": {
+          "listdomainsresponse": {
+            "count": 1,
+            "domain": [
+              {
+                "id": "<uuid-1>",
+                "name": "ROOT",
+                "level": 0,
+                "haschild": false,
+                "path": "ROOT",
+                "state": "Active",
+                "vmlimit": "Unlimited",
+                "vmtotal": 0,
+                "vmavailable": "Unlimited",
+                "iplimit": "Unlimited",
+                "iptotal": 0,
+                "ipavailable": "Unlimited",
+                "volumelimit": "Unlimited",
+                "volumetotal": 0,
+                "volumeavailable": "Unlimited",
+                "snapshotlimit": "Unlimited",
+                "snapshottotal": 0,
+                "snapshotavailable": "Unlimited",
+                "backuplimit": "Unlimited",
+                "backuptotal": 0,
+                "backupavailable": "Unlimited",
+                "backupstoragelimit": "Unlimited",
+                "backupstoragetotal": 0,
+                "backupstorageavailable": "Unlimited",
+                "templatelimit": "Unlimited",
+                "templatetotal": 0,
+                "templateavailable": "Unlimited",
+                "projectlimit": "Unlimited",
+                "projecttotal": 0,
+                "projectavailable": "Unlimited",
+                "networklimit": "Unlimited",
+                "networktotal": 0,
+                "networkavailable": "Unlimited",
+                "vpclimit": "Unlimited",
+                "vpctotal": 0,
+                "vpcavailable": "Unlimited",
+                "cpulimit": "Unlimited",
+                "cputotal": 0,
+                "cpuavailable": "Unlimited",
+                "memorylimit": "Unlimited",
+                "memorytotal": 0,
+                "memoryavailable": "Unlimited",
+                "gpulimit": "Unlimited",
+                "gputotal": 0,
+                "gpuavailable": "Unlimited",
+                "primarystoragelimit": "Unlimited",
+                "primarystoragetotal": 0,
+                "primarystorageavailable": "Unlimited",
+                "secondarystoragelimit": "Unlimited",
+                "secondarystoragetotal": 0.0,
+                "secondarystorageavailable": "Unlimited",
+                "bucketlimit": "Unlimited",
+                "buckettotal": 0,
+                "bucketavailable": "Unlimited",
+                "objectstoragelimit": "Unlimited",
+                "objectstoragetotal": 0,
+                "objectstorageavailable": "Unlimited",
+                "hasannotations": false
+              }
+            ]
+          }
+        },
+        "json": true
+      }
+    },
+    {
+      "step": {
+        "command": "listDomains",
+        "params": [
+          [
+            "details",
+            "min"
+          ]
+        ],
+        "format": "json"
+      },
+      "reply": {
+        "status": 200,
+        "content_type": "application/json; charset=UTF-8",
+        "body": {
+          "listdomainsresponse": {
+            "count": 1,
+            "domain": [
+              {
+                "id": "<uuid-1>",
+                "name": "ROOT",
+                "level": 0,
+                "haschild": false,
+                "path": "ROOT",
+                "state": "Active",
+                "secondarystoragetotal": 0.0,
+                "hasannotations": false
+              }
+            ]
+          }
+        },
+        "json": true
+      }
+    },
+    {
+      "step": {
+        "command": "listDomains",
+        "params": [
+          [
+            "details",
+            "resource"
+          ]
+        ],
+        "format": "xml"
+      },
+      "reply": {
+        "status": 200,
+        "content_type": "text/xml",
+        "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><listdomainsresponse><count>1</count><domain><id><uuid-1></id><name>ROOT</name><level>0</level><haschild>false</haschild><path>ROOT</path><state>Active</state><vmlimit>Unlimited</vmlimit><vmtotal>0</vmtotal><vmavailable>Unlimited</vmavailable><iplimit>Unlimited</iplimit><iptotal>0</iptotal><ipavailable>Unlimited</ipavailable><volumelimit>Unlimited</volumelimit><volumetotal>0</volumetotal><volumeavailable>Unlimited</volumeavailable><snapshotlimit>Unlimited</snapshotlimit><snapshottotal>0</snapshottotal><snapshotavailable>Unlimited</snapshotavailable><backuplimit>Unlimited</backuplimit><backuptotal>0</backuptotal><backupavailable>Unlimited</backupavailable><backupstoragelimit>Unlimited</backupstoragelimit><backupstoragetotal>0</backupstoragetotal><backupstorageavailable>Unlimited</backupstorageavailable><templatelimit>Unlimited</templatelimit><templatetotal>0</templatetotal><templateavailable>Unlimited</templateavailable><projectlimit>Unlimited</projectlimit><projecttotal>0</projecttotal><projectavailable>Unlimited</projectavailable><networklimit>Unlimited</networklimit><networktotal>0</networktotal><networkavailable>Unlimited</networkavailable><vpclimit>Unlimited</vpclimit><vpctotal>0</vpctotal><vpcavailable>Unlimited</vpcavailable><cpulimit>Unlimited</cpulimit><cputotal>0</cputotal><cpuavailable>Unlimited</cpuavailable><memorylimit>Unlimited</memorylimit><memorytotal>0</memorytotal><memoryavailable>Unlimited</memoryavailable><gpulimit>Unlimited</gpulimit><gputotal>0</gputotal><gpuavailable>Unlimited</gpuavailable><primarystoragelimit>Unlimited</primarystoragelimit><primarystoragetotal>0</primarystoragetotal><primarystorageavailable>Unlimited</primarystorageavailable><secondarystoragelimit>Unlimited</secondarystoragelimit><secondarystoragetotal>0.0</secondarystoragetotal><secondarystorageavailable>Unlimited</secondarystorageavailable><bucketlimit>Unlimited</bucketlimit><buckettotal>0</buckettotal><bucketavailable>Unlimited</bucketavailable><objectstoragelimit>Unlimited</objectstoragelimit><objectstoragetotal>0</objectstoragetotal><objectstorageavailable>Unlimited</objectstorageavailable><hasannotations>false</hasannotations></domain></listdomainsresponse>",
+        "json": false
+      }
+    },
+    {
+      "step": {
+        "command": "listDomains",
+        "params": [
+          [
+            "details",
+            "bogus"
+          ]
+        ],
+        "format": "json"
+      },
+      "reply": {
+        "status": 431,
+        "content_type": "application/json; charset=UTF-8",
+        "body": {
+          "listdomainsresponse": {
+            "uuidList": [],
+            "errorcode": 431,
+            "cserrorcode": 4350,
+            "errortext": "The details parameter contains a non permitted value. The allowed values are [all, resource, min]"
+          }
+        },
+        "json": true
+      }
+    },
+    {
+      "step": {
+        "command": "listDomains",
+        "params": [
+          [
+            "showicon",
+            "true"
+          ]
+        ],
+        "format": "json"
+      },
+      "reply": {
+        "status": 200,
+        "content_type": "application/json; charset=UTF-8",
+        "body": {
+          "listdomainsresponse": {
+            "count": 1,
+            "domain": [
+              {
+                "id": "<uuid-1>",
+                "name": "ROOT",
+                "level": 0,
+                "haschild": false,
+                "path": "ROOT",
+                "state": "Active",
+                "vmlimit": "Unlimited",
+                "vmtotal": 0,
+                "vmavailable": "Unlimited",
+                "iplimit": "Unlimited",
+                "iptotal": 0,
+                "ipavailable": "Unlimited",
+                "volumelimit": "Unlimited",
+                "volumetotal": 0,
+                "volumeavailable": "Unlimited",
+                "snapshotlimit": "Unlimited",
+                "snapshottotal": 0,
+                "snapshotavailable": "Unlimited",
+                "backuplimit": "Unlimited",
+                "backuptotal": 0,
+                "backupavailable": "Unlimited",
+                "backupstoragelimit": "Unlimited",
+                "backupstoragetotal": 0,
+                "backupstorageavailable": "Unlimited",
+                "templatelimit": "Unlimited",
+                "templatetotal": 0,
+                "templateavailable": "Unlimited",
+                "projectlimit": "Unlimited",
+                "projecttotal": 0,
+                "projectavailable": "Unlimited",
+                "networklimit": "Unlimited",
+                "networktotal": 0,
+                "networkavailable": "Unlimited",
+                "vpclimit": "Unlimited",
+                "vpctotal": 0,
+                "vpcavailable": "Unlimited",
+                "cpulimit": "Unlimited",
+                "cputotal": 0,
+                "cpuavailable": "Unlimited",
+                "memorylimit": "Unlimited",
+                "memorytotal": 0,
+                "memoryavailable": "Unlimited",
+                "gpulimit": "Unlimited",
+                "gputotal": 0,
+                "gpuavailable": "Unlimited",
+                "primarystoragelimit": "Unlimited",
+                "primarystoragetotal": 0,
+                "primarystorageavailable": "Unlimited",
+                "secondarystoragelimit": "Unlimited",
+                "secondarystoragetotal": 0.0,
+                "secondarystorageavailable": "Unlimited",
+                "bucketlimit": "Unlimited",
+                "buckettotal": 0,
+                "bucketavailable": "Unlimited",
+                "objectstoragelimit": "Unlimited",
+                "objectstoragetotal": 0,
+                "objectstorageavailable": "Unlimited",
+                "hasannotations": false
+              }
+            ]
+          }
+        },
+        "json": true
+      }
+    },
+    {
+      "step": {
+        "command": "listDomains",
+        "params": [
+          [
+            "page",
+            "2"
+          ],
+          [
+            "pagesize",
+            "1"
+          ]
+        ],
+        "format": "json"
+      },
+      "reply": {
+        "status": 200,
+        "content_type": "application/json; charset=UTF-8",
+        "body": {
+          "listdomainsresponse": {
+            "count": 1
+          }
+        },
+        "json": true
+      }
+    },
+    {
+      "step": {
+        "command": "listDomains",
+        "params": [
+          [
+            "pagesize",
+            "501"
+          ]
+        ],
+        "format": "json"
+      },
+      "reply": {
+        "status": 431,
+        "content_type": "application/json; charset=UTF-8",
+        "body": {
+          "listdomainsresponse": {
+            "uuidList": [],
+            "errorcode": 431,
+            "cserrorcode": 9999,
+            "errortext": "\"page\" parameter is required when \"pagesize\" is specified"
+          }
+        },
+        "json": true
+      }
+    },
+    {
+      "step": {
+        "command": "listDomains",
+        "params": [
+          [
+            "page",
+            "1"
+          ],
+          [
+            "pagesize",
+            "-1"
+          ]
+        ],
+        "format": "json"
+      },
+      "reply": {
+        "status": 431,
+        "content_type": "application/json; charset=UTF-8",
+        "body": {
+          "listdomainsresponse": {
+            "uuidList": [],
+            "errorcode": 431,
+            "cserrorcode": 4350,
+            "errortext": "Can't specify page parameter when pagesize is -1 (Unlimited)"
+          }
+        },
+        "json": true
+      }
+    },
+    {
+      "step": {
+        "command": "listDomains",
+        "params": [
+          [
+            "pagesize",
+            "-1"
+          ]
+        ],
+        "format": "json"
+      },
+      "reply": {
+        "status": 200,
+        "content_type": "application/json; charset=UTF-8",
+        "body": {
+          "listdomainsresponse": {
+            "count": 1,
+            "domain": [
+              {
+                "id": "<uuid-1>",
+                "name": "ROOT",
+                "level": 0,
+                "haschild": false,
+                "path": "ROOT",
+                "state": "Active",
+                "vmlimit": "Unlimited",
+                "vmtotal": 0,
+                "vmavailable": "Unlimited",
+                "iplimit": "Unlimited",
+                "iptotal": 0,
+                "ipavailable": "Unlimited",
+                "volumelimit": "Unlimited",
+                "volumetotal": 0,
+                "volumeavailable": "Unlimited",
+                "snapshotlimit": "Unlimited",
+                "snapshottotal": 0,
+                "snapshotavailable": "Unlimited",
+                "backuplimit": "Unlimited",
+                "backuptotal": 0,
+                "backupavailable": "Unlimited",
+                "backupstoragelimit": "Unlimited",
+                "backupstoragetotal": 0,
+                "backupstorageavailable": "Unlimited",
+                "templatelimit": "Unlimited",
+                "templatetotal": 0,
+                "templateavailable": "Unlimited",
+                "projectlimit": "Unlimited",
+                "projecttotal": 0,
+                "projectavailable": "Unlimited",
+                "networklimit": "Unlimited",
+                "networktotal": 0,
+                "networkavailable": "Unlimited",
+                "vpclimit": "Unlimited",
+                "vpctotal": 0,
+                "vpcavailable": "Unlimited",
+                "cpulimit": "Unlimited",
+                "cputotal": 0,
+                "cpuavailable": "Unlimited",
+                "memorylimit": "Unlimited",
+                "memorytotal": 0,
+                "memoryavailable": "Unlimited",
+                "gpulimit": "Unlimited",
+                "gputotal": 0,
+                "gpuavailable": "Unlimited",
+                "primarystoragelimit": "Unlimited",
+                "primarystoragetotal": 0,
+                "primarystorageavailable": "Unlimited",
+                "secondarystoragelimit": "Unlimited",
+                "secondarystoragetotal": 0.0,
+                "secondarystorageavailable": "Unlimited",
+                "bucketlimit": "Unlimited",
+                "buckettotal": 0,
+                "bucketavailable": "Unlimited",
+                "objectstoragelimit": "Unlimited",
+                "objectstoragetotal": 0,
+                "objectstorageavailable": "Unlimited",
+                "hasannotations": false
+              }
+            ]
+          }
+        },
+        "json": true
+      }
+    },
+    {
+      "step": {
+        "command": "listDomains",
+        "params": [
+          [
+            "page",
+            "1"
+          ]
+        ],
+        "format": "json"
+      },
+      "reply": {
+        "status": 431,
+        "content_type": "application/json; charset=UTF-8",
+        "body": {
+          "listdomainsresponse": {
+            "uuidList": [],
+            "errorcode": 431,
+            "cserrorcode": 9999,
+            "errortext": "\"pagesize\" parameter is required when \"page\" is specified"
+          }
+        },
+        "json": true
+      }
+    },
+    {
+      "step": {
+        "command": "listDomains",
+        "params": [
+          [
+            "pagesize",
+            ""
+          ]
+        ],
+        "format": "json"
+      },
+      "reply": {
+        "status": 431,
+        "content_type": "application/json; charset=UTF-8",
+        "body": {
+          "listdomainsresponse": {
+            "uuidList": [],
+            "errorcode": 431,
+            "cserrorcode": 9999,
+            "errortext": "For input string: \"\""
+          }
+        },
+        "json": true
+      }
+    },
+    {
+      "step": {
+        "command": "listDomains",
+        "params": [
+          [
+            "page",
+            ""
+          ],
+          [
+            "pagesize",
+            "5"
+          ]
+        ],
+        "format": "json"
+      },
+      "reply": {
+        "status": 200,
+        "content_type": "application/json; charset=UTF-8",
+        "body": {
+          "listdomainsresponse": {
+            "count": 1,
+            "domain": [
+              {
+                "id": "<uuid-1>",
+                "name": "ROOT",
+                "level": 0,
+                "haschild": false,
+                "path": "ROOT",
+                "state": "Active",
+                "vmlimit": "Unlimited",
+                "vmtotal": 0,
+                "vmavailable": "Unlimited",
+                "iplimit": "Unlimited",
+                "iptotal": 0,
+                "ipavailable": "Unlimited",
+                "volumelimit": "Unlimited",
+                "volumetotal": 0,
+                "volumeavailable": "Unlimited",
+                "snapshotlimit": "Unlimited",
+                "snapshottotal": 0,
+                "snapshotavailable": "Unlimited",
+                "backuplimit": "Unlimited",
+                "backuptotal": 0,
+                "backupavailable": "Unlimited",
+                "backupstoragelimit": "Unlimited",
+                "backupstoragetotal": 0,
+                "backupstorageavailable": "Unlimited",
+                "templatelimit": "Unlimited",
+                "templatetotal": 0,
+                "templateavailable": "Unlimited",
+                "projectlimit": "Unlimited",
+                "projecttotal": 0,
+                "projectavailable": "Unlimited",
+                "networklimit": "Unlimited",
+                "networktotal": 0,
+                "networkavailable": "Unlimited",
+                "vpclimit": "Unlimited",
+                "vpctotal": 0,
+                "vpcavailable": "Unlimited",
+                "cpulimit": "Unlimited",
+                "cputotal": 0,
+                "cpuavailable": "Unlimited",
+                "memorylimit": "Unlimited",
+                "memorytotal": 0,
+                "memoryavailable": "Unlimited",
+                "gpulimit": "Unlimited",
+                "gputotal": 0,
+                "gpuavailable": "Unlimited",
+                "primarystoragelimit": "Unlimited",
+                "primarystoragetotal": 0,
+                "primarystorageavailable": "Unlimited",
+                "secondarystoragelimit": "Unlimited",
+                "secondarystoragetotal": 0.0,
+                "secondarystorageavailable": "Unlimited",
+                "bucketlimit": "Unlimited",
+                "buckettotal": 0,
+                "bucketavailable": "Unlimited",
+                "objectstoragelimit": "Unlimited",
+                "objectstoragetotal": 0,
+                "objectstorageavailable": "Unlimited",
+                "hasannotations": false
+              }
+            ]
+          }
+        },
+        "json": true
+      }
+    },
+    {
+      "step": {
+        "command": "listDomains",
+        "params": [
+          [
+            "pagesize",
+            "abc"
+          ]
+        ],
+        "format": "json"
+      },
+      "reply": {
+        "status": 431,
+        "content_type": "application/json; charset=UTF-8",
+        "body": {
+          "listdomainsresponse": {
+            "uuidList": [],
+            "errorcode": 431,
+            "cserrorcode": 9999,
+            "errortext": "Unable to execute API command listdomains due to invalid value abc for parameter pagesize"
+          }
+        },
+        "json": true
+      }
+    },
+    {
+      "step": {
+        "command": "listDomains",
+        "params": [
+          [
+            "page",
+            "1"
+          ],
+          [
+            "pagesize",
+            "0"
+          ]
+        ],
+        "format": "json"
+      },
+      "reply": {
+        "status": 200,
+        "content_type": "application/json; charset=UTF-8",
+        "body": {
+          "listdomainsresponse": {
+            "count": 1
+          }
+        },
+        "json": true
+      }
+    }
+  ]
+}

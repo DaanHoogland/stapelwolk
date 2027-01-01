@@ -58,6 +58,39 @@ pub fn check<C: ApiCommand>(params: &Params, cx: &ParseContext<'_>) -> Result<()
     C::parse(params, cx).map(drop)
 }
 
+/// `SpecificCmdValidationWorker`, which runs after the parameters are parsed: of the
+/// `validateSpecificParameters` overrides only `BaseListCmd`'s checks anything, the
+/// combination of `page` and `pagesize`. Only `BaseListCmd` declares those two parameters,
+/// so having both identifies its subclasses. The checks look at the raw values: an empty
+/// `page` counts as given, and an empty `pagesize` fails `Long.valueOf`.
+fn validate_specific(info: &CommandInfo, params: &Params) -> Result<(), CsError> {
+    const UNLIMITED: i64 = -1;
+    let declares = |name| info.params.iter().any(|p| p.name == name);
+    if !(declares("page") && declares("pagesize")) {
+        return Ok(());
+    }
+    let page = params.get("page");
+    let page_size = match params.get("pagesize") {
+        Some(v) => {
+            let text = v.text();
+            Some(
+                text.parse::<i64>()
+                    .map_err(|_| CsError::param(format!("For input string: \"{text}\"")))?,
+            )
+        }
+        None => None,
+    };
+    match (page, page_size) {
+        (None, Some(size)) if size != UNLIMITED => Err(CsError::param(
+            "\"page\" parameter is required when \"pagesize\" is specified",
+        )),
+        (Some(_), None) => Err(CsError::param(
+            "\"pagesize\" parameter is required when \"page\" is specified",
+        )),
+        _ => Ok(()),
+    }
+}
+
 impl CommandInfo {
     /// The response name, such as `listzonesresponse`.
     pub fn response_name(&self) -> String {
@@ -155,6 +188,7 @@ impl Registry {
         let handler = Arc::new(handler);
         let f = move |params: &Params, cx: &ParseContext<'_>, call: Call| -> Result<ReplyFuture, CsError> {
             let cmd = C::parse(params, cx)?;
+            validate_specific(C::info(), params)?;
             let handler = Arc::clone(&handler);
             Ok(Box::pin(async move { handler.handle(call, cmd).await }))
         };
@@ -192,6 +226,7 @@ impl Registry {
             Some(handler) => handler(params, &cx, *call)?.await,
             None => {
                 (info.check)(params, &cx)?;
+                validate_specific(info, params)?;
                 Err(CsError::new(
                     ApiErrorCode::UnsupportedAction,
                     format!("API command {} is not implemented by Stapelwolk yet", info.name),

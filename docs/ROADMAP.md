@@ -84,7 +84,10 @@ early, and earn trust before it writes anything.
   latest API key and 2FA state, and details. Matches the recordings on the reference
   database. Answered with 432 for now: other callers, `showicon` with an icon, tagged limits,
   and users with API keys while `use.secret.key.in.response` is on.
-- [ ] Mask `apikeyaccess` no longer (only real credentials), and record again.
+- [x] Mask `apikeyaccess` no longer (only real credentials); all scenarios recorded again
+  from 350b3a9, with new `accounts` and `domains` scenarios.
+- [x] `BaseListCmd.validateSpecificParameters` for every list command: `page` and
+  `pagesize` only together.
 - [ ] The authenticated API on port 8080 (signatures, sessions), the registry from
   `entityType` to table for UUID parameters, and the server's time zone for dates.
 - [x] Specs refreshed to the commit the reference server runs (`main` at `350b3a9`).

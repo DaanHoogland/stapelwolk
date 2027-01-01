@@ -122,10 +122,14 @@ pub fn mask_body(body: Body) -> Body {
     }
 }
 
+/// Fields whose names contain a credential word but whose values are not credentials:
+/// `apikeyaccess` is `ENABLED`, `DISABLED` or `INHERIT`.
+const NOT_SECRETS: &[&str] = &["apikeyaccess"];
+
 /// The placeholder for a field's value, if it must not be recorded as is.
 fn mask(field: &str) -> Option<&'static str> {
     let f = field.to_ascii_lowercase();
-    if SECRETS.iter().any(|s| f.contains(s)) {
+    if SECRETS.iter().any(|s| f.contains(s)) && !NOT_SECRETS.contains(&f.as_str()) {
         Some("<redacted>")
     } else if ENVIRONMENT.contains(&f.as_str()) {
         Some("<env>")
@@ -245,6 +249,8 @@ mod tests {
         };
         assert_eq!(v["user"]["apikey"], "<redacted>");
         assert_eq!(v["user"]["secretkey"], "<redacted>");
+        assert_eq!(mask("apikeyaccess"), None);
+        assert_eq!(mask("ApiKey"), Some("<redacted>"));
         assert_eq!(v["user"]["name"], "n");
         assert_eq!(v["user"]["extensionspath"], "<env>");
         let Body::Text(t) =

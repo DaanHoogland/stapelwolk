@@ -18,7 +18,9 @@ use stapelwolk_conformance::target::InProcess;
 /// Scenarios, each with the commands whose steps real handlers answer; an empty list means
 /// every step.
 const SCENARIOS: &[(&str, &[&str])] = &[
+    ("accounts", &[]),
     ("capabilities", &[]),
+    ("domains", &[]),
     ("errors", &[]),
     ("lists", &["listDomains", "listAccounts"]),
 ];

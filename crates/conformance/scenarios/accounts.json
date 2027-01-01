@@ -1,0 +1,25 @@
+{
+  "name": "accounts",
+  "description": "listAccounts on a fresh install: the search branches, filters, paging, details and errors, as the integration API's system account",
+  "steps": [
+    { "command": "listAccounts", "format": "json" },
+    { "command": "listAccounts", "format": "xml" },
+    { "command": "listAccounts", "params": [["listall", "true"]], "format": "xml" },
+    { "command": "listAccounts", "params": [["isrecursive", "true"]], "format": "json" },
+    { "command": "listAccounts", "params": [["listall", "true"], ["name", "admin"]], "format": "json" },
+    { "command": "listAccounts", "params": [["listall", "true"], ["accounttype", "1"]], "format": "json" },
+    { "command": "listAccounts", "params": [["listall", "true"], ["accounttype", "99"]], "format": "json" },
+    { "command": "listAccounts", "params": [["listall", "true"], ["state", "disabled"]], "format": "json" },
+    { "command": "listAccounts", "params": [["listall", "true"], ["iscleanuprequired", "true"]], "format": "json" },
+    { "command": "listAccounts", "params": [["listall", "true"], ["keyword", "enab"]], "format": "json" },
+    { "command": "listAccounts", "params": [["listall", "true"], ["keyword", "bare"]], "format": "json" },
+    { "command": "listAccounts", "params": [["listall", "true"], ["apikeyaccess", "Inherit"]], "format": "json" },
+    { "command": "listAccounts", "params": [["listall", "true"], ["apikeyaccess", "Enabled"]], "format": "json" },
+    { "command": "listAccounts", "params": [["listall", "true"], ["apikeyaccess", "sometimes"]], "format": "json" },
+    { "command": "listAccounts", "params": [["listall", "true"], ["details", "min"]], "format": "json" },
+    { "command": "listAccounts", "params": [["listall", "true"], ["details", "bogus"]], "format": "json" },
+    { "command": "listAccounts", "params": [["listall", "true"], ["page", "2"], ["pagesize", "1"]], "format": "json" },
+    { "command": "listAccounts", "params": [["listall", "true"], ["pagesize", "501"]], "format": "json" },
+    { "command": "listAccounts", "params": [["listall", "true"], ["page", "1"], ["pagesize", "-1"]], "format": "json" }
+  ]
+}

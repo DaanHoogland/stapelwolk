@@ -526,6 +526,11 @@
           "type": "varchar(40)"
         },
         {
+          "name": "related",
+          "nullable": false,
+          "type": "char(40)"
+        },
+        {
           "name": "job_cmd",
           "nullable": true,
           "type": "varchar(255)"
@@ -571,12 +576,32 @@
           "type": "bigint unsigned"
         },
         {
+          "name": "job_init_msid",
+          "nullable": true,
+          "type": "bigint"
+        },
+        {
           "name": "job_executing_msid",
           "nullable": true,
           "type": "bigint"
         },
         {
+          "name": "job_complete_msid",
+          "nullable": true,
+          "type": "bigint"
+        },
+        {
+          "name": "cancel_requested",
+          "nullable": false,
+          "type": "tinyint unsigned"
+        },
+        {
           "name": "instance_uuid",
+          "nullable": true,
+          "type": "varchar(255)"
+        },
+        {
+          "name": "instance_name",
           "nullable": true,
           "type": "varchar(255)"
         }
@@ -1804,6 +1829,16 @@
         },
         {
           "name": "start_uuid",
+          "nullable": true,
+          "type": "varchar(40)"
+        },
+        {
+          "name": "async_job_id",
+          "nullable": true,
+          "type": "bigint unsigned"
+        },
+        {
+          "name": "async_job_uuid",
           "nullable": true,
           "type": "varchar(40)"
         },

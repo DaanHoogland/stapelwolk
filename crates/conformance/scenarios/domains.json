@@ -1,0 +1,25 @@
+{
+  "name": "domains",
+  "description": "listDomains on a fresh install: filters, paging, details and errors, as the integration API's system account",
+  "steps": [
+    { "command": "listDomains", "params": [["listall", "true"]], "format": "json" },
+    { "command": "listDomains", "params": [["name", "ROOT"]], "format": "json" },
+    { "command": "listDomains", "params": [["name", "nowhere"]], "format": "json" },
+    { "command": "listDomains", "params": [["level", "0"]], "format": "json" },
+    { "command": "listDomains", "params": [["level", "1"]], "format": "xml" },
+    { "command": "listDomains", "params": [["keyword", "OO"]], "format": "json" },
+    { "command": "listDomains", "params": [["details", "min"]], "format": "json" },
+    { "command": "listDomains", "params": [["details", "resource"]], "format": "xml" },
+    { "command": "listDomains", "params": [["details", "bogus"]], "format": "json" },
+    { "command": "listDomains", "params": [["showicon", "true"]], "format": "json" },
+    { "command": "listDomains", "params": [["page", "2"], ["pagesize", "1"]], "format": "json" },
+    { "command": "listDomains", "params": [["pagesize", "501"]], "format": "json" },
+    { "command": "listDomains", "params": [["page", "1"], ["pagesize", "-1"]], "format": "json" },
+    { "command": "listDomains", "params": [["pagesize", "-1"]], "format": "json" },
+    { "command": "listDomains", "params": [["page", "1"]], "format": "json" },
+    { "command": "listDomains", "params": [["pagesize", ""]], "format": "json" },
+    { "command": "listDomains", "params": [["page", ""], ["pagesize", "5"]], "format": "json" },
+    { "command": "listDomains", "params": [["pagesize", "abc"]], "format": "json" },
+    { "command": "listDomains", "params": [["page", "1"], ["pagesize", "0"]], "format": "json" }
+  ]
+}

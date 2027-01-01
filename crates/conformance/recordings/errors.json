@@ -1,6 +1,6 @@
 {
   "scenario": "errors",
-  "reference": "http://localhost:8096/client/api (24.0.0-SNAPSHOT)",
+  "reference": "http://127.0.0.1:8096/client/api (24.0.0-SNAPSHOT)",
   "steps": [
     {
       "step": {

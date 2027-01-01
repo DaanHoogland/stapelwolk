@@ -135,7 +135,7 @@ pub enum ParamValue {
 
 impl ParamValue {
     /// The value as Java's `toString()` gives it.
-    fn text(&self) -> String {
+    pub(crate) fn text(&self) -> String {
         match self {
             ParamValue::Str(s) => s.clone(),
             ParamValue::Map(m) => {

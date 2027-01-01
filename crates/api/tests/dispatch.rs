@@ -98,6 +98,7 @@ async fn parses_and_runs_a_registered_handler() {
     let params = Params::unpack([
         ("Id", ZONE_UUID),
         ("available", "true"),
+        ("page", "1"),
         ("pagesize", "20"),
         ("tags[0].key", "tier"),
     ])
@@ -178,4 +179,41 @@ fn empty_lists_and_single_objects() {
         reply_to_json(info, &one, &options),
         format!(r#"{{"listzonesresponse":{{"zone":{{"name":"z1",{PRIMITIVES}}}}}}}"#)
     );
+}
+
+#[tokio::test]
+async fn list_commands_check_page_and_pagesize_together() {
+    // BaseListCmd.validateSpecificParameters, after parsing, whether or not a handler is
+    // registered; answers as the Java server gave them.
+    let registry = Registry::new();
+    let call = Call::role(RoleType::User);
+    for (params, text) in [
+        (
+            &[("pagesize", "20")][..],
+            Some("\"page\" parameter is required when \"pagesize\" is specified"),
+        ),
+        (
+            &[("page", "1")][..],
+            Some("\"pagesize\" parameter is required when \"page\" is specified"),
+        ),
+        (&[("pagesize", "")][..], Some("For input string: \"\"")),
+        (&[("pagesize", "-1")][..], None),
+        (&[("page", ""), ("pagesize", "5")][..], None),
+    ] {
+        let params = Params::unpack(params.iter().copied()).unwrap();
+        let err = registry
+            .dispatch("listZones", &params, &cx(), &call)
+            .await
+            .err()
+            .unwrap();
+        match text {
+            Some(text) => {
+                assert_eq!(err.text, text);
+                assert_eq!(err.code, ApiErrorCode::ParamError);
+                assert_eq!(err.cs_code, 9999);
+            }
+            // Past the checks: not implemented.
+            None => assert_eq!(err.code, ApiErrorCode::UnsupportedAction, "{}", err.text),
+        }
+    }
 }

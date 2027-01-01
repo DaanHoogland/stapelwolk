@@ -41,6 +41,22 @@ From a database deployed at the target version. Everything after `--` goes to `m
 cargo xtask spec-extract db -- --defaults-extra-file=~/.cloudstack-ref.cnf
 ```
 
+What the database must be:
+
+- **Deployed by the build at the target commit.** The schema comes from the upgrade SQL
+  inside the `cloud-engine-schema` jar, so deploying with jars from `~/.m2` (as
+  `mvn -pl developer -Pdeveloper -Ddeploydb` does) can give an older schema. Run
+  `com.cloud.upgrade.DatabaseCreator` with the target build's `client/target` jars as the
+  classpath, with the arguments of the `deploydb` profile in `developer/pom.xml`.
+- **Started once by a management server of that build** before extracting settings: most
+  rows of `cloud.configuration` are written at startup, one per `ConfigKey`.
+- **Built with `-Dnoredist`**, so the settings of the VMware, Veeam and NSX plugins exist.
+- **Without `developer-prefill.sql`** for the settings: it adds `developer` and `init` and
+  changes defaults such as `expunge.interval`. The schema and views do not depend on it.
+
+Conformance recordings may use a developer deployment: they describe API behaviour, and the
+in-process comparison runs on the same database.
+
 The schema dump is normalised: auto-increment counters, definers, the reference server's
 default collation (`utf8mb4_0900_ai_ci`) and mysqldump's session `SET` statements (character
 sets, `sql_mode`, binary log and GTID state) are removed. CloudStack's SQL leaves collations to
